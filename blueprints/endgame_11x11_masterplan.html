@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 11×11×11 终局钠冷裂变 + 锅炉 + 涡轮总规划</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .block-card {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .block-card:hover {
+      transform: translateY(-2px);
+      z-index: 10;
+    }
+    .block-card.selected {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">11×11×11 终局裂变核电站总规划</h1>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">满烧 328 mB/t</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold text-white" style="background:#10b981">发电 26.24 MFE/t</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          钠冷无损闭环 · 17 台终局燃料产线（8×5 无交叉布局） + 11×11×11 裂变堆 + 9×9×9 热力锅炉 + 13×13×18 工业涡轮机
+        </p>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] self-start sm:self-auto">
+        <button id="tab-assembly" onclick="switchTab('assembly')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+          核电三联总装图 (堆+锅+轮)
+        </button>
+        <button id="tab-fuel" onclick="switchTab('fuel')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          328 mB/t 燃料产线布局 (8×5)
+        </button>
+      </div>
+    </div>
+
+    <!-- Top KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">燃料产线（17 台核心机）</div>
+        <div class="text-base font-bold font-mono mt-0.5">350 mB/t <span class="text-xs font-normal text-[var(--muted-foreground)]">(稳供 328)</span></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">钠循环 / 蒸汽流量</div>
+        <div class="text-base font-bold font-mono mt-0.5">65.6M / 6.56M <span class="text-xs font-normal text-[var(--muted-foreground)]">mB/t</span></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">涡轮满效率发电</div>
+        <div class="text-base font-bold font-mono mt-0.5" style="color:#10b981">26.24 MFE/t <span class="text-xs font-normal text-[var(--muted-foreground)]">(100%)</span></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">副产核废料 / 钋</div>
+        <div class="text-base font-bold font-mono mt-0.5" style="color:#f59e0b">328 / 32.8 <span class="text-xs font-normal text-[var(--muted-foreground)]">mB/t</span></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 3-PIECE ASSEMBLY DIAGRAM ==================== -->
+    <div id="view-assembly" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">零管道瓶颈「三联贴脸总装」俯视示意图</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              因为钠（6,560 万 mB/t）和蒸汽（656 万 mB/t）流量远超任何管道上限，<strong>三大结构必须端口面对面 0 格紧贴直连</strong>！
+            </p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)]">总跨度：约 33 × 13 格（务必 FTB Chunks 全部强加载）</span>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <svg viewBox="0 0 1080 390" class="w-full min-w-[860px] h-auto select-none">
+            <defs>
+              <marker id="arr-fuel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+              <marker id="arr-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <marker id="arr-cold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arr-steam" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              </marker>
+              <marker id="arr-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+              </marker>
+            </defs>
+
+            <!-- Fuel Factory Mini Block -->
+            <rect x="20" y="128" width="140" height="114" rx="12" fill="var(--background)" stroke="#10b981" stroke-width="2" />
+            <text x="90" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">燃料产线 (8×5)</text>
+            <text x="90" y="180" text-anchor="middle" font-size="12" fill="#10b981" font-weight="600">17 台核心机器</text>
+            <text x="90" y="200" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">产 350 mB/t 燃料</text>
+            <text x="90" y="220" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(点击上方切标签查看)</text>
+
+            <!-- Fuel Pipe to Reactor -->
+            <path d="M 160 185 L 222 185" stroke="#10b981" stroke-width="4" fill="none" marker-end="url(#arr-fuel)" />
+            <text x="191" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">328 mB/t</text>
+            <text x="191" y="204" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">高级加压管</text>
+
+            <!-- 1. Fission Reactor 11x11x11 -->
+            <rect x="228" y="70" width="236" height="230" rx="14" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-width="2.5" />
+            <text x="346" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="var(--foreground)">① 裂变反应堆 11×11×11</text>
+            <text x="346" y="126" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">41 根柱 × 8 层 = 328 燃料组件</text>
+            <text x="346" y="148" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">棋盘格摆法 · 沸腾效率 1.0</text>
+            <rect x="252" y="164" width="188" height="62" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="346" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">满烧速率：328 mB/t</text>
+            <text x="346" y="206" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">钠冷上限 497.8 mB/t (极稳)</text>
+            <text x="346" y="254" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">底/侧开废料口 → 6~10 台活化机</text>
+            <text x="346" y="276" text-anchor="middle" font-size="12" fill="#f59e0b" font-weight="600">核废料 328 mB/t → 钋 32.8 mB/t</text>
+
+            <!-- Direct Touch Ports: Reactor <-> Boiler -->
+            <rect x="458" y="120" width="24" height="30" rx="4" fill="#ef4444" />
+            <rect x="482" y="120" width="24" height="30" rx="4" fill="#ef4444" fill-opacity="0.7" />
+            <text x="482" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">0格贴脸：过热钠 →</text>
+
+            <rect x="458" y="218" width="24" height="30" rx="4" fill="#38bdf8" fill-opacity="0.7" />
+            <rect x="482" y="218" width="24" height="30" rx="4" fill="#38bdf8" />
+            <text x="482" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">← 0格贴脸：冷钠回流</text>
+            <text x="482" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">6,560万/t</text>
+
+            <!-- 2. Thermoelectric Boiler 9x9x9 -->
+            <rect x="500" y="88" width="224" height="194" rx="14" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2.5" />
+            <text x="612" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--foreground)">② 热力锅炉 9×9×9</text>
+            <text x="612" y="142" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">底层：36~49 个过热元件</text>
+            <text x="612" y="164" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 7 层：49 个压力分散器</text>
+            <text x="612" y="186" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">上层留 1 格蒸汽腔 + 封顶</text>
+            <rect x="520" y="202" width="184" height="58" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="612" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#f59e0b">产汽：6,560,000 mB/t</text>
+            <text x="612" y="244" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">过热钠 1:1 无损还原冷钠</text>
+
+            <!-- Eternal Water Block touching Boiler -->
+            <rect x="536" y="318" width="152" height="50" rx="8" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2" />
+            <text x="612" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">💧 永恒水源块 ×2</text>
+            <text x="612" y="358" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">直接贴在锅炉输入阀门上</text>
+            <path d="M 612 318 L 612 288" stroke="#3b82f6" stroke-width="3.5" fill="none" marker-end="url(#arr-water)" />
+
+            <!-- Direct Touch Ports: Boiler -> Turbine -->
+            <rect x="718" y="170" width="24" height="32" rx="4" fill="#f59e0b" />
+            <rect x="742" y="170" width="24" height="32" rx="4" fill="#10b981" />
+            <text x="742" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#f59e0b">0格贴脸：蒸汽 →</text>
+            <text x="742" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">656万 mB/t</text>
+
+            <!-- 3. Industrial Turbine 13x13x18 -->
+            <rect x="760" y="54" width="300" height="262" rx="14" fill="rgba(16,185,129,0.09)" stroke="#10b981" stroke-width="2.5" />
+            <text x="910" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="var(--foreground)">③ 工业涡轮机 13×13×18</text>
+            <text x="910" y="108" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(追求宽裕/颜值也可做 15×15×18)</text>
+            <text x="910" y="134" text-anchor="middle" font-size="12" fill="var(--foreground)">• 14 节转子 + 28 片叶片（满效率上限）</text>
+            <text x="910" y="156" text-anchor="middle" font-size="12" fill="var(--foreground)">• 7 个电磁线圈 + 120 个压力分散器</text>
+            <text x="910" y="178" text-anchor="middle" font-size="12" fill="var(--foreground)">• 209 个排气口（满铺顶层+上两层四壁）</text>
+            <rect x="784" y="196" width="252" height="62" rx="8" fill="var(--card)" stroke="#10b981" stroke-width="1.5" />
+            <text x="910" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#10b981">发电：26,240,000 FE/t</text>
+            <text x="910" y="242" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">约 26.24 MFE/t · 转换效率 100%</text>
+            <text x="910" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">⚠️ 务必开启「倾倒多余 (Dump Excess)」！</text>
+
+            <!-- Top annotation -->
+            <text x="540" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted-foreground)">
+              注意：裂变堆 ↔ 锅炉 ↔ 涡轮机 之间均采用「端口/阀门面对面紧贴」直连，无视管道吞吐上限！
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Detailed Specs Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm" style="color:#ef4444">① 11×11×11 裂变堆清单与要点</div>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <li><strong>燃料组件</strong>：328 个（41 柱×8 高棋盘格），顶部 41 个控制棒。</li>
+            <li><strong>最少 4 个端口</strong>：①燃料输入 ②废料输出 ③过热钠输出(贴锅炉) ④冷钠输入(贴锅炉)。</li>
+            <li><strong>启动注钠</strong>：灌满反应堆冷钠槽至 95%~100% 后立刻断开制钠管，不要把锅炉也灌满。</li>
+            <li><strong>后端处理</strong>：328 mB/t 废料需 <strong>6 台太阳能中子活化机</strong>（主世界建议 10~12 台 + 废料桶防夜间堆积）。</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm" style="color:#f59e0b">② 9×9×9 热力锅炉清单与要点</div>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <li><strong>过热元件</strong>：底层内部放 <strong>36 ~ 49 个</strong>（最低 21 个，每个可处理 16 mB/t 燃料热量）。</li>
+            <li><strong>压力分散器</strong>：第 7 层铺满 <strong>49 个</strong>（下方 6 层水/钠腔，上方 2 层蒸汽腔）。</li>
+            <li><strong>阀门配置</strong>：①输入(贴堆过热钠) ②输出冷却剂(贴堆冷钠) ③输入×2(贴永恒水源块) ④输出蒸汽(贴涡轮阀门)。</li>
+            <li>若觉得 9×9×9 和 11×11×11 不对称，也可直接建 <strong>11×11×9</strong>，性能更充裕。</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm" style="color:#10b981">③ 13×13×18 工业涡轮机清单与要点</div>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+            <li><strong>核心件</strong>：14 节转子、28 片叶片、1 个旋转复合体、120 个压力分散器、7 个电磁线圈。</li>
+            <li><strong>排气口</strong>：656 万 mB/t 蒸汽需 ≥ 205 个排气口，<strong>13×13×18 满铺正好 209 个</strong>（吃满且 100% 效率）；若想多留玻璃可建 <strong>15×15×18</strong>（最多 273 个）。</li>
+            <li><strong>冷凝器</strong>：用永恒水源块则 <strong>0 个冷凝器</strong>；想闭环回水则在线圈层空位放 <strong>103 个饱和冷凝器</strong>。</li>
+            <li><strong>防炸铁律</strong>：界面必须选 <strong>倾倒多余（Dump Excess）</strong>！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 8x5 FUEL FACTORY ==================== -->
+    <div id="view-fuel" class="hidden space-y-4">
+
+      <!-- Layer Controls -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">17 台核心机器（350 mB/t 产能，稳供 328 mB/t）</strong>：终极富集厂×1 · 氧化机A×7 · 溶解室×2 · 灌注器C×1 · 离心机×2 · 硫酸支路×5
+        </div>
+        <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <button id="btn-y1" onclick="setLayer('y1')" class="px-2.5 py-1 rounded text-xs font-semibold text-[var(--muted-foreground)]">顶层 Y+1 (黄饼+萤石)</button>
+          <button id="btn-y0" onclick="setLayer('y0')" class="px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">主层 Y0 (8×5机器)</button>
+          <button id="btn-ym1" onclick="setLayer('ym1')" class="px-2.5 py-1 rounded text-xs font-semibold text-[var(--muted-foreground)]">底层 Y-1 (供电)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <!-- 8x5 Grid -->
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="fuel-layer-title" class="text-sm font-bold">主层 Y0：8×5 终局燃料产线（零管道交叉，左下角保留聚乙烯接口）</h2>
+              <p id="fuel-layer-sub" class="text-xs text-[var(--muted-foreground)]">点击任意方块查看 6 面精确配置；所有不同气体管道彼此隔离，绝不串气。</p>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">上北 N · 下南 S · 左西 W · 右东 E</span>
+          </div>
+
+          <div class="overflow-x-auto pb-1">
+            <div class="min-w-[740px]">
+              <div class="grid grid-cols-8 gap-2 pl-7 mb-1 text-center text-xs font-mono text-[var(--muted-foreground)]">
+                <div>X0</div><div>X1</div><div>X2</div><div>X3</div><div>X4</div><div>X5</div><div>X6</div><div>X7</div>
+              </div>
+              <div id="fuel-grid" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f59e0b"></span>氧化铀管道 (164 mB/t)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#eab308"></span>硫酸管道 (1.64 mB/t)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#a855f7"></span>氢氟酸管道 (164 mB/t)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#10b981"></span>裂变燃料输出 (328 mB/t)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#3b82f6"></span>液态水</span>
+          </div>
+        </div>
+
+        <!-- Inspector -->
+        <div id="fuel-inspector" class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4"></div>
+      </div>
+
+      <!-- Raw Material Consumption Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div>
+          <div class="text-[var(--muted-foreground)]">满载原料消耗（328 mB/t）</div>
+          <div class="font-bold text-sm mt-0.5">每分钟供料参考</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-[var(--muted-foreground)]">铀锭（进 ① 终极富集厂）</div>
+          <div class="font-mono font-bold text-sm" style="color:#22c55e">6.56 个/秒 (~394/分钟)</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-[var(--muted-foreground)]">萤石宝石（进 2 台 ⑦ 溶解室）</div>
+          <div class="font-mono font-bold text-sm" style="color:#a855f7">3.28 个/秒 (~197/分钟)</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-[var(--muted-foreground)]">硫粉（进 ③ 氧化机B）</div>
+          <div class="font-mono font-bold text-sm" style="color:#eab308">0.33 个/秒 (~20/分钟)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 8 columns (0..7), 5 rows (0..4)
+    const CELLS = {};
+    for (let x = 0; x <= 6; x++) {
+      CELLS[`${x},0`] = {
+        type: "machine", id: `②-${x+1}`, short: `氧化机A`, sub: "25mB/t", border: "#f59e0b", cable: true,
+        title: `② 化学氧化机 A-${x+1}（共 7 台）`,
+        recipe: "1 黄饼铀 → 250 mB 氧化铀（7台合计 175 mB/t，稳供 164）",
+        upgrades: "8 速度升级 + 8 能量升级",
+        y1: { label: "→ 黄饼管道", sub: "高级物流管", color: "#22c55e", active: true },
+        sides: { N:"关闭", S:"气体输出（蓝，自动弹出）→ 氧化铀管", W:"关闭", E:"关闭", T:"物品输入（红）← 顶面黄饼总线", D:"Y-1 供电" },
+        tips: ["7 台一字排开，顶面走一根高级物流管道从 (7,0) 终极富集工厂分料。"]
+      };
+      CELLS[`${x},1`] = {
+        type: "pipe", dir: x === 6 ? "┐" : "→", label: "氧化铀", color: "#f59e0b", cable: false,
+        title: "🟠 高级加压管道（氧化铀汇总总线）",
+        recipe: "汇集 7 台氧化机 A 的 164 mB/t 氧化铀，经 (6,2) 送入 ⑨ 灌注器 C",
+        upgrades: "基础管(750)即可，推荐高级管(2000)",
+        y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+        sides: { N:"接上方 ② 氧化机 A", S: x === 6 ? "连 (6,2) 氧化铀管" : "空气隔离（⑤北面记得关闭）", W: x>0?"连管":"无", E: x<6?"连管":"无", T:"无", D:"无" },
+        tips: ["在 (1,1) 下方是 ⑤ 气液转换机，记得把 ⑤ 的北面设为关闭，防止管道误连。"]
+      };
+    }
+
+    CELLS["7,0"] = {
+      type: "machine", id: "①", short: "终极富集厂", sub: "9槽450上限", border: "#22c55e", cable: true,
+      title: "① 终极富集工厂 (Ultimate Enriching Factory)",
+      recipe: "1 铀锭 → 2 黄饼铀（9槽满速 18 黄饼/s，负载 73%）",
+      upgrades: "8 速度升级 + 8 能量升级 + 开启「自动分配 (Auto-Sort)」",
+      y1: { label: "← 抽出黄饼", sub: "送往7台氧化机", color: "#22c55e", active: true },
+      sides: { N:"物品输入（红：铀锭，或从东面输入）", S:"关闭", W:"关闭", E:"物品输入（红：铀锭）", T:"物品输出（蓝，自动弹出）→ 顶面高级物流管", D:"Y-1 供电" },
+      tips: ["⚠️ 务必打开界面里的「自动分配（Auto-Sort）」，让 9 个槽同时工作！", "顶面用高级物流管道向左直连 (6,0)~(0,0) 顶面喂 7 台氧化机。"]
+    };
+
+    // Row Z2
+    CELLS["0,2"] = {
+      type: "water", id: "W", short: "永恒水源", sub: "无限供水", border: "#3b82f6", cable: false,
+      title: "💧 EvilCraft 永恒水源块",
+      recipe: "向东推水入 ⑤ 气液转换，向南推水入机械管道",
+      upgrades: "无",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"无", S:"推水 → (0,3) 机械管道", W:"无", E:"推水 → (1,2) ⑤ 气液转换", T:"无", D:"无" },
+      tips: ["同时服务整条燃料产线（以及可选的西南角聚乙烯产线）。"]
+    };
+    CELLS["1,2"] = {
+      type: "machine", id: "⑤", short: "气液转换", sub: "切「气化」!", border: "#3b82f6", cable: true,
+      title: "⑤ 回旋式气液转换机（气化模式）",
+      recipe: "水 → 水蒸气 (1.64 mB/t)",
+      upgrades: "2~8 速度升级 + 8 能量升级",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"⚠️ 关闭（上方是氧化铀管！）", S:"气体输出（蓝，自动弹出）→ ⑥ 灌注器B", W:"流体输入（红）← 永恒水源", E:"关闭", T:"关闭", D:"Y-1 供电" },
+      tips: ["切为「气化（Decondensentrating）」模式，北面务必关闭。"]
+    };
+    CELLS["6,2"] = {
+      type: "pipe", dir: "↓", label: "氧化铀", color: "#f59e0b", cable: false,
+      title: "🟠 高级加压管道（氧化铀直入 ⑨）",
+      recipe: "把 164 mB/t 氧化铀向下送入 (6,3) ⑨ 化学灌注器 C",
+      upgrades: "基础/高级加压管道",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"接 (6,1) 氧化铀管", S:"接 (6,3) ⑨ 灌注器C 北面", W:"空", E:"空", T:"无", D:"无" },
+      tips: ["两侧都是空气，零串气风险。"]
+    };
+
+    // Row Z3
+    CELLS["0,3"] = {
+      type: "pipe", dir: "↓", label: "液态水", color: "#3b82f6", cable: false,
+      title: "🟦 机械管道（液态水）",
+      recipe: "把永恒水源的水送到 (0,4) ④ 电解分离器",
+      upgrades: "基础机械管道即可",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"接 (0,2) 永恒水源", S:"接 (0,4) ④ 电解分离器", W:"可西接聚乙烯 P1", E:"不连 ⑥", T:"无", D:"无" },
+      tips: ["如果想保留之前的聚乙烯丸模块，西侧照样可以直接借水！"]
+    };
+    CELLS["1,3"] = {
+      type: "machine", id: "⑥", short: "灌注器B", sub: "制硫酸", border: "#eab308", cable: true,
+      title: "⑥ 化学灌注器 B（制硫酸）",
+      recipe: "水蒸气 + 三氧化硫 → 硫酸 (1.64 mB/t)",
+      upgrades: "2~8 速度升级 + 8 能量升级",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"气体输入（红）← ⑤ 水蒸气", S:"气体输入（红）← ⑧ 三氧化硫", W:"关闭", E:"气体输出（蓝，自动弹出）→ 硫酸管", T:"关闭", D:"Y-1 供电" },
+      tips: ["单台上限 51,200 mB/t 等效燃料，完全不瓶颈。"]
+    };
+    CELLS["2,3"] = {
+      type: "pipe", dir: "→", label: "硫酸", color: "#eab308", cable: false,
+      title: "🟨 加压管道（硫酸）",
+      recipe: "将 1.64 mB/t 硫酸送往 2 台化学溶解室",
+      upgrades: "基础加压管道即可",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"空", S:"⚠️ 下方 ③ 北面关闭", W:"接 ⑥ 灌注器B", E:"接 (3,3) 硫酸分流管", T:"无", D:"无" },
+      tips: ["记得关闭 (2,4) ③ 氧化机 B 的北面。"]
+    };
+    CELLS["3,3"] = {
+      type: "pipe", dir: "┬", label: "硫酸分流", color: "#eab308", cable: false,
+      title: "🟨 加压管道（硫酸分流三通）",
+      recipe: "同时向东供 ⑦-1，向南经 (3,4) 供 ⑦-2",
+      upgrades: "基础加压管道即可",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"空", S:"接 (3,4) 硫酸管", W:"接 (2,3)", E:"接 (4,3) ⑦ 溶解室-1", T:"无", D:"无" },
+      tips: ["自动均匀分流硫酸给两台溶解室。"]
+    };
+    CELLS["4,3"] = {
+      type: "machine", id: "⑦-1", short: "溶解室 1", sub: "插8气体升级!", border: "#a855f7", cable: true,
+      title: "⑦-1 化学溶解室 1（共 2 台）",
+      recipe: "1 萤石 + 10 mB 硫酸 → 1,000 mB 氢氟酸（2台合计 200 mB/t，稳供 164）",
+      upgrades: "⚠️ 8 速度 + 8 能量 + 8 气体升级（必插！）",
+      y1: { label: "📦 萤石投料", sub: "约100/分", color: "#a855f7", active: true },
+      sides: { N:"关闭", S:"关闭（贴着 ⑦-2）", W:"气体输入（红）← 硫酸管", E:"气体输出（蓝，自动弹出）→ 氢氟酸管", T:"物品输入（红）← 顶面萤石", D:"Y-1 供电" },
+      tips: ["2 台溶解室紧挨着，顶面放箱子/总线一起喂萤石宝石！"]
+    };
+    CELLS["5,3"] = {
+      type: "pipe", dir: "→", label: "氢氟酸", color: "#a855f7", cable: false,
+      title: "🟣 高级加压管道（氢氟酸汇总）",
+      recipe: "汇集 ⑦-1 和 ⑦-2 的 164 mB/t 氢氟酸，向东送入 ⑨ 灌注器 C",
+      upgrades: "基础/高级加压管道",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"空", S:"接 (5,4) 氢氟酸管", W:"接 (4,3) ⑦-1", E:"接 (6,3) ⑨ 灌注器C", T:"无", D:"无" },
+      tips: ["直通 ⑨ 化学灌注器 C 西面。"]
+    };
+    CELLS["6,3"] = {
+      type: "machine", id: "⑨", short: "灌注器C", sub: "328 UF₆", border: "var(--primary)", cable: true,
+      title: "⑨ 化学灌注器 C（六氟化铀，负载 64%）",
+      recipe: "164 氧化铀 + 164 氢氟酸 → 328 mB/t 六氟化铀",
+      upgrades: "8 速度升级 + 8 能量升级",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"气体输入（红）← 氧化铀管", S:"气体输出（蓝，自动弹出）→ ⑩ 离心机-2", W:"气体输入（红）← 氢氟酸管", E:"气体输出（蓝，自动弹出）→ ⑩ 离心机-1", T:"关闭", D:"Y-1 供电" },
+      tips: ["同时向东、南两面贴脸自动弹出六氟化铀给 2 台同位素离心机，0 根 UF₆ 管道！"]
+    };
+    CELLS["7,3"] = {
+      type: "machine", id: "⑩-1", short: "离心机 1", sub: "164燃料", border: "#10b981", cable: true,
+      title: "⑩-1 同位素离心机 1（共 2 台）",
+      recipe: "六氟化铀 → 裂变燃料（单台上限 256，2台合计 512）",
+      upgrades: "8 速度升级 + 8 能量升级",
+      y1: { label: "⑩-1 上半截", sub: "2格高占用", color: "#10b981", tall: true },
+      sides: { N:"关闭", S:"气体输出（蓝，自动弹出）→ (7,4) 燃料总管", W:"气体输入（红）← ⑨ 灌注器C", E:"关闭", T:"系统禁用", D:"Y-1 供电" },
+      tips: ["2 格高机器，顶部自动占用 Y+1。"]
+    };
+
+    // Row Z4
+    CELLS["0,4"] = {
+      type: "machine", id: "④", short: "电解分离", sub: "氢倾倒!", border: "#ef4444", cable: true,
+      title: "④ 电解分离器（兼容西南角聚乙烯拓展）",
+      recipe: "水 → 氧气(0.82 mB/t) + 氢气(倾倒多余)",
+      upgrades: "仅做燃料用 1~2 速即可；若联产聚乙烯插 4 速+8能 并开双气倾倒",
+      y1: { label: "留空", sub: "联产聚乙烯时出氢", color: "var(--muted-foreground)" },
+      sides: { N:"流体输入（红）← 水管道", S:"关闭", W:"关闭（联产聚乙烯时开氧气）", E:"气体输出 2（氧气，自动弹出）→ ⑧ 灌注器A", T:"关闭（联产聚乙烯时开氢气）", D:"Y-1 供电" },
+      tips: ["氢气务必设为「倾倒多余」！西南角依然完全敞开，可原封不动接你之前的 2×3 聚乙烯丸模块。"]
+    };
+    CELLS["1,4"] = {
+      type: "machine", id: "⑧", short: "灌注器A", sub: "制SO₃", border: "#f59e0b", cable: true,
+      title: "⑧ 化学灌注器 A（三氧化硫）",
+      recipe: "2 二氧化硫 + 1 氧气 → 2 三氧化硫 (1.64 mB/t)",
+      upgrades: "2~8 速度升级 + 8 能量升级",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"气体输出（蓝，自动弹出）→ ⑥ 灌注器B", S:"关闭", W:"气体输入（红）← ④ 氧气", E:"气体输入（红）← ③ 二氧化硫", T:"关闭", D:"Y-1 供电" },
+      tips: ["纯贴脸直连，零管道。"]
+    };
+    CELLS["2,4"] = {
+      type: "machine", id: "③", short: "氧化机B", sub: "硫粉→SO₂", border: "#f59e0b", cable: true,
+      title: "③ 化学氧化机 B（硫粉 → 二氧化硫）",
+      recipe: "1 硫粉 → 100 mB SO₂（328 mB/t 仅需 1.64 mB/t，负载 16.4%）",
+      upgrades: "2~8 速度升级 + 8 能量升级",
+      y1: { label: "📦 硫粉投料", sub: "~20个/分钟", color: "#eab308", active: true },
+      sides: { N:"⚠️ 关闭（上方是硫酸管）", S:"关闭（也可南面投硫粉）", W:"气体输出（蓝，自动弹出）→ ⑧ 灌注器A", E:"⚠️ 关闭（右侧是硫酸管）", T:"物品输入（红）← 顶面硫粉", D:"Y-1 供电" },
+      tips: ["消耗极低（每分钟仅 20 个硫粉），北面与东面务必设为关闭。"]
+    };
+    CELLS["3,4"] = {
+      type: "pipe", dir: "└", label: "硫酸", color: "#eab308", cable: false,
+      title: "🟨 加压管道（硫酸分支）",
+      recipe: "给 ⑦-2 化学溶解室供硫酸",
+      upgrades: "基础加压管道",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"接 (3,3)", S:"无", W:"⚠️ 左侧 ③ 东面关闭", E:"接 (4,4) ⑦-2", T:"无", D:"无" },
+      tips: ["保证 ③ 氧化机 B 东面关闭即可。"]
+    };
+    CELLS["4,4"] = {
+      type: "machine", id: "⑦-2", short: "溶解室 2", sub: "插8气体升级!", border: "#a855f7", cable: true,
+      title: "⑦-2 化学溶解室 2（共 2 台）",
+      recipe: "1 萤石 + 10 mB 硫酸 → 1,000 mB 氢氟酸",
+      upgrades: "⚠️ 8 速度 + 8 能量 + 8 气体升级（必插！）",
+      y1: { label: "📦 萤石投料", sub: "约100/分", color: "#a855f7", active: true },
+      sides: { N:"关闭（贴着 ⑦-1）", S:"关闭", W:"气体输入（红）← 硫酸管", E:"气体输出（蓝，自动弹出）→ 氢氟酸管", T:"物品输入（红）← 顶面萤石", D:"Y-1 供电" },
+      tips: ["记得插满 8 个气体升级！"]
+    };
+    CELLS["5,4"] = {
+      type: "pipe", dir: "┘", label: "氢氟酸", color: "#a855f7", cable: false,
+      title: "🟣 高级加压管道（氢氟酸分支）",
+      recipe: "将 ⑦-2 产出的氢氟酸向上汇入 (5,3)",
+      upgrades: "基础/高级加压管道",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"接 (5,3)", S:"无", W:"接 (4,4) ⑦-2", E:"⚠️ 右侧 ⑩-2 西面关闭", T:"无", D:"无" },
+      tips: ["记得关闭 ⑩-2 的西面，防止氢氟酸管道误连。"]
+    };
+    CELLS["6,4"] = {
+      type: "machine", id: "⑩-2", short: "离心机 2", sub: "164燃料", border: "#10b981", cable: true,
+      title: "⑩-2 同位素离心机 2（共 2 台）",
+      recipe: "六氟化铀 → 裂变燃料",
+      upgrades: "8 速度升级 + 8 能量升级",
+      y1: { label: "⑩-2 上半截", sub: "2格高占用", color: "#10b981", tall: true },
+      sides: { N:"气体输入（红）← ⑨ 灌注器C", S:"关闭", W:"⚠️ 关闭（左侧是氢氟酸管）", E:"气体输出（蓝，自动弹出）→ (7,4) 燃料总管", T:"系统禁用", D:"Y-1 供电" },
+      tips: ["西面关闭，东面直接汇入 (7,4) 燃料输出总管。"]
+    };
+    CELLS["7,4"] = {
+      type: "pipe", dir: "↘", label: "燃料 328", color: "#10b981", cable: false,
+      title: "🟢 裂变燃料总输出口（328 mB/t → 裂变堆）",
+      recipe: "汇集 ⑩-1 和 ⑩-2 的全部裂变燃料，直连 11×11×11 裂变堆燃料端口",
+      upgrades: "基础管(750)即可，建议高级加压管道(2000)",
+      y1: { label: "留空", sub: "", color: "var(--muted-foreground)" },
+      sides: { N:"接 (7,3) ⑩-1", W:"接 (6,4) ⑩-2", E:"引出至裂变堆（东或南任选）", S:"引出至裂变堆（东或南任选）", T:"无", D:"无" },
+      tips: ["强烈建议在去裂变堆的路上串联 1 个「终极化学品储罐」（819 万 mB）做燃料缓冲罐！"]
+    };
+
+    // Extra underground Y-1 bridge cables so all 17 machines form 1 connected cable network
+    const EXTRA_CABLES = new Set(["7,1","7,2","1,1","2,3","3,3","5,3"]);
+
+    let currentLayer = "y0";
+    let selectedKey = "6,3";
+
+    function switchTab(tab) {
+      const isAsm = tab === "assembly";
+      document.getElementById("view-assembly").classList.toggle("hidden", !isAsm);
+      document.getElementById("view-fuel").classList.toggle("hidden", isAsm);
+      document.getElementById("tab-assembly").className = "px-3 py-1.5 rounded-md text-xs font-semibold transition-colors " +
+        (isAsm ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      document.getElementById("tab-fuel").className = "px-3 py-1.5 rounded-md text-xs font-semibold transition-colors " +
+        (!isAsm ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+    }
+
+    function setLayer(layer) {
+      currentLayer = layer;
+      ["y1","y0","ym1"].forEach(l => {
+        const btn = document.getElementById("btn-" + l);
+        btn.className = "px-2.5 py-1 rounded text-xs font-semibold transition-colors " +
+          (l === layer ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      });
+      const titles = {
+        y1: ["顶层 Y+1：一字黄饼总线 + 萤石/硫粉投料口", "从 (7,0) 终极富集厂顶面拉一根「高级物流管道」直通 (0,0) 顶面喂 7 台氧化机；(4,3)(4,4) 顶面喂萤石；(2,4) 顶面喂硫粉。"],
+        y0: ["主层 Y0：8×5 终局燃料产线（17 台核心机器）", "点击任意方块查看右侧 6 面配置；西南角 (0,4) ④ 电解分离器依然敞开，可无缝挂接聚乙烯丸模块。"],
+        ym1: ["底层 Y-1：地下隐藏供电网（通用线缆）", "在机器正下方铺设一层通用线缆即可全线隐蔽供电，地面整洁无杂线。"]
+      };
+      document.getElementById("fuel-layer-title").textContent = titles[layer][0];
+      document.getElementById("fuel-layer-sub").textContent = titles[layer][1];
+      renderFuelGrid();
+    }
+
+    function renderFuelGrid() {
+      const container = document.getElementById("fuel-grid");
+      container.innerHTML = "";
+
+      for (let z = 0; z < 5; z++) {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-1.5";
+
+        const zLbl = document.createElement("div");
+        zLbl.className = "w-5 text-xs font-mono text-[var(--muted-foreground)] text-right shrink-0";
+        zLbl.textContent = "Z" + z;
+        row.appendChild(zLbl);
+
+        const g = document.createElement("div");
+        g.className = "grid grid-cols-8 gap-2 flex-1";
+
+        for (let x = 0; x < 8; x++) {
+          const key = `${x},${z}`;
+          const c = CELLS[key];
+          const isSel = key === selectedKey;
+          const btn = document.createElement("button");
+          btn.type = "button";
+
+          if (currentLayer === "y0") {
+            if (!c) {
+              btn.className = "h-14 rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)]/40 opacity-45 cursor-default text-xs text-[var(--muted-foreground)]";
+              btn.textContent = "空";
+            } else if (c.type === "pipe") {
+              btn.onclick = () => selectCell(key);
+              btn.className = `block-card h-14 rounded-lg border bg-[var(--background)] flex flex-col items-center justify-center p-1 cursor-pointer ${isSel ? "selected" : ""}`;
+              btn.style.borderColor = c.color;
+              btn.innerHTML = `<span class="text-sm font-bold leading-none" style="color:${c.color}">${c.dir}</span><span class="text-xs font-medium mt-0.5 leading-tight truncate max-w-full" style="color:${c.color}">${c.label}</span>`;
+            } else {
+              btn.onclick = () => selectCell(key);
+              btn.className = `block-card h-14 rounded-lg border-2 bg-[var(--card)] flex flex-col items-center justify-center p-1 cursor-pointer ${isSel ? "selected" : ""}`;
+              btn.style.borderColor = c.border;
+              if (c.type === "water") btn.style.backgroundColor = "rgba(59,130,246,0.12)";
+              btn.innerHTML = `<span class="text-xs font-bold leading-tight truncate max-w-full">${c.id} ${c.short}</span><span class="text-xs text-[var(--muted-foreground)] leading-tight truncate max-w-full">${c.sub}</span>`;
+            }
+          } else if (currentLayer === "y1") {
+            const info = c && c.y1;
+            const hi = info && (info.active || info.tall);
+            btn.onclick = c ? () => selectCell(key) : null;
+            btn.className = `block-card h-14 rounded-lg px-1 flex flex-col items-center justify-center text-center ${hi ? "border-2 cursor-pointer" : "border border-dashed border-[var(--border)] opacity-45"} ${isSel && c ? "selected" : ""}`;
+            if (hi) {
+              btn.style.borderColor = info.color;
+              btn.style.backgroundColor = info.tall ? "rgba(16,185,129,0.12)" : "rgba(34,197,94,0.10)";
+              btn.innerHTML = `<span class="text-xs font-bold leading-tight truncate max-w-full" style="color:${info.color}">${info.label}</span><span class="text-xs text-[var(--muted-foreground)] leading-tight truncate max-w-full">${info.sub}</span>`;
+            } else {
+              btn.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">空</span>`;
+            }
+          } else {
+            const hasCable = (c && c.cable) || EXTRA_CABLES.has(key);
+            btn.onclick = c ? () => selectCell(key) : null;
+            btn.className = `block-card h-14 rounded-lg px-1 flex flex-col items-center justify-center text-center ${hasCable ? "border-2" : "border border-dashed border-[var(--border)] opacity-35"} ${c ? "cursor-pointer" : "cursor-default"} ${isSel && c ? "selected" : ""}`;
+            if (hasCable) {
+              btn.style.borderColor = "#ef4444";
+              btn.style.backgroundColor = "rgba(239,68,68,0.12)";
+              btn.innerHTML = `<span class="text-xs font-bold" style="color:#ef4444">⚡ 线缆</span><span class="text-xs text-[var(--muted-foreground)] truncate max-w-full">${c && c.cable ? c.id : "过桥"}</span>`;
+            } else {
+              btn.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">-</span>`;
+            }
+          }
+
+          g.appendChild(btn);
+        }
+
+        row.appendChild(g);
+        container.appendChild(row);
+      }
+    }
+
+    function selectCell(key) {
+      selectedKey = key;
+      renderFuelGrid();
+      renderFuelInspector();
+    }
+
+    function renderFuelInspector() {
+      const c = CELLS[selectedKey];
+      const panel = document.getElementById("fuel-inspector");
+      if (!c) return;
+      const [x, z] = selectedKey.split(",");
+      const sideNames = { N:"北(上)", S:"南(下)", W:"西(左)", E:"东(右)", T:"顶(Y+1)", D:"底(Y-1)" };
+
+      panel.innerHTML = `
+        <div class="pb-3 border-b border-[var(--border)] flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">坐标 (X${x}, Z${z})</div>
+            <h3 class="text-sm font-bold mt-0.5">${c.title}</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded text-xs font-mono border border-[var(--border)]">${c.type === "pipe" ? "管道" : "方块"}</span>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs space-y-1">
+          <div><span class="text-[var(--muted-foreground)]">作用：</span><span class="font-medium">${c.recipe}</span></div>
+          <div><span class="text-[var(--muted-foreground)]">升级：</span><span class="font-medium">${c.upgrades}</span></div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-bold">侧面配置 / 接线方向</div>
+          ${Object.entries(c.sides).filter(([k,v]) => v !== "关闭" && v !== "无" && v !== "空").map(([k,v]) => `
+            <div class="flex items-start gap-2 text-xs bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5">
+              <span class="font-mono font-bold text-[var(--primary)] shrink-0">${sideNames[k]}</span>
+              <span>${v}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="space-y-1 pt-1 border-t border-[var(--border)]">
+          <div class="text-xs font-bold">实操提示</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]">
+            ${c.tips.map(t => `<li class="leading-relaxed">${t}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    renderFuelGrid();
+    renderFuelInspector();
+  </script>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

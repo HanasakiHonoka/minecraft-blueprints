@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 6×3 裂变燃料 + 聚乙烯丸联产蓝图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .block-card {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .block-card:hover {
+      transform: translateY(-2px);
+      z-index: 10;
+    }
+    .block-card.selected {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">裂变燃料 + 聚乙烯丸（HDPE）联产蓝图</h1>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">44 mB/t 燃料 + 2 聚乙烯丸/秒</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold border border-[var(--border)]">总占地 6×3 (左侧仅扩 2 列)</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          右侧原有 <strong>4×3 裂变燃料产线一格不动</strong> · 仅在西侧拼接 <strong>2×3 聚乙烯丸模块</strong>（+ 顶层 3 根氢气管道），直接复用 ④ 电解分离器的多余氢气与氧气
+        </p>
+      </div>
+
+      <!-- Layer Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] self-start sm:self-auto">
+        <button id="btn-y1" onclick="setLayer('y1')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          顶层 Y+1 (氢气跨管+投料)
+        </button>
+        <button id="btn-y0" onclick="setLayer('y0')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+          主层 Y0 (6×3机器)
+        </button>
+        <button id="btn-ym1" onclick="setLayer('ym1')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          底层 Y-1 (供电)
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">新增机器（西侧 2×3）</div>
+        <div class="text-sm font-bold mt-0.5">粉碎机×1 · PRC×2 · 气液×1 · 储罐×1</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">聚乙烯丸产能（满速）</div>
+        <div class="text-sm font-bold font-mono mt-0.5" style="color:#ec4899">2 个/秒 (~120 个/分钟)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">新增管道 / 电线</div>
+        <div class="text-sm font-bold font-mono mt-0.5">3 根氢气管道(Y+1) · 4 根电线(Y-1)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-[var(--muted-foreground)]">原有 4×3 改动项</div>
+        <div class="text-sm font-bold mt-0.5" style="color:#ef4444">仅改 ④ 电解分离器设置！</div>
+      </div>
+    </div>
+
+    <!-- Main Area: 6x3 Grid + Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: 6x3 Blueprint -->
+      <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="layer-title" class="text-sm font-bold">主层 Y0：西侧新增 2×3 聚乙烯丸模块 + 东侧原有 4×3 裂变产线</h2>
+            <p id="layer-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              左侧虚线框为新增聚乙烯丸区，右侧为原 4×3 燃料区；点击任意方块查看右侧 6 面精确配置。
+            </p>
+          </div>
+          <span class="text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            上北 N · 下南 S · 左西 W · 右东 E
+          </span>
+        </div>
+
+        <div class="overflow-x-auto pb-1">
+          <div class="min-w-[680px]">
+            <!-- Zone headers -->
+            <div class="grid gap-4 pl-8 mb-1.5 text-center text-xs font-semibold" style="grid-template-columns: 2fr 4fr;">
+              <div class="py-1 rounded-md border border-dashed" style="border-color:#ec4899;color:#ec4899;background:rgba(236,72,153,0.08)">
+                ✨ 新增：聚乙烯丸产线 (X-2 ~ X-1)
+              </div>
+              <div class="py-1 rounded-md border border-dashed border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--background)]">
+                原 4×3 裂变燃料产线（一格不动，仅调 ④ 设置）
+              </div>
+            </div>
+
+            <!-- Column coords -->
+            <div class="grid grid-cols-6 gap-4 pl-8 mb-1.5 text-center text-xs font-mono text-[var(--muted-foreground)]">
+              <div>X-2</div><div>X-1</div><div>X0</div><div>X1</div><div>X2</div><div>X3</div>
+            </div>
+
+            <!-- Grid rows -->
+            <div id="blueprint-grid" class="space-y-5"></div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#ec4899"></span>新增聚乙烯模块</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#38bdf8"></span>氢气/氧气复用途径</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f59e0b"></span>乙烯/燃料气体直连</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#22c55e"></span>物品直连</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#3b82f6"></span>液态水/液态乙烯</span>
+        </div>
+      </div>
+
+      <!-- Right: Inspector -->
+      <div id="inspector" class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      </div>
+    </div>
+
+    <!-- 3 Crucial Engineering Safeguards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="font-bold" style="color:#ef4444">⚠️ 关键防死锁 #1：④ 电解分离器双气倾倒</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          ④ 电解分离器的<strong>氢气和氧气必须同时设为「倾倒多余（Dump Excess）」</strong>，并装上 <strong>4 速度升级 + 8 能量升级</strong>（产 32 氢 / 16 氧）。
+        </p>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          这样哪怕聚乙烯丸箱子满了停止耗氢，或氧气过剩，都绝不会卡死裂变燃料的氧气供应！
+        </p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="font-bold" style="color:#eab308">⚠️ 关键防堵死 #2：T 储罐排掉多余 50% 乙烯</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          PRC 1 每造 1 个基材会产 <strong>100 mB 乙烯</strong>，但 PRC 2 造 1 个聚乙烯丸只吃 <strong>50 mB 液态乙烯</strong>。且 PRC 自身没有倾倒按钮，不处理多余乙烯必然堵死！
+        </p>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          在 (-2,1) 放一个<strong>基础化学品储罐并设为「倾倒多余」</strong>，既给液化机稳供乙烯，又自动排掉多余 50% 乙烯（也可在储罐顶面放台燃气发电机顺手发电）。
+        </p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="font-bold" style="color:#ec4899">✨ 农作物选择与进阶小技巧</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          P1 满速每 10 ticks 需 2 个生物燃料（<strong>4 个/秒</strong>）。往 P0 粉碎机喂<strong>西瓜片 / 马铃薯 / 苹果 / 甜菜</strong>（单果产 4~5 生物燃料），1 台满速普通粉碎机即可喂饱。
+        </p>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          如果需要直接出<strong>聚乙烯片（HDPE Sheet）</strong>，只需在 P3 (-1,2) 南面紧贴放一台<strong>富集仓</strong>（3 丸 → 1 片）即可无缝衔接。
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Columns x = -2, -1, 0, 1, 2, 3 ; Rows z = 0, 1, 2
+    const COLS = [-2, -1, 0, 1, 2, 3];
+
+    const BLOCKS = {
+      // ==================== NEW HDPE ZONE (X-2, X-1) ====================
+      "-2,0": {
+        id: "料", short: "农作物箱", sub: "西瓜/土豆等", isNew: true, role: "io", border: "#22c55e",
+        title: "📦 农作物输入箱 / 抽屉 / AE2 总线",
+        recipe: "向东喂给 P0 粉碎机制作生物燃料",
+        upgrades: "无",
+        flow: "约 1 个西瓜片/秒（产 4 生物燃料/秒）",
+        y1: { label: "留空", sub: "无方块", color: "var(--muted-foreground)" },
+        ym1: { hasCable: false },
+        sides: {
+          N: { type: "none", text: "无" },
+          S: { type: "none", text: "无" },
+          W: { type: "none", text: "无" },
+          E: { type: "out", text: "漏斗/物流管道/抽屉 → P0 粉碎机 (-1,0)" },
+          T: { type: "none", text: "无" },
+          D: { type: "none", text: "无" }
+        },
+        tips: ["推荐喂西瓜片、马铃薯、胡萝卜或苹果（每个粉碎得 4~5 生物燃料），也可以直接把现成的生物燃料塞进 P1。"]
+      },
+      "-1,0": {
+        id: "P0", short: "粉碎机", sub: "产生物燃料", isNew: true, role: "machine", border: "#ec4899",
+        title: "P0 粉碎机 (Crusher)",
+        recipe: "农作物 → 生物燃料（如 1 西瓜片 → 4 生物燃料）",
+        upgrades: "8 速度升级 + 8 能量升级",
+        flow: "输入 1 农作物/s → 输出 4 生物燃料/s",
+        y1: { label: "留空", sub: "也可顶面投农作物", color: "var(--muted-foreground)" },
+        ym1: { hasCable: true, isNew: true },
+        sides: {
+          N: { type: "none", text: "关闭" },
+          S: { type: "out", text: "物品输出（蓝，自动弹出）→ P1 加压反应室A" },
+          W: { type: "in", text: "物品输入（红）← (-2,0) 农作物箱" },
+          E: { type: "none", text: "关闭（贴着永恒水源，粉碎机不吃流体无影响）" },
+          T: { type: "none", text: "关闭（若不想占 -2,0 也可顶面投料）" },
+          D: { type: "energy", text: "能量输入（Y-1 通用线缆）" }
+        },
+        tips: ["如果你用产 2 生物燃料的树苗/种子，把粉碎机升级为「基础粉碎工厂」即可跟上节奏。"]
+      },
+      "-2,1": {
+        id: "T", short: "化学品储罐", sub: "乙烯倾倒多余!", isNew: true, role: "machine", border: "#eab308",
+        title: "T 基础化学品储罐（防乙烯堵死核心！）",
+        recipe: "中转乙烯气体，并自动倾倒多余的 50% 乙烯",
+        upgrades: "无需升级，无需供电",
+        flow: "入 10 mB/t 乙烯 → 出 5 mB/t 给 P2 + 倾倒多余 5 mB/t",
+        y1: { label: "可选:燃气发电", sub: "白嫖多余乙烯", color: "#eab308" },
+        ym1: { hasCable: false },
+        sides: {
+          N: { type: "none", text: "关闭" },
+          S: { type: "out", text: "气体输出（蓝，自动弹出）→ P2 气液转换机" },
+          W: { type: "none", text: "关闭" },
+          E: { type: "in", text: "气体输入（红）← P1 加压反应室A" },
+          T: { type: "none", text: "关闭（若放燃气发电机可改为输出）" },
+          D: { type: "none", text: "无需供电" }
+        },
+        tips: ["⚠️ 务必在界面右下角把模式切换为「倾倒多余（Dump Excess）」！", "因为 PRC 1 产出的乙烯是 PRC 2 消耗量的 2 倍，少了这个储罐倾倒多余，整条聚乙烯线很快会堵死。"]
+      },
+      "-1,1": {
+        id: "P1", short: "加压反应室A", sub: "基材+乙烯", isNew: true, role: "machine", border: "#ec4899",
+        title: "P1 加压反应室 A (PRC 1)",
+        recipe: "2 生物燃料 + 10 mB 水 + 100 mB 氢 → 1 基材 + 100 mB 乙烯",
+        upgrades: "8 速度升级 + 8 能量升级",
+        flow: "耗 10 mB/t 氢 + 1 mB/t 水 → 产 2 基材/s + 10 mB/t 乙烯",
+        y1: { label: "↙ 氢气加压管", sub: "向下灌入 P1", color: "#38bdf8", pipe: true },
+        ym1: { hasCable: true, isNew: true },
+        sides: {
+          N: { type: "in", text: "物品输入（红）← P0 粉碎机（生物燃料）" },
+          S: { type: "out", text: "物品输出（蓝，自动弹出）→ P3（基材）；⚠️气体关" },
+          W: { type: "out", text: "气体输出（蓝，自动弹出）→ T 储罐（乙烯）；⚠️物品关" },
+          E: { type: "in", text: "流体输入（红）← (0,1) 原有机械管道（直接借水！）" },
+          T: { type: "in", text: "气体输入（红）← Y+1 氢气加压管道" },
+          D: { type: "energy", text: "能量输入（Y-1 通用线缆）" }
+        },
+        tips: ["直接从原有的 (0,1) 机械管道借水，不用额外接水源！", "注意：南面只开「物品输出」，西面只开「气体输出」，避免串线。"]
+      },
+      "-2,2": {
+        id: "P2", short: "气液转换机", sub: "默认「液化」", isNew: true, role: "machine", border: "#3b82f6",
+        title: "P2 回旋式气液转换机（液化乙烯）",
+        recipe: "乙烯气体 → 液态乙烯 (1:1)",
+        upgrades: "3~8 速度升级 + 8 能量升级",
+        flow: "5 mB/t 乙烯气体 → 5 mB/t 液态乙烯",
+        y1: { label: "留空", sub: "方便检修", color: "var(--muted-foreground)" },
+        ym1: { hasCable: true, isNew: true },
+        sides: {
+          N: { type: "in", text: "气体输入（红）← T 化学品储罐（乙烯气体）" },
+          S: { type: "none", text: "关闭" },
+          W: { type: "none", text: "关闭" },
+          E: { type: "out", text: "流体输出（蓝，自动弹出）→ P3（液态乙烯）" },
+          T: { type: "none", text: "关闭" },
+          D: { type: "energy", text: "能量输入（Y-1 通用线缆）" }
+        },
+        tips: ["保持默认的「液化（Condensentrating）」模式即可，不要点成气化！"]
+      },
+      "-1,2": {
+        id: "P3", short: "加压反应室B", sub: "出 聚乙烯丸!", isNew: true, role: "hdpe", border: "#ec4899",
+        title: "P3 加压反应室 B (PRC 2) — 聚乙烯丸终点",
+        recipe: "1 基材 + 50 mB 液态乙烯 + 10 mB 氧 → 1 聚乙烯丸",
+        upgrades: "8 速度升级 + 8 能量升级",
+        flow: "稳定产出 2 个聚乙烯丸/秒（~120 个/分钟）",
+        y1: { label: "📦 聚乙烯丸箱", sub: "或放南侧/接富集仓", color: "#ec4899", active: true },
+        ym1: { hasCable: true, isNew: true },
+        sides: {
+          N: { type: "in", text: "物品输入（红）← P1（基材）；⚠️气体关" },
+          S: { type: "out", text: "物品输出（蓝）→ 接箱子/富集仓压片（与顶面二选一）" },
+          W: { type: "in", text: "流体输入（红）← P2（液态乙烯）" },
+          E: { type: "in", text: "气体输入（红）← ④ 电解分离器（直接借氧气！）" },
+          T: { type: "out", text: "物品输出（蓝）→ 顶面收聚乙烯丸（与南面二选一）" },
+          D: { type: "energy", text: "能量输入（Y-1 通用线缆）" }
+        },
+        tips: ["东面直接贴在 ④ 电解分离器西侧吃冗余氧气，省掉一根氧气管道！", "若想要聚乙烯片（HDPE Sheet），在南面 (-1,3) 贴一台富集仓自动弹出即可。"]
+      },
+
+      // ==================== EXISTING 4x3 FUEL ZONE (UNCHANGED!) ====================
+      "0,0": {
+        id: "W", short: "永恒水源块", sub: "原有不变", isNew: false, role: "water", border: "#3b82f6",
+        title: "💧 EvilCraft 永恒水源块（原有不变）",
+        recipe: "同时给燃料产线 + 聚乙烯产线无限供水",
+        upgrades: "无",
+        flow: "总需水 < 40 mB/t，永恒水源无限供应",
+        y1: { label: "留空", sub: "无方块", color: "var(--muted-foreground)" },
+        ym1: { hasCable: false },
+        sides: {
+          N: { type: "none", text: "无" },
+          S: { type: "out", text: "推水 → (0,1) 机械管道" },
+          W: { type: "none", text: "贴着 P0 粉碎机（无影响）" },
+          E: { type: "out", text: "推水 → ⑤ 气液转换机" },
+          T: { type: "none", text: "无" },
+          D: { type: "none", text: "无" }
+        },
+        tips: ["完全不需要移动。"]
+      },
+      "0,1": {
+        id: "水", short: "机械管道", sub: "顺便给P1供水", isNew: false, role: "pipe", border: "#3b82f6",
+        title: "🟦 机械管道（原有不变，自动多连西侧 P1）",
+        recipe: "把水送给南侧 ④ 电解分离器 + 西侧 P1 加压反应室A",
+        upgrades: "基础机械管道即可（1,000 mB/t 上限）",
+        flow: "约 35 mB/t 液态水",
+        y1: { label: "← 氢气加压管", sub: "悬空跨过水管道", color: "#38bdf8", pipe: true },
+        ym1: { hasCable: false },
+        sides: {
+          N: { type: "in", text: "接 (0,0) 永恒水源" },
+          S: { type: "out", text: "供水 → ④ 电解分离器" },
+          W: { type: "out", text: "✨ 自动连接并供水 → P1 加压反应室A" },
+          E: { type: "none", text: "不连 ⑥ 灌注器B" },
+          T: { type: "none", text: "上方 Y+1 走氢气加压管道（不同类管道不相连）" },
+          D: { type: "none", text: "无" }
+        },
+        tips: ["原位置不动！在西侧摆上 P1 后，这根机械管道会自动分流给 P1 供水。"]
+      },
+      "0,2": {
+        id: "④", short: "电解分离器", sub: "⚠️改双倾倒!", isNew: false, role: "modified", border: "#ef4444",
+        title: "④ 电解分离器（唯一需要调整配置的原有机器！）",
+        recipe: "2 水 → 2 氢气(顶面给P1) + 1 氧气(东给燃料 + 西给P3)",
+        upgrades: "⚠️ 升级为：4 速度升级 + 8 能量升级（产 32 氢 / 16 氧）",
+        flow: "需 10 mB/t 氢 + 1.11 mB/t 氧（富余部分自动倾倒）",
+        y1: { label: "↑ 氢气加压管", sub: "从顶面引出氢气", color: "#38bdf8", pipe: true },
+        ym1: { hasCable: true },
+        sides: {
+          N: { type: "in", text: "流体输入（红）← (0,1) 水管道（不变）" },
+          S: { type: "none", text: "关闭" },
+          W: { type: "out", text: "✨ 新增：气体输出 2（氧气，自动弹出）→ P3 聚乙烯" },
+          E: { type: "out", text: "气体输出 2（氧气，自动弹出）→ ⑧ 裂变燃料（不变）" },
+          T: { type: "out", text: "✨ 新增：气体输出 1（氢气，自动弹出）→ Y+1 管道 → P1" },
+          D: { type: "energy", text: "能量输入（Y-1 通用线缆）" }
+        },
+        tips: [
+          "⚠️ 最关键设置：把界面里「氢气」和「氧气」两侧都设为「倾倒多余（Dump Excess）」！",
+          "在气体侧面配置页，可以把「东面」和「西面」同时点成「输出 2（氧气）」，把「顶面」点成「输出 1（氢气）」。",
+          "速度升级加到 4 个即可（32 氢 / 16 氧，足够两条线同时满速跑）。"
+        ]
+      },
+      "1,0": {
+        id: "⑤", short: "气液转换机", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "⑤ 回旋式气液转换机（原有不变）",
+        recipe: "气化模式：水 → 水蒸气", upgrades: "原有不变", flow: "0.22 mB/t 水蒸气",
+        y1: { label: "留空", sub: "不变", color: "var(--muted-foreground)" }, ym1: { hasCable: true },
+        sides: { N:{type:"none",text:"关"}, S:{type:"out",text:"水蒸气→⑥"}, W:{type:"in",text:"水←W"}, E:{type:"none",text:"关"}, T:{type:"none",text:"关"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "2,0": {
+        id: "①", short: "富集仓", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "① 富集仓（原有不变）",
+        recipe: "铀锭 → 黄饼铀", upgrades: "8速+8能", flow: "1.76 黄饼铀/s",
+        y1: { label: "📦 铀锭投料", sub: "原有不变", color: "#22c55e", active: true }, ym1: { hasCable: true },
+        sides: { N:{type:"none",text:"关"}, S:{type:"none",text:"关"}, W:{type:"none",text:"关"}, E:{type:"out",text:"黄饼→②"}, T:{type:"in",text:"铀锭"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "3,0": {
+        id: "②", short: "氧化机 A", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "② 化学氧化机 A（原有不变）",
+        recipe: "黄饼铀 → 氧化铀", upgrades: "8速+8能", flow: "22 mB/t 氧化铀",
+        y1: { label: "留空", sub: "不变", color: "var(--muted-foreground)" }, ym1: { hasCable: true },
+        sides: { N:{type:"none",text:"关"}, S:{type:"out",text:"氧化铀→⑨"}, W:{type:"in",text:"黄饼←①"}, E:{type:"none",text:"关"}, T:{type:"none",text:"关"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "1,1": {
+        id: "⑥", short: "灌注器 B", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "⑥ 化学灌注器 B（原有不变）",
+        recipe: "水蒸气 + 三氧化硫 → 硫酸", upgrades: "原有不变", flow: "0.22 mB/t 硫酸",
+        y1: { label: "留空", sub: "不变", color: "var(--muted-foreground)" }, ym1: { hasCable: true },
+        sides: { N:{type:"in",text:"水蒸气←⑤"}, S:{type:"in",text:"SO₃←⑧"}, W:{type:"none",text:"关"}, E:{type:"out",text:"硫酸→⑦"}, T:{type:"none",text:"关"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "2,1": {
+        id: "⑦", short: "溶解室", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "⑦ 化学溶解室（原有不变）",
+        recipe: "萤石 + 硫酸 → 氢氟酸", upgrades: "8速+8能+8气体", flow: "22 mB/t 氢氟酸",
+        y1: { label: "📦 萤石投料", sub: "原有不变", color: "#22c55e", active: true }, ym1: { hasCable: true },
+        sides: { N:{type:"none",text:"关"}, S:{type:"none",text:"关"}, W:{type:"in",text:"硫酸←⑥"}, E:{type:"out",text:"氢氟酸→⑨"}, T:{type:"in",text:"萤石"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "3,1": {
+        id: "⑨", short: "灌注器 C", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "⑨ 化学灌注器 C（原有不变）",
+        recipe: "氧化铀 + 氢氟酸 → 六氟化铀", upgrades: "8速+8能", flow: "44 mB/t UF₆",
+        y1: { label: "留空", sub: "不变", color: "var(--muted-foreground)" }, ym1: { hasCable: true },
+        sides: { N:{type:"in",text:"氧化铀←②"}, S:{type:"out",text:"UF₆→⑩"}, W:{type:"in",text:"氢氟酸←⑦"}, E:{type:"none",text:"关"}, T:{type:"none",text:"关"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "1,2": {
+        id: "⑧", short: "灌注器 A", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "⑧ 化学灌注器 A（原有不变）",
+        recipe: "SO₂ + O₂ → SO₃", upgrades: "原有不变", flow: "0.22 mB/t SO₃",
+        y1: { label: "留空", sub: "不变", color: "var(--muted-foreground)" }, ym1: { hasCable: true },
+        sides: { N:{type:"out",text:"SO₃→⑥"}, S:{type:"none",text:"关"}, W:{type:"in",text:"氧气←④"}, E:{type:"in",text:"SO₂←③"}, T:{type:"none",text:"关"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "2,2": {
+        id: "③", short: "氧化机 B", sub: "原有不变", isNew: false, role: "old", border: "var(--border)",
+        title: "③ 化学氧化机 B（原有不变）",
+        recipe: "硫粉 → 二氧化硫", upgrades: "原有不变", flow: "0.22 mB/t SO₂",
+        y1: { label: "📦 硫粉投料", sub: "原有不变", color: "#22c55e", active: true }, ym1: { hasCable: true },
+        sides: { N:{type:"none",text:"关"}, S:{type:"none",text:"关"}, W:{type:"out",text:"SO₂→⑧"}, E:{type:"none",text:"关"}, T:{type:"in",text:"硫粉"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      },
+      "3,2": {
+        id: "⑩", short: "离心机", sub: "44mB/t燃料", isNew: false, role: "old", border: "#10b981",
+        title: "⑩ 同位素离心机（原有不变）",
+        recipe: "UF₆ → 裂变燃料", upgrades: "8速+8能", flow: "44 mB/t 裂变燃料",
+        y1: { label: "⑩ 上半截", sub: "2格高占用", color: "#10b981", tall: true }, ym1: { hasCable: true },
+        sides: { N:{type:"in",text:"UF₆←⑨"}, S:{type:"out",text:"燃料→裂变堆"}, W:{type:"none",text:"关"}, E:{type:"out",text:"燃料→裂变堆"}, T:{type:"none",text:"禁用"}, D:{type:"energy",text:"电"} },
+        tips: ["保持原有配置不动。"]
+      }
+    };
+
+    // Horizontal arrows between (x,z) and (x+1,z)
+    const H_ARROWS = {
+      "-2,0": { dir: "→", color: "#22c55e" },
+      "-2,1": { dir: "←", color: "#f59e0b" },
+      "-1,1": { dir: "←", color: "#3b82f6" },
+      "-2,2": { dir: "→", color: "#3b82f6" },
+      "-1,2": { dir: "←", color: "#38bdf8" },
+      "0,0":  { dir: "→", color: "#3b82f6" },
+      "2,0":  { dir: "→", color: "#22c55e" },
+      "1,1":  { dir: "→", color: "#eab308" },
+      "2,1":  { dir: "→", color: "#f59e0b" },
+      "0,2":  { dir: "→", color: "#38bdf8" },
+      "1,2":  { dir: "←", color: "#f59e0b" }
+    };
+
+    // Vertical arrows between (x,z) and (x,z+1)
+    const V_ARROWS = {
+      "-1,0": { dir: "↓", label: "生燃", color: "#22c55e" },
+      "-2,1": { dir: "↓", label: "乙烯", color: "#f59e0b" },
+      "-1,1": { dir: "↓", label: "基材", color: "#22c55e" },
+      "0,0":  { dir: "↓", label: "水", color: "#3b82f6" },
+      "1,0":  { dir: "↓", label: "蒸汽", color: "#f59e0b" },
+      "3,0":  { dir: "↓", label: "氧铀", color: "#f59e0b" },
+      "0,1":  { dir: "↓", label: "水", color: "#3b82f6" },
+      "1,1":  { dir: "↑", label: "SO₃", color: "#f59e0b" },
+      "3,1":  { dir: "↓", label: "UF₆", color: "#f59e0b" }
+    };
+
+    let currentLayer = "y0";
+    let selectedKey = "0,2";
+
+    function setLayer(layer) {
+      currentLayer = layer;
+      ["y1", "y0", "ym1"].forEach(l => {
+        const btn = document.getElementById("btn-" + l);
+        btn.className = "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors " +
+          (l === layer ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      });
+
+      const titles = {
+        y1: ["顶层 Y+1：3 根氢气跨顶管道 + 原料/成品接口", "只需 3 根基础加压管道从 ④ 电解分离器顶面跨过水管道连进 P1 顶面即可送氢！右侧 X2 列投料完全不变。"],
+        y0: ["主层 Y0：西侧新增 2×3 聚乙烯丸模块 + 东侧原有 4×3 裂变产线", "左侧为新增聚乙烯丸模块，右侧原 4×3 一格不动；点击 ④ 电解分离器 或任意新机器查看 6 面配置。"],
+        ym1: ["底层 Y-1：地下供电层（新增 4 根电线无缝对接原电网）", "原有 10 根线缆不动，只需往西多铺 4 根通用线缆就能同时给 P0/P1/P2/P3 供电（T 储罐无需供电）。"]
+      };
+      document.getElementById("layer-title").textContent = titles[layer][0];
+      document.getElementById("layer-subtitle").textContent = titles[layer][1];
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const container = document.getElementById("blueprint-grid");
+      container.innerHTML = "";
+
+      for (let z = 0; z < 3; z++) {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2";
+
+        const zTag = document.createElement("div");
+        zTag.className = "w-6 text-xs font-mono text-[var(--muted-foreground)] text-right shrink-0";
+        zTag.textContent = "Z" + z;
+        row.appendChild(zTag);
+
+        const cellsRow = document.createElement("div");
+        cellsRow.className = "grid grid-cols-6 gap-4 flex-1 relative";
+
+        COLS.forEach((x, idx) => {
+          const key = `${x},${z}`;
+          const b = BLOCKS[key];
+          const isSel = key === selectedKey;
+
+          const cellWrap = document.createElement("div");
+          cellWrap.className = "relative";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => selectBlock(key);
+
+          if (currentLayer === "y0") {
+            let bgTint = "var(--background)";
+            if (b.role === "hdpe") bgTint = "rgba(236,72,153,0.16)";
+            else if (b.role === "modified") bgTint = "rgba(239,68,68,0.14)";
+            else if (b.isNew) bgTint = "rgba(236,72,153,0.06)";
+            else if (b.role === "old") bgTint = "var(--background)";
+
+            const opacity = b.role === "old" ? "opacity-80" : "";
+            btn.className = `block-card w-full h-20 rounded-xl border-2 px-1.5 py-1 flex flex-col items-center justify-center text-center cursor-pointer relative ${opacity} ${isSel ? "selected" : ""}`;
+            btn.style.borderColor = b.border;
+            btn.style.backgroundColor = bgTint;
+            btn.innerHTML = `
+              <span class="text-xs font-bold leading-tight">${b.id} ${b.short}</span>
+              <span class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-tight">${b.sub}</span>
+              ${key === "-1,2" ? `<span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-1.5 rounded text-xs font-mono font-bold text-white whitespace-nowrap" style="background:#ec4899">↓ 聚乙烯丸</span>` : ""}
+              ${key === "3,2" ? `<span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-1.5 rounded text-xs font-mono font-bold text-white whitespace-nowrap" style="background:#10b981">→ 裂变堆</span>` : ""}
+            `;
+          } else if (currentLayer === "y1") {
+            const info = b.y1;
+            const isHi = info.pipe || info.active || info.tall;
+            const styleClass = info.pipe ? "border-2" : info.active ? "border-2" : info.tall ? "border-2 border-dashed" : "border border-dashed opacity-50";
+            btn.className = `block-card w-full h-20 rounded-xl px-1.5 py-1 flex flex-col items-center justify-center text-center cursor-pointer ${styleClass} ${isSel ? "selected" : ""}`;
+            btn.style.borderColor = isHi ? info.color : "var(--border)";
+            btn.style.backgroundColor = info.pipe ? "rgba(56,189,248,0.16)" : info.active ? "rgba(34,197,94,0.12)" : info.tall ? "rgba(16,185,129,0.12)" : "var(--background)";
+            btn.innerHTML = `
+              <span class="text-xs font-bold leading-tight" style="color:${isHi ? info.color : 'var(--muted-foreground)'}">${info.label}</span>
+              <span class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-tight">${info.sub}</span>
+            `;
+          } else {
+            const cable = b.ym1.hasCable;
+            const isNewCable = b.ym1.isNew;
+            btn.className = `block-card w-full h-20 rounded-xl px-1.5 py-1 flex flex-col items-center justify-center text-center cursor-pointer ${cable ? "border-2" : "border border-dashed opacity-40"} ${isSel ? "selected" : ""}`;
+            btn.style.borderColor = isNewCable ? "#ec4899" : cable ? "#ef4444" : "var(--border)";
+            btn.style.backgroundColor = isNewCable ? "rgba(236,72,153,0.15)" : cable ? "rgba(239,68,68,0.10)" : "var(--background)";
+            btn.innerHTML = cable
+              ? `<span class="text-xs font-bold" style="color:${isNewCable ? '#ec4899' : '#ef4444'}">${isNewCable ? '✨ 新增电线' : '⚡ 原有电线'}</span><span class="text-xs text-[var(--muted-foreground)] mt-0.5">供 ${b.id}</span>`
+              : `<span class="text-xs text-[var(--muted-foreground)]">无需供电</span>`;
+          }
+
+          cellWrap.appendChild(btn);
+
+          // Horizontal arrows (Y0)
+          if (currentLayer === "y0" && idx < COLS.length - 1 && H_ARROWS[key]) {
+            const arr = H_ARROWS[key];
+            const badge = document.createElement("div");
+            badge.className = "absolute top-1/2 -right-3.5 -translate-y-1/2 translate-x-1/2 z-30 pointer-events-none";
+            badge.innerHTML = `<span class="px-1 rounded text-xs font-bold leading-none bg-[var(--card)] border" style="color:${arr.color};border-color:${arr.color}">${arr.dir}</span>`;
+            cellWrap.appendChild(badge);
+          }
+
+          // Vertical arrows (Y0)
+          if (currentLayer === "y0" && z < 2 && V_ARROWS[key]) {
+            const arr = V_ARROWS[key];
+            const badge = document.createElement("div");
+            badge.className = "absolute -bottom-3.5 left-1/2 -translate-x-1/2 translate-y-1/2 z-30 pointer-events-none";
+            badge.innerHTML = `<span class="px-1 rounded text-xs font-bold leading-tight bg-[var(--card)] border whitespace-nowrap" style="color:${arr.color};border-color:${arr.color}">${arr.dir}${arr.label}</span>`;
+            cellWrap.appendChild(badge);
+          }
+
+          // Y+1 Hydrogen Pipe Path Arrows
+          if (currentLayer === "y1") {
+            if (key === "0,1") {
+              const bUp = document.createElement("div");
+              bUp.className = "absolute -bottom-3.5 left-1/2 -translate-x-1/2 translate-y-1/2 z-30 pointer-events-none";
+              bUp.innerHTML = `<span class="px-1 rounded text-xs font-bold bg-[var(--card)] border" style="color:#38bdf8;border-color:#38bdf8">↑ 氢</span>`;
+              cellWrap.appendChild(bUp);
+            }
+            if (key === "-1,1") {
+              const bLeft = document.createElement("div");
+              bLeft.className = "absolute top-1/2 -right-3.5 -translate-y-1/2 translate-x-1/2 z-30 pointer-events-none";
+              bLeft.innerHTML = `<span class="px-1 rounded text-xs font-bold bg-[var(--card)] border" style="color:#38bdf8;border-color:#38bdf8">←</span>`;
+              cellWrap.appendChild(bLeft);
+            }
+          }
+
+          cellsRow.appendChild(cellWrap);
+        });
+
+        row.appendChild(cellsRow);
+        container.appendChild(row);
+      }
+    }
+
+    function selectBlock(key) {
+      selectedKey = key;
+      renderGrid();
+      renderInspector();
+    }
+
+    function sideStyle(type) {
+      if (type === "in") return { bg: "rgba(239,68,68,0.16)", border: "#ef4444", color: "#ef4444", tag: "输入" };
+      if (type === "out") return { bg: "rgba(59,130,246,0.16)", border: "#3b82f6", color: "#3b82f6", tag: "输出" };
+      if (type === "energy") return { bg: "rgba(34,197,94,0.16)", border: "#22c55e", color: "#22c55e", tag: "供电" };
+      return { bg: "var(--background)", border: "var(--border)", color: "var(--muted-foreground)", tag: "关闭" };
+    }
+
+    function renderInspector() {
+      const b = BLOCKS[selectedKey];
+      const panel = document.getElementById("inspector");
+      const [x, z] = selectedKey.split(",");
+      const sideNames = { N: "北(上)", S: "南(下)", W: "西(左)", E: "东(右)", T: "顶(Y+1)", D: "底(Y-1)" };
+
+      const miniBox = (code, label) => {
+        const s = sideStyle(b.sides[code].type);
+        return `<div class="rounded-md border p-1.5 text-center text-xs font-semibold" style="background:${s.bg};border-color:${s.border};color:${s.color}">${label}<div class="font-normal">${s.tag}</div></div>`;
+      };
+
+      const statusBadge = b.role === "modified"
+        ? `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#ef4444">需改设置</span>`
+        : b.isNew
+        ? `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#ec4899">新增方块</span>`
+        : `<span class="px-2 py-0.5 rounded text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">原有不变</span>`;
+
+      panel.innerHTML = `
+        <div class="pb-3 border-b border-[var(--border)] flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">主层坐标 (X${x}, Z${z})</div>
+            <h3 class="text-sm font-bold mt-0.5">${b.title}</h3>
+          </div>
+          ${statusBadge}
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs space-y-1">
+          <div><span class="text-[var(--muted-foreground)]">配方：</span><span class="font-medium">${b.recipe}</span></div>
+          <div><span class="text-[var(--muted-foreground)]">流量：</span><span class="font-mono font-semibold">${b.flow}</span></div>
+          <div><span class="text-[var(--muted-foreground)]">升级：</span><span class="font-medium">${b.upgrades}</span></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold">Mekanism 6 面配置</div>
+          <div class="grid grid-cols-3 gap-1.5 max-w-[230px] mx-auto">
+            <div>${miniBox("T", "顶")}</div>
+            <div>${miniBox("N", "北")}</div>
+            <div>${miniBox("D", "底")}</div>
+            <div>${miniBox("W", "西")}</div>
+            <div class="rounded-md border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-xs font-bold">${b.id}</div>
+            <div>${miniBox("E", "东")}</div>
+            <div></div>
+            <div>${miniBox("S", "南")}</div>
+            <div></div>
+          </div>
+
+          <div class="space-y-1 pt-1">
+            ${["T","N","S","W","E","D"].filter(k => b.sides[k].type !== "none" || b.sides[k].text.includes("⚠️") || b.sides[k].text.includes("✨")).map(k => {
+              const s = sideStyle(b.sides[k].type);
+              return `
+                <div class="flex items-start gap-2 text-xs bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5">
+                  <span class="font-mono font-bold shrink-0" style="color:${s.color}">${sideNames[k]}</span>
+                  <span>${b.sides[k].text}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="space-y-1 pt-1 border-t border-[var(--border)]">
+          <div class="text-xs font-bold">避坑提示</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]">
+            ${b.tips.map(t => `<li class="leading-relaxed">${t}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    renderGrid();
+    renderInspector();
+  </script>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

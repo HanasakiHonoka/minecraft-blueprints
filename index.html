@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 Mekanism 裂变反应堆与产线规划蓝图库</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+
+  <main class="max-w-7xl mx-auto p-4 sm:p-8 space-y-8">
+    <!-- Hero -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">All the Mods 9</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">Mekanism 10.4 精确核对</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Mekanism 裂变反应堆 · 燃料产线 · 钠冷发电交互式蓝图库</h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+        从前期 7×7×7 起步（44 mB/t）、4×3 极限贴脸压缩、6×3 联产聚乙烯丸，到 11×11×11 终局钠冷裂变 + 热力锅炉 + 工业涡轮机（26.24 MFE/t）的完整交互式方块布局图与 6 面配置说明。点击下方任意卡片即可直接对照搭建。
+      </p>
+    </section>
+
+    <!-- Blueprint Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <a href="./blueprints/fissile_fuel_blueprint.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">01 · 起步教学版</span>
+          <span class="text-xs font-mono font-semibold" style="color:#10b981">44 mB/t · 11×7</span>
+        </div>
+        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">基础裂变燃料产线与工艺流程图</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          适合初次搭建 Mekanism 裂变燃料线。包含 <strong>11×7 无交叉平面管道图</strong>（每段气体管道物理隔离，零串气）与 <strong>全链路 SVG 工艺流程图</strong>，支持地下 Y-1 供电层显隐切换。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">10 台核心机器</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">SVG 流程图</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">适配 7×7×7</span>
+        </div>
+      </a>
+
+      <a href="./blueprints/compact_fissile_fuel_4x3.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">02 · 极致省地版</span>
+          <span class="text-xs font-mono font-semibold" style="color:#38bdf8">44 mB/t · 4×3 (12格)</span>
+        </div>
+        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">超紧凑 4×3 贴脸直连裂变燃料产线</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          面积较 11×7 缩小 <strong>84%</strong>！利用自动弹出实现 <strong>0 根内部气体管道</strong>，仅需 1 根水管道 + 10 根地下电线，三种固体原料一字对齐在 X2 列顶面。内置 <strong>Y+1 / Y0 / Y-1 三层视图</strong>与 6 面配置器。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">0 根内部气管</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">3 层交互视图</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">6 面配置指南</span>
+        </div>
+      </a>
+
+      <a href="./blueprints/compact_fuel_and_hdpe_6x3.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">03 · 副产联产版</span>
+          <span class="text-xs font-mono font-semibold" style="color:#ec4899">44 mB/t + 2 聚乙烯丸/秒</span>
+        </div>
+        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">6×3 裂变燃料 + 聚乙烯丸（HDPE）联产蓝图</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          保留原有 4×3 产线一格不动，西侧无缝扩展 <strong>2×3 聚乙烯丸模块</strong>，复用电解分离器多余氢气和氧气。内置<strong>双气倾倒防死锁</strong>与<strong>储罐倾倒多余乙烯防堵死</strong>完整方案。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">120 聚乙烯丸/分</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">防死锁设计</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">原布局零拆改</span>
+        </div>
+      </a>
+
+      <a href="./blueprints/endgame_11x11_masterplan.html" class="group block bg-[var(--card)] border-2 hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="border-color:var(--primary);text-decoration:none;color:inherit;">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono px-2 py-0.5 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">04 · 终局毕业版</span>
+          <span class="text-xs font-mono font-semibold" style="color:#10b981">328 mB/t · 26.24 MFE/t</span>
+        </div>
+        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">11×11×11 终局钠冷核电站总规划</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          一站式终局核电总装：<strong>8×5 终局燃料产线（17 台，350 mB/t 上限）</strong> + <strong>11×11×11 满烧裂变堆</strong> + <strong>9×9×9 热力锅炉</strong> + <strong>13×13×18 工业涡轮机</strong>（端口 0 格贴脸直连，稳发 26.24 MFE/t + 32.8 mB/t 钋）。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">钠冷无损闭环</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">三联总装图</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)]">兼容聚乙烯拓展</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+      <h2 class="text-sm font-bold">各尺寸裂变堆与水冷/钠冷安全上限速查（ATM9 默认配置）</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-4">反应堆尺寸</th>
+              <th class="py-2 pr-4">满排组件数 (最大燃烧)</th>
+              <th class="py-2 pr-4">水冷不损坏上限</th>
+              <th class="py-2 pr-4">钠冷不损坏上限</th>
+              <th class="py-2">推荐玩法</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] font-mono">
+            <tr><td class="py-2 pr-4 font-bold">7×7×7</td><td class="py-2 pr-4">52 mB/t</td><td class="py-2 pr-4" style="color:#10b981">90.1 mB/t</td><td class="py-2 pr-4">180.2 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">前期起步，水冷随便拉满（配 4×3 / 6×3 产线）</td></tr>
+            <tr><td class="py-2 pr-4 font-bold">9×9×9</td><td class="py-2 pr-4">150 mB/t</td><td class="py-2 pr-4" style="color:#10b981">159.6 mB/t</td><td class="py-2 pr-4">319.2 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">水冷可满烧的最大正方体</td></tr>
+            <tr><td class="py-2 pr-4 font-bold" style="color:var(--primary)">11×11×11</td><td class="py-2 pr-4 font-bold">328 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">248.9 mB/t</td><td class="py-2 pr-4" style="color:#10b981">497.8 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">水冷限速 ≤240；终局上 9×9×9 钠冷锅炉 + 13×13×18 涡轮满烧</td></tr>
+            <tr><td class="py-2 pr-4 font-bold">15×15×15</td><td class="py-2 pr-4">1,020 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">487.0 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">974.0 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">单区块最大尺寸</td></tr>
+            <tr><td class="py-2 pr-4 font-bold">18×18×18</td><td class="py-2 pr-4">1,920 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">717.7 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">1,435.4 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">跨区块极限尺寸</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/nav.js"></script>
+</body>
+</html>
