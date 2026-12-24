@@ -1,0 +1,72 @@
+{
+  "siteTitle": "MC 模组蓝图库",
+  "siteSubtitle": "纯静态 Git 驱动 · 通用整合包机器布局与建筑小帮手蓝图档案馆",
+  "items": [
+    {
+      "id": "mek-fissile-fuel-11x7",
+      "title": "基础裂变燃料产线与工艺流程图",
+      "type": "diagram",
+      "modpack": "ATM9",
+      "mods": ["Mekanism", "EvilCraft"],
+      "tags": ["裂变燃料", "流程图", "零串气", "前期起步"],
+      "size": "11×7",
+      "highlight": "44 mB/t · 10台",
+      "summary": "适合初次搭建 Mekanism 裂变燃料线。包含 11×7 无交叉平面管道图（每段不同气体物理隔离，零串气）与全链路 SVG 工艺流程图，支持地下 Y-1 供电层显隐切换。",
+      "path": "blueprints/mekanism/fissile_fuel_blueprint.html",
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "mek-compact-fuel-4x3",
+      "title": "超紧凑 4×3 贴脸直连裂变燃料产线",
+      "type": "diagram",
+      "modpack": "ATM9",
+      "mods": ["Mekanism", "EvilCraft"],
+      "tags": ["裂变燃料", "超紧凑", "贴脸直连", "0气管"],
+      "size": "4×3 (12格)",
+      "highlight": "44 mB/t · 缩小84%",
+      "summary": "利用自动弹出实现 0 根内部气体管道，仅需 1 根水管道 + 10 根地下电线，铀锭/萤石/硫粉一字对齐在 X2 列顶面。内置 Y+1 / Y0 / Y-1 三层视图与 6 面配置器。",
+      "path": "blueprints/mekanism/compact_fissile_fuel_4x3.html",
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "mek-fuel-hdpe-6x3",
+      "title": "6×3 裂变燃料 + 聚乙烯丸（HDPE）联产蓝图",
+      "type": "diagram",
+      "modpack": "ATM9",
+      "mods": ["Mekanism", "EvilCraft"],
+      "tags": ["裂变燃料", "聚乙烯丸", "HDPE", "联产"],
+      "size": "6×3 (18格)",
+      "highlight": "44 mB/t + 2丸/秒",
+      "summary": "保留原有 4×3 产线一格不动，西侧无缝拼接 2×3 聚乙烯丸模块，复用电解分离器多余氢气和氧气。内置双气倾倒防死锁与储罐倾倒多余乙烯防堵死方案。",
+      "path": "blueprints/mekanism/compact_fuel_and_hdpe_6x3.html",
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "mek-endgame-11x11-masterplan",
+      "title": "11×11×11 终局钠冷核电站总规划",
+      "type": "diagram",
+      "modpack": "ATM9",
+      "mods": ["Mekanism", "EvilCraft"],
+      "tags": ["钠冷闭环", "热力锅炉", "工业涡轮", "终局发电"],
+      "size": "8×5 燃料 + 堆/锅/轮",
+      "highlight": "328 mB/t · 26.24 MFE/t",
+      "summary": "一站式终局核电总装：8×5 终局燃料产线（17 台，350 mB/t 上限）+ 11×11×11 满烧裂变堆 + 9×9×9 热力锅炉 + 13×13×18 工业涡轮机，端口 0 格贴脸直连。",
+      "path": "blueprints/mekanism/endgame_11x11_masterplan.html",
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "example-bg2-9x9-room",
+      "title": "【示例】建筑小帮手 2：9×9 简洁工业风房间框架",
+      "type": "gadget",
+      "format": "Building Gadgets 2",
+      "modpack": "通用",
+      "mods": ["Building Gadgets", "Vanilla"],
+      "tags": ["示例模板", "建筑小帮手", "基地框架", "9x9"],
+      "size": "9×5×9",
+      "highlight": "一键复制蓝图码",
+      "summary": "这是一条演示建筑小帮手蓝图管理方式的示例条目：支持一键复制蓝图代码到剪贴板、自动解析建筑尺寸与方块材料清单、下载 .txt 备份。你可以直接替换为自己的真实建筑蓝图！",
+      "path": "gadgets/example-bg2-9x9-room.txt",
+      "updatedAt": "2026-12-24"
+    }
+  ]
+}

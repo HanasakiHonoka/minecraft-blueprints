@@ -3,119 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATM9 Mekanism 裂变反应堆与产线规划蓝图库</title>
+  <title>MC 模组蓝图库 · 通用产线布局与建筑小帮手蓝图馆</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="site-nav"></div>
 
-  <main class="max-w-7xl mx-auto p-4 sm:p-8 space-y-8">
+  <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
+
     <!-- Hero -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-3">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">All the Mods 9</span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">Mekanism 10.4 精确核对</span>
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-2 max-w-3xl">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">纯静态 · 零数据库</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">多整合包 / 多模组通用</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组机器布局 &amp; 建筑小帮手蓝图库</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          所有内容由 Git 仓库中的 <code class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)]">data/catalog.json</code> 统一索引，无需任何数据库。支持按整合包、模组、类型筛选，随时扩展任意模组的产线规划图或建筑小帮手蓝图码。
+        </p>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Mekanism 裂变反应堆 · 燃料产线 · 钠冷发电交互式蓝图库</h1>
-      <p class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
-        从前期 7×7×7 起步（44 mB/t）、4×3 极限贴脸压缩、6×3 联产聚乙烯丸，到 11×11×11 终局钠冷裂变 + 热力锅炉 + 工业涡轮机（26.24 MFE/t）的完整交互式方块布局图与 6 面配置说明。点击下方任意卡片即可直接对照搭建。
-      </p>
-    </section>
-
-    <!-- Blueprint Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <a href="./blueprints/fissile_fuel_blueprint.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">01 · 起步教学版</span>
-          <span class="text-xs font-mono font-semibold" style="color:#10b981">44 mB/t · 11×7</span>
-        </div>
-        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">基础裂变燃料产线与工艺流程图</h2>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          适合初次搭建 Mekanism 裂变燃料线。包含 <strong>11×7 无交叉平面管道图</strong>（每段气体管道物理隔离，零串气）与 <strong>全链路 SVG 工艺流程图</strong>，支持地下 Y-1 供电层显隐切换。
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">10 台核心机器</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">SVG 流程图</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">适配 7×7×7</span>
-        </div>
-      </a>
-
-      <a href="./blueprints/compact_fissile_fuel_4x3.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">02 · 极致省地版</span>
-          <span class="text-xs font-mono font-semibold" style="color:#38bdf8">44 mB/t · 4×3 (12格)</span>
-        </div>
-        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">超紧凑 4×3 贴脸直连裂变燃料产线</h2>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          面积较 11×7 缩小 <strong>84%</strong>！利用自动弹出实现 <strong>0 根内部气体管道</strong>，仅需 1 根水管道 + 10 根地下电线，三种固体原料一字对齐在 X2 列顶面。内置 <strong>Y+1 / Y0 / Y-1 三层视图</strong>与 6 面配置器。
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">0 根内部气管</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">3 层交互视图</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">6 面配置指南</span>
-        </div>
-      </a>
-
-      <a href="./blueprints/compact_fuel_and_hdpe_6x3.html" class="group block bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="text-decoration:none;color:inherit;">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">03 · 副产联产版</span>
-          <span class="text-xs font-mono font-semibold" style="color:#ec4899">44 mB/t + 2 聚乙烯丸/秒</span>
-        </div>
-        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">6×3 裂变燃料 + 聚乙烯丸（HDPE）联产蓝图</h2>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          保留原有 4×3 产线一格不动，西侧无缝扩展 <strong>2×3 聚乙烯丸模块</strong>，复用电解分离器多余氢气和氧气。内置<strong>双气倾倒防死锁</strong>与<strong>储罐倾倒多余乙烯防堵死</strong>完整方案。
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">120 聚乙烯丸/分</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">防死锁设计</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">原布局零拆改</span>
-        </div>
-      </a>
-
-      <a href="./blueprints/endgame_11x11_masterplan.html" class="group block bg-[var(--card)] border-2 hover:border-[var(--primary)] rounded-2xl p-5 space-y-3 transition-colors" style="border-color:var(--primary);text-decoration:none;color:inherit;">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono px-2 py-0.5 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">04 · 终局毕业版</span>
-          <span class="text-xs font-mono font-semibold" style="color:#10b981">328 mB/t · 26.24 MFE/t</span>
-        </div>
-        <h2 class="text-lg font-bold group-hover:text-[var(--primary)] transition-colors">11×11×11 终局钠冷核电站总规划</h2>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          一站式终局核电总装：<strong>8×5 终局燃料产线（17 台，350 mB/t 上限）</strong> + <strong>11×11×11 满烧裂变堆</strong> + <strong>9×9×9 热力锅炉</strong> + <strong>13×13×18 工业涡轮机</strong>（端口 0 格贴脸直连，稳发 26.24 MFE/t + 32.8 mB/t 钋）。
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">钠冷无损闭环</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">三联总装图</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)]">兼容聚乙烯拓展</span>
-        </div>
-      </a>
-    </section>
-
-    <!-- Quick Reference Table -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-      <h2 class="text-sm font-bold">各尺寸裂变堆与水冷/钠冷安全上限速查（ATM9 默认配置）</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse min-w-[600px]">
-          <thead>
-            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-              <th class="py-2 pr-4">反应堆尺寸</th>
-              <th class="py-2 pr-4">满排组件数 (最大燃烧)</th>
-              <th class="py-2 pr-4">水冷不损坏上限</th>
-              <th class="py-2 pr-4">钠冷不损坏上限</th>
-              <th class="py-2">推荐玩法</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border)] font-mono">
-            <tr><td class="py-2 pr-4 font-bold">7×7×7</td><td class="py-2 pr-4">52 mB/t</td><td class="py-2 pr-4" style="color:#10b981">90.1 mB/t</td><td class="py-2 pr-4">180.2 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">前期起步，水冷随便拉满（配 4×3 / 6×3 产线）</td></tr>
-            <tr><td class="py-2 pr-4 font-bold">9×9×9</td><td class="py-2 pr-4">150 mB/t</td><td class="py-2 pr-4" style="color:#10b981">159.6 mB/t</td><td class="py-2 pr-4">319.2 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">水冷可满烧的最大正方体</td></tr>
-            <tr><td class="py-2 pr-4 font-bold" style="color:var(--primary)">11×11×11</td><td class="py-2 pr-4 font-bold">328 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">248.9 mB/t</td><td class="py-2 pr-4" style="color:#10b981">497.8 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">水冷限速 ≤240；终局上 9×9×9 钠冷锅炉 + 13×13×18 涡轮满烧</td></tr>
-            <tr><td class="py-2 pr-4 font-bold">15×15×15</td><td class="py-2 pr-4">1,020 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">487.0 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">974.0 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">单区块最大尺寸</td></tr>
-            <tr><td class="py-2 pr-4 font-bold">18×18×18</td><td class="py-2 pr-4">1,920 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">717.7 mB/t</td><td class="py-2 pr-4" style="color:#f59e0b">1,435.4 mB/t</td><td class="py-2 font-sans text-[var(--muted-foreground)]">跨区块极限尺寸</td></tr>
-          </tbody>
-        </table>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="./gadget-tool.html" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">
+          ➕ 录入 / 解析建筑蓝图
+        </a>
+        <span id="stat-badge" class="px-3 py-2 rounded-lg text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+          加载中...
+        </span>
       </div>
     </section>
+
+    <!-- Search & Dynamic Multi-Filter Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="search-input" type="search" placeholder="搜索标题、模组、整合包、标签或简介（如：裂变、聚乙烯、建筑小帮手、ATM9）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+
+        <!-- Type filter -->
+        <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] self-start sm:self-auto shrink-0">
+          <button type="button" data-type="all" onclick="setType('all')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">全部</button>
+          <button type="button" data-type="diagram" onclick="setType('diagram')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">📐 布局图</button>
+          <button type="button" data-type="gadget" onclick="setType('gadget')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">🏗️ 建筑小帮手</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Modpack & Mod Filter Rows -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-[var(--border)] text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-semibold">整合包：</span>
+          <div id="modpack-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-semibold">模组：</span>
+          <div id="mod-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center space-y-2">
+      <div class="text-sm font-bold">没有找到匹配的蓝图</div>
+      <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索词或重置筛选条件，或者点击右上角「录入 / 解析助手」新增一条蓝图。</p>
+      <button type="button" onclick="resetFilters()" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">重置全部筛选</button>
+    </div>
+
   </main>
 
+  <!-- Building Gadgets Blueprint Detail Modal -->
+  <div id="gadget-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-start justify-between gap-3">
+        <div>
+          <div id="modal-meta" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
+          <h3 id="modal-title" class="text-base font-bold mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">关闭 ✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <p id="modal-summary" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+
+        <!-- Parsed stats -->
+        <div id="modal-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+        <!-- Parsed materials -->
+        <div id="modal-materials-wrap" class="hidden space-y-2">
+          <div class="font-bold text-[var(--foreground)]">自动解析的方块材料清单</div>
+          <div id="modal-materials" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Raw Blueprint String -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)]">蓝图代码（粘贴到游戏内「模板管理器」）</span>
+            <span id="modal-char-count" class="font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <textarea id="modal-code" readonly rows="5" class="w-full p-3 rounded-lg font-mono text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-end gap-2 bg-[var(--background)]/50">
+        <button id="modal-download-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">⬇️ 下载 .txt</button>
+        <button id="modal-copy-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 一键复制蓝图码</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
+
+  <script src="./assets/bg-parser.js"></script>
   <script src="./assets/nav.js"></script>
+  <script>
+    const DRAFTS_KEY = "mc-bp-local-drafts";
+    let allItems = [];
+    let state = { query: "", type: "all", modpack: "all", mod: "all" };
+    const gadgetCache = new Map();
+    let currentModalCode = "";
+    let currentModalId = "";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
+    }
+
+    function readHash() {
+      if (location.hash === "#type=diagram") state.type = "diagram";
+      else if (location.hash === "#type=gadget") state.type = "gadget";
+      else state.type = "all";
+    }
+
+    function getLocalDrafts() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function deleteDraft(id) {
+      const next = getLocalDrafts().filter(d => d.id !== id);
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(next));
+      loadCatalog();
+      showToast("已删除本地草稿");
+    }
+
+    async function loadCatalog() {
+      let repoItems = [];
+      try {
+        const res = await fetch("./data/catalog.json?v=" + Date.now());
+        const data = await res.json();
+        repoItems = Array.isArray(data.items) ? data.items : [];
+      } catch (e) {
+        console.error("Failed to load catalog.json", e);
+      }
+
+      const drafts = getLocalDrafts().map(d => ({ ...d, isLocalDraft: true }));
+      allItems = [...drafts, ...repoItems];
+
+      const diagramCount = allItems.filter(i => i.type === "diagram").length;
+      const gadgetCount = allItems.filter(i => i.type === "gadget").length;
+      document.getElementById("stat-badge").textContent = `共 ${allItems.length} 条（布局 ${diagramCount} · 建筑 ${gadgetCount}）`;
+
+      renderFilterPills();
+      renderCards();
+    }
+
+    function pillClass(active) {
+      return active
+        ? "px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll(".type-btn").forEach(btn => {
+        const active = btn.dataset.type === state.type;
+        btn.className = "type-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors " +
+          (active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      });
+
+      const modpacks = ["all", ...new Set(allItems.map(i => i.modpack).filter(Boolean))];
+      document.getElementById("modpack-filters").innerHTML = modpacks.map(mp => `
+        <button type="button" onclick="setModpack('${mp.replace(/'/g, "\\'")}')" class="${pillClass(state.modpack === mp)}">
+          ${mp === "all" ? "全部" : mp}
+        </button>
+      `).join("");
+
+      const mods = ["all", ...new Set(allItems.flatMap(i => i.mods || []).filter(Boolean))];
+      document.getElementById("mod-filters").innerHTML = mods.map(m => `
+        <button type="button" onclick="setMod('${m.replace(/'/g, "\\'")}')" class="${pillClass(state.mod === m)}">
+          ${m === "all" ? "全部" : m}
+        </button>
+      `).join("");
+    }
+
+    function setType(t) { state.type = t; renderFilterPills(); renderCards(); }
+    function setModpack(mp) { state.modpack = mp; renderFilterPills(); renderCards(); }
+    function setMod(m) { state.mod = m; renderFilterPills(); renderCards(); }
+    function resetFilters() {
+      state = { query: "", type: "all", modpack: "all", mod: "all" };
+      document.getElementById("search-input").value = "";
+      renderFilterPills();
+      renderCards();
+    }
+
+    function matches(item) {
+      if (state.type !== "all" && item.type !== state.type) return false;
+      if (state.modpack !== "all" && item.modpack !== state.modpack) return false;
+      if (state.mod !== "all" && !(item.mods || []).includes(state.mod)) return false;
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        const hay = [item.title, item.summary, item.modpack, item.highlight, item.size, item.format, ...(item.mods || []), ...(item.tags || [])]
+          .filter(Boolean).join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    async function getGadgetCode(item) {
+      if (item.inlineCode) return item.inlineCode;
+      if (gadgetCache.has(item.path)) return gadgetCache.get(item.path);
+      const res = await fetch("./" + item.path);
+      const text = (await res.text()).trim();
+      gadgetCache.set(item.path, text);
+      return text;
+    }
+
+    async function copyGadgetDirect(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+      try {
+        const code = await getGadgetCode(item);
+        await navigator.clipboard.writeText(code);
+        showToast("已复制「" + item.title + "」蓝图代码！");
+      } catch (_) {
+        openGadgetModal(id);
+      }
+    }
+
+    async function openGadgetModal(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+      const code = await getGadgetCode(item);
+      currentModalCode = code;
+      currentModalId = item.id;
+
+      const parsed = window.BGParser.parse(code);
+      document.getElementById("modal-meta").textContent = `${item.modpack || "通用"} · ${(item.mods || []).join(" / ")} · ${item.format || parsed.format}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-summary").textContent = item.summary || "";
+      document.getElementById("modal-code").value = code;
+      document.getElementById("modal-char-count").textContent = `${code.length.toLocaleString()} 字符`;
+
+      const stats = [
+        { k: "识别格式", v: parsed.format },
+        { k: "结构尺寸", v: parsed.dimensions || item.size || "未标注" },
+        { k: "方块种类", v: parsed.materials.length ? `${parsed.materials.length} 种` : "未解析" },
+        { k: "方块总数", v: parsed.totalBlocks ? `${parsed.totalBlocks.toLocaleString()} 个` : "未解析" }
+      ];
+      document.getElementById("modal-stats").innerHTML = stats.map(s => `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2">
+          <div class="text-[var(--muted-foreground)]">${s.k}</div>
+          <div class="font-mono font-bold mt-0.5 truncate">${s.v}</div>
+        </div>
+      `).join("");
+
+      const matWrap = document.getElementById("modal-materials-wrap");
+      if (parsed.materials.length > 0) {
+        matWrap.classList.remove("hidden");
+        document.getElementById("modal-materials").innerHTML = parsed.materials.map(m => `
+          <div class="flex items-center justify-between gap-2 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5 font-mono">
+            <span class="truncate">${m.name}</span>
+            ${m.count !== null ? `<span class="font-bold text-[var(--primary)] shrink-0">×${m.count}</span>` : ""}
+          </div>
+        `).join("");
+      } else {
+        matWrap.classList.add("hidden");
+      }
+
+      document.getElementById("gadget-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("gadget-modal").classList.add("hidden");
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("modal-copy-btn").onclick = async () => {
+      await navigator.clipboard.writeText(currentModalCode);
+      showToast("蓝图代码已复制到剪贴板！");
+    };
+    document.getElementById("modal-download-btn").onclick = () => {
+      downloadText((currentModalId || "blueprint") + ".txt", currentModalCode);
+    };
+    document.getElementById("gadget-modal").onclick = (e) => {
+      if (e.target.id === "gadget-modal") closeModal();
+    };
+
+    function renderCards() {
+      const list = allItems.filter(matches);
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(item => {
+        const isGadget = item.type === "gadget";
+        const typeBadge = isGadget
+          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#8b5cf6">🏗️ 建筑小帮手</span>`
+          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📐 交互布局图</span>`;
+
+        const draftBadge = item.isLocalDraft
+          ? `<span class="px-2 py-0.5 rounded text-xs font-mono font-semibold" style="background:rgba(245,158,11,0.18);color:#f59e0b">本地草稿(未入库)</span>`
+          : "";
+
+        const actions = isGadget
+          ? `
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="copyGadgetDirect('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 一键复制蓝图码</button>
+              <button type="button" onclick="openGadgetModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">🔍 详情 / 材料清单</button>
+              ${item.isLocalDraft ? `<button type="button" onclick="deleteDraft('${item.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs text-red-400 border border-[var(--border)] cursor-pointer">删除草稿</button>` : ""}
+            </div>
+          `
+          : `
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">更新于 ${item.updatedAt || "-"}</span>
+              <a href="./${item.path}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">打开交互蓝图 →</a>
+            </div>
+          `;
+
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 flex flex-col justify-between gap-3 transition-colors">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${typeBadge}
+                  <span class="px-2 py-0.5 rounded text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${item.modpack || "通用"}</span>
+                  ${draftBadge}
+                </div>
+                ${item.highlight ? `<span class="text-xs font-mono font-semibold" style="color:var(--success)">${item.highlight}</span>` : ""}
+              </div>
+
+              <div>
+                <h2 class="text-base font-bold leading-snug">${item.title}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">${item.summary || ""}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                ${item.size ? `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">尺寸 ${item.size}</span>` : ""}
+                ${(item.mods || []).map(m => `<span class="px-2 py-0.5 rounded bg-[var(--background)] text-[var(--primary)]">${m}</span>`).join("")}
+                ${(item.tags || []).map(t => `<span class="px-2 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]">#${t}</span>`).join("")}
+              </div>
+            </div>
+
+            ${actions}
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.query = e.target.value.trim();
+      renderCards();
+    });
+    window.addEventListener("hashchange", () => {
+      readHash();
+      renderFilterPills();
+      renderCards();
+    });
+
+    readHash();
+    loadCatalog();
+  </script>
 </body>
 </html>
