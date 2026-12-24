@@ -1,4 +1,4 @@
-name: Deploy ATM9 Mekanism Blueprints to GitHub Pages
+name: Deploy Minecraft Blueprints to GitHub Pages
 
 on:
   push:
