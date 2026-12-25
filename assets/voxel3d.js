@@ -1,6 +1,6 @@
 // Zero-dependency Interactive 3D Minecraft Voxel Viewer (Pure HTML5 Canvas)
-// Features: Orbit drag, zoom, pan, layer slicing (all / build-stack / single-layer),
-// hidden-face culling, pipe/cable/cube shapes, N/S/E/W compass, hover & click 3D picking, material highlight.
+// Features: Orbit drag, zoom, pan, layer slicing (all / stack / single), glass X-ray toggle,
+// opaque & glass hidden-face culling, pipe/cable/cube shapes, N/S/E/W compass, hover & click 3D picking.
 window.Voxel3DViewer = class Voxel3DViewer {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
@@ -13,8 +13,8 @@ window.Voxel3DViewer = class Voxel3DViewer {
     this.bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 };
 
     // Camera spherical coordinates
-    this.yaw = -Math.PI / 4;      // Horizontal orbit angle
-    this.pitch = Math.PI / 5.2;   // Vertical tilt angle
+    this.yaw = -Math.PI / 4;
+    this.pitch = Math.PI / 5.2;
     this.zoom = 1.0;
     this.panX = 0;
     this.panY = 0;
@@ -23,10 +23,11 @@ window.Voxel3DViewer = class Voxel3DViewer {
     this.layerMode = "all";       // "all" | "stack" | "single"
     this.activeY = 0;
     this.showLabels = true;
-    this.highlightKey = null;     // Highlight all voxels matching category/id
+    this.hideGlass = false;
+    this.highlightKey = null;
 
     // Picking & Interaction
-    this.hitPolys = [];           // Drawn front-most polygons for exact hit testing
+    this.hitPolys = [];
     this.hoveredVoxel = null;
     this.selectedVoxel = null;
     this.dragging = false;
@@ -104,6 +105,11 @@ window.Voxel3DViewer = class Voxel3DViewer {
 
   setShowLabels(show) {
     this.showLabels = !!show;
+    this.render();
+  }
+
+  setHideGlass(hide) {
+    this.hideGlass = !!hide;
     this.render();
   }
 
@@ -196,7 +202,6 @@ window.Voxel3DViewer = class Voxel3DViewer {
     window.addEventListener("resize", () => this.resize());
   }
 
-  // Project 3D world point (wx, wy, wz) into camera space & 2D screen space
   _project(wx, wy, wz, cx, cy, cz, scale) {
     const x = wx - cx;
     const y = wy - cy;
@@ -205,16 +210,13 @@ window.Voxel3DViewer = class Voxel3DViewer {
     const cosY = Math.cos(this.yaw), sinY = Math.sin(this.yaw);
     const cosP = Math.cos(this.pitch), sinP = Math.sin(this.pitch);
 
-    // Rotate around Y (yaw)
     const rx = x * cosY - z * sinY;
     const rz1 = x * sinY + z * cosY;
 
-    // Rotate around X (pitch)
     const ry = y * cosP - rz1 * sinP;
     const rz = y * sinP + rz1 * cosP;
 
-    // Subtle perspective for depth feel without distorting block alignment
-    const persp = 1 / (1 - rz * 0.012);
+    const persp = 1 / (1 - rz * 0.008);
     const sx = this.width * 0.5 + this.panX + rx * scale * persp;
     const sy = this.height * 0.52 + this.panY - ry * scale * persp;
 
@@ -222,7 +224,6 @@ window.Voxel3DViewer = class Voxel3DViewer {
   }
 
   _shadeColor(hexOrHsl, factor) {
-    // Fast RGB shade helper supporting #rrggbb and hsl()
     if (!hexOrHsl) return "#64748b";
     if (hexOrHsl.startsWith("#") && hexOrHsl.length === 7) {
       const r = Math.min(255, Math.max(0, Math.round(parseInt(hexOrHsl.slice(1, 3), 16) * factor)));
@@ -250,7 +251,6 @@ window.Voxel3DViewer = class Voxel3DViewer {
   }
 
   _pick(mx, my) {
-    // Search in reverse draw order (front-most first)
     for (let i = this.hitPolys.length - 1; i >= 0; i--) {
       const hp = this.hitPolys[i];
       if (this._pointInPoly(mx, my, hp.pts)) return hp.voxel;
@@ -264,8 +264,6 @@ window.Voxel3DViewer = class Voxel3DViewer {
 
     const isLight = document.documentElement.classList.contains("light");
     ctx.clearRect(0, 0, this.width, this.height);
-
-    // Subtle canvas background
     ctx.fillStyle = isLight ? "#f1f5f9" : "#0b1220";
     ctx.fillRect(0, 0, this.width, this.height);
 
@@ -284,10 +282,10 @@ window.Voxel3DViewer = class Voxel3DViewer {
     const span = Math.max(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1, 3);
     const scale = (Math.min(this.width, this.height) * 0.62 / span) * this.zoom;
 
-    // 1. Draw subtle reference floor grid & N/S/E/W compass at minY (or activeY in single mode)
+    // 1. Floor grid & N/S/E/W compass
     const gridY = (this.layerMode === "single" ? this.activeY : minY) - 0.5;
     ctx.save();
-    ctx.strokeStyle = isLight ? "rgba(100,116,139,0.22)" : "rgba(148,163,184,0.16)";
+    ctx.strokeStyle = isLight ? "rgba(100,116,139,0.20)" : "rgba(148,163,184,0.14)";
     ctx.lineWidth = 1;
     for (let gx = minX; gx <= maxX + 1; gx++) {
       const a = this._project(gx - 0.5, gridY, minZ - 0.5, cx, cy, cz, scale);
@@ -300,12 +298,11 @@ window.Voxel3DViewer = class Voxel3DViewer {
       ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
     }
 
-    // Compass labels (Minecraft coordinates: -Z = North, +Z = South, -X = West, +X = East)
     const compassPts = [
       { label: "北 N (-Z)", x: cx, z: minZ - 1.35, color: "#ef4444" },
       { label: "南 S (+Z)", x: cx, z: maxZ + 1.35, color: "#38bdf8" },
-      { label: "西 W (-X)", x: minX - 1.45, z: cz, color: "#94a3b8" },
-      { label: "东 E (+X)", x: maxX + 1.45, z: cz, color: "#94a3b8" }
+      { label: "西 W (-X)", x: minX - 1.5, z: cz, color: "#94a3b8" },
+      { label: "东 E (+X)", x: maxX + 1.5, z: cz, color: "#94a3b8" }
     ];
     ctx.font = "bold 12px monospace";
     ctx.textAlign = "center";
@@ -317,33 +314,35 @@ window.Voxel3DViewer = class Voxel3DViewer {
     }
     ctx.restore();
 
-    // 2. Filter visible voxels according to layerMode
+    // 2. Filter visible voxels
     const visible = [];
-    const visibleSet = new Set();
+    const opaqueSet = new Set();
+    const glassSet = new Set();
     for (const v of this.voxels) {
+      if (this.hideGlass && v.alpha < 0.95) continue;
       if (this.layerMode === "single" && v.y !== this.activeY) continue;
       if (this.layerMode === "stack" && v.y > this.activeY) continue;
       visible.push(v);
-      if (v.shape === "cube" && v.alpha >= 0.99 && !(this.layerMode === "stack" && v.y < this.activeY)) {
-        visibleSet.add(`${v.x},${v.y},${v.z}`);
+
+      const isGhost = this.layerMode === "stack" && v.y < this.activeY;
+      if (v.shape === "cube" && !isGhost) {
+        if (v.alpha >= 0.99) opaqueSet.add(`${v.x},${v.y},${v.z}`);
+        else glassSet.add(`${v.x},${v.y},${v.z}`);
       }
     }
 
-    // Camera forward vector (pointing from scene toward camera)
     const cosY = Math.cos(this.yaw), sinY = Math.sin(this.yaw);
     const cosP = Math.cos(this.pitch), sinP = Math.sin(this.pitch);
     const camDirX = sinY * cosP;
     const camDirY = sinP;
     const camDirZ = cosY * cosP;
 
-    // Sort back-to-front by projection onto camera view vector (exact painter's order for axis-aligned voxel grid!)
     visible.sort((a, b) => {
       const da = a.x * camDirX + a.y * camDirY + a.z * camDirZ;
       const db = b.x * camDirX + b.y * camDirY + b.z * camDirZ;
       return da - db;
     });
 
-    // Face definitions (normal, 4 corners in [-0.5, 0.5], shade multiplier)
     const FACES = [
       { n: [0, 1, 0],  c: [[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]],  shade: 1.14, isTop: true },
       { n: [0, -1, 0], c: [[-1,-1,1],[1,-1,1],[1,-1,-1],[-1,-1,-1]], shade: 0.62 },
@@ -354,36 +353,36 @@ window.Voxel3DViewer = class Voxel3DViewer {
     ];
 
     this.hitPolys = [];
-    const outlineNormal = isLight ? "rgba(15,23,42,0.35)" : "rgba(15,23,42,0.65)";
+    const outlineNormal = isLight ? "rgba(15,23,42,0.32)" : "rgba(15,23,42,0.62)";
 
     for (const v of visible) {
       const isGhostBelow = this.layerMode === "stack" && v.y < this.activeY;
       const isDimmedByFilter = this.highlightKey && v.category !== this.highlightKey;
       const isHovered = this.hoveredVoxel === v;
       const isSelected = this.selectedVoxel === v;
+      const isGlass = v.alpha < 0.99;
 
       let alpha = v.alpha;
-      if (isGhostBelow) alpha *= 0.24;
-      if (isDimmedByFilter) alpha *= 0.14;
-      if (isHovered || isSelected) alpha = Math.max(alpha, 0.95);
+      if (isGhostBelow) alpha *= 0.22;
+      if (isDimmedByFilter) alpha *= 0.12;
+      if (isHovered || isSelected) alpha = Math.max(alpha, 0.92);
 
-      // Half-extents based on shape (pipe & cable look sleeker so machines stand out!)
-      let hx = 0.48, hy = 0.48, hz = 0.48;
-      if (v.shape === "pipe") { hx = 0.24; hy = 0.24; hz = 0.24; }
+      let hx = 0.49, hy = 0.49, hz = 0.49;
+      if (v.shape === "pipe") { hx = 0.22; hy = 0.22; hz = 0.22; }
       else if (v.shape === "cable") { hx = 0.17; hy = 0.14; hz = 0.17; }
       else if (v.shape === "chest") { hx = 0.42; hy = 0.42; hz = 0.42; }
+      else if (v.shape === "rotor") { hx = 0.28; hy = 0.50; hz = 0.28; }
 
       let topCenter = null;
 
       for (const f of FACES) {
-        // Backface culling
         const dot = f.n[0] * camDirX + f.n[1] * camDirY + f.n[2] * camDirZ;
         if (dot <= 0.001) continue;
 
-        // Neighbor occlusion culling (skip interior faces of solid opaque cubes)
         if (v.shape === "cube" && !isGhostBelow && !isHovered && !isSelected && !this.highlightKey) {
           const nk = `${v.x + f.n[0]},${v.y + f.n[1]},${v.z + f.n[2]}`;
-          if (visibleSet.has(nk)) continue;
+          if (opaqueSet.has(nk)) continue;
+          if (isGlass && glassSet.has(nk)) continue;
         }
 
         const pts = f.c.map(corner =>
@@ -412,13 +411,13 @@ window.Voxel3DViewer = class Voxel3DViewer {
           ctx.strokeStyle = "#facc15";
           ctx.lineWidth = 1.6;
         } else {
-          ctx.strokeStyle = outlineNormal;
-          ctx.lineWidth = v.shape === "cube" ? 0.9 : 0.7;
+          ctx.strokeStyle = isGlass ? "rgba(56,189,248,0.28)" : outlineNormal;
+          ctx.lineWidth = v.shape === "cube" ? 0.85 : 0.7;
         }
         ctx.stroke();
         ctx.restore();
 
-        if (!isGhostBelow) {
+        if (!isGhostBelow && (!isGlass || this.layerMode === "single" || this.highlightKey === v.category)) {
           this.hitPolys.push({ pts, voxel: v });
         }
 
@@ -430,7 +429,6 @@ window.Voxel3DViewer = class Voxel3DViewer {
         }
       }
 
-      // Draw crisp short label on top face when enabled and zoomed enough
       if (this.showLabels && v.short && topCenter && !isGhostBelow && !isDimmedByFilter && scale >= 20) {
         ctx.save();
         ctx.font = `bold ${Math.min(13, Math.max(11, Math.round(scale * 0.27)))}px sans-serif`;

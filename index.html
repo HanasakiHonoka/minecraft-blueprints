@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC 模组蓝图库 · 3D 产线布局与建筑小帮手蓝图馆</title>
+  <title>MC 模组蓝图库 · 3D 多方块 / 产线布局 / 建筑小帮手蓝图馆</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
@@ -16,12 +16,12 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="space-y-2 max-w-3xl">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">🧊 3D 交互逐层预览</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">纯静态 · 零数据库 · 多模组通用</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">🧊 3D 逐层切片搭建</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">多方块 · 机器产线 · 建筑小帮手</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组机器布局 &amp; 建筑小帮手 3D 蓝图库</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组蓝图库（多方块 / 产线 / 建筑）</h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-          所有布局与建筑蓝图均支持 <strong>3D 鼠标旋转视角、逐层切片搭建视图、点击查看每个方块详情与同类高亮</strong>，由 Git 仓库中的 <code class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)]">data/catalog.json</code> 统一索引。
+          覆盖 <strong>裂变堆 / 热力锅炉 / 工业涡轮机等多方块结构</strong>、<strong>紧凑机器产线</strong> 与 <strong>建筑小帮手蓝图</strong>，全部支持 3D 自由旋转、隐藏玻璃透视、逐层切片与点击高亮定位，由 Git 仓库中的 <code class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)]">data/catalog.json</code> 零数据库统一管理。
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -29,7 +29,7 @@
           🧊 打开 3D 预览器
         </a>
         <a href="./gadget-tool.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]" style="text-decoration:none;color:var(--foreground);">
-          ➕ 录入 / 解析建筑蓝图
+          ➕ 录入建筑蓝图
         </a>
         <span id="stat-badge" class="px-3 py-2 rounded-lg text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
           加载中...
@@ -39,12 +39,13 @@
 
     <!-- Search & Dynamic Multi-Filter Bar -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="search-input" type="search" placeholder="搜索标题、模组、整合包、标签或简介（如：裂变、聚乙烯、建筑小帮手、ATM9）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+      <div class="flex flex-col md:flex-row gap-3">
+        <input id="search-input" type="search" placeholder="搜索标题、模组、整合包、标签（如：热力锅炉、涡轮机、裂变、聚乙烯、建筑小帮手）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
 
-        <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] self-start sm:self-auto shrink-0">
+        <div class="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] self-start md:self-auto shrink-0">
           <button type="button" data-type="all" onclick="setType('all')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">全部</button>
-          <button type="button" data-type="diagram" onclick="setType('diagram')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">📐 布局图</button>
+          <button type="button" data-type="multiblock" onclick="setType('multiblock')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">🏛️ 多方块</button>
+          <button type="button" data-type="diagram" onclick="setType('diagram')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">📐 产线布局</button>
           <button type="button" data-type="gadget" onclick="setType('gadget')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">🏗️ 建筑小帮手</button>
         </div>
       </div>
@@ -64,10 +65,9 @@
     <!-- Cards Grid -->
     <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
 
-    <!-- Empty state -->
     <div id="empty-state" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center space-y-2">
       <div class="text-sm font-bold">没有找到匹配的蓝图</div>
-      <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索词或重置筛选条件，或者点击「录入 / 解析助手」新增一条蓝图。</p>
+      <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索词或重置筛选条件。</p>
       <button type="button" onclick="resetFilters()" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">重置全部筛选</button>
     </div>
 
@@ -131,7 +131,8 @@
     }
 
     function readHash() {
-      if (location.hash === "#type=diagram") state.type = "diagram";
+      if (location.hash === "#type=multiblock") state.type = "multiblock";
+      else if (location.hash === "#type=diagram") state.type = "diagram";
       else if (location.hash === "#type=gadget") state.type = "gadget";
       else state.type = "all";
     }
@@ -161,9 +162,10 @@
       const drafts = getLocalDrafts().map(d => ({ ...d, isLocalDraft: true }));
       allItems = [...drafts, ...repoItems];
 
-      const diagramCount = allItems.filter(i => i.type === "diagram").length;
-      const gadgetCount = allItems.filter(i => i.type === "gadget").length;
-      document.getElementById("stat-badge").textContent = `共 ${allItems.length} 条（布局 ${diagramCount} · 建筑 ${gadgetCount}）`;
+      const mbCount = allItems.filter(i => i.type === "multiblock").length;
+      const dCount = allItems.filter(i => i.type === "diagram").length;
+      const gCount = allItems.filter(i => i.type === "gadget").length;
+      document.getElementById("stat-badge").textContent = `共 ${allItems.length} 条（多方块 ${mbCount} · 产线 ${dCount} · 建筑 ${gCount}）`;
 
       renderFilterPills();
       renderCards();
@@ -236,9 +238,7 @@
         const code = await getGadgetCode(item);
         await navigator.clipboard.writeText(code);
         showToast("已复制「" + item.title + "」蓝图代码！");
-      } catch (_) {
-        openGadgetModal(id);
-      }
+      } catch (_) { openGadgetModal(id); }
     }
 
     async function openGadgetModal(id) {
@@ -322,25 +322,37 @@
       empty.classList.add("hidden");
 
       grid.innerHTML = list.map(item => {
-        const isGadget = item.type === "gadget";
-        const typeBadge = isGadget
-          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#8b5cf6">🏗️ 建筑小帮手</span>`
-          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📐 交互布局图</span>`;
+        const href3d = `./viewer3d.html?id=${encodeURIComponent(item.id)}`;
+        let typeBadge = `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📐 产线布局</span>`;
+        if (item.type === "multiblock") {
+          typeBadge = `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#f59e0b">🏛️ 多方块结构</span>`;
+        } else if (item.type === "gadget") {
+          typeBadge = `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#8b5cf6">🏗️ 建筑小帮手</span>`;
+        }
+
         const draftBadge = item.isLocalDraft
           ? `<span class="px-2 py-0.5 rounded text-xs font-mono font-semibold" style="background:rgba(245,158,11,0.18);color:#f59e0b">本地草稿</span>`
           : "";
-        const href3d = `./viewer3d.html?id=${encodeURIComponent(item.id)}`;
 
-        const actions = isGadget
-          ? `
+        let actions = "";
+        if (item.type === "multiblock") {
+          actions = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">3D 逐层切片 · 支持透视玻璃</span>
+              <a href="${href3d}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">🧊 进入 3D 逐层搭建 →</a>
+            </div>
+          `;
+        } else if (item.type === "gadget") {
+          actions = `
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
               <a href="${href3d}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">🧊 3D 逐层预览</a>
               <button type="button" onclick="copyGadgetDirect('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">📋 复制蓝图码</button>
               <button type="button" onclick="openGadgetModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">材料清单</button>
               ${item.isLocalDraft ? `<button type="button" onclick="deleteDraft('${item.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs text-red-400 border border-[var(--border)] cursor-pointer">删除</button>` : ""}
             </div>
-          `
-          : `
+          `;
+        } else {
+          actions = `
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
               <span class="text-xs font-mono text-[var(--muted-foreground)]">更新于 ${item.updatedAt || "-"}</span>
               <div class="flex items-center gap-2">
@@ -349,6 +361,7 @@
               </div>
             </div>
           `;
+        }
 
         return `
           <article class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 flex flex-col justify-between gap-3 transition-colors">

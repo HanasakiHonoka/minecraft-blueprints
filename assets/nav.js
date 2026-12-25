@@ -31,11 +31,12 @@
     const isLight = document.documentElement.classList.contains("light");
 
     const navItems = [
-      { href: rootPrefix + "index.html", label: "🏠 全部蓝图", active: isHome && !location.hash },
+      { href: rootPrefix + "index.html", label: "🏠 全部", active: isHome && !location.hash },
+      { href: rootPrefix + "index.html#type=multiblock", label: "🏛️ 多方块结构", active: location.hash === "#type=multiblock" },
       { href: rootPrefix + "index.html#type=diagram", label: "📐 机器布局", active: isBlueprint || location.hash === "#type=diagram" },
       { href: rootPrefix + "index.html#type=gadget", label: "🏗️ 建筑小帮手", active: location.hash === "#type=gadget" },
-      { href: current3dHref, label: "🧊 3D 交互预览", active: isViewer },
-      { href: rootPrefix + "gadget-tool.html", label: "➕ 录入 / 解析助手", active: isTool }
+      { href: current3dHref, label: "🧊 3D 预览器", active: isViewer },
+      { href: rootPrefix + "gadget-tool.html", label: "➕ 录入助手", active: isTool }
     ];
 
     mount.innerHTML = `
