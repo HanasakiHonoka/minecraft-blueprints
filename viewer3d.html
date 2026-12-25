@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 交互式蓝图预览器 · MC 模组蓝图库</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+
+  <main class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Top Selector & Action Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">🧊 3D 预览</span>
+        <select id="item-select" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] max-w-full"></select>
+        <span id="dim-badge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+        <a id="open-2d-btn" href="#" class="hidden px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)]" style="text-decoration:none;color:var(--foreground);">📐 查看 2D 平面蓝图</a>
+        <button id="copy-bg-btn" type="button" class="hidden px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 复制建筑小帮手蓝图码</button>
+      </div>
+    </div>
+
+    <!-- Main 3D Canvas + Right Inspector -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: 3D Stage & Controls -->
+      <section class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col">
+
+        <!-- Camera & Layer Control Bar -->
+        <div class="px-4 py-3 border-b border-[var(--border)] space-y-2.5 text-xs">
+          <!-- Row 1: Camera Presets + Labels toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[var(--muted-foreground)] font-semibold mr-1">视角：</span>
+              <button type="button" onclick="viewer.resetCamera('iso')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]">等轴测</button>
+              <button type="button" onclick="viewer.resetCamera('top')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]">俯视</button>
+              <button type="button" onclick="viewer.resetCamera('front')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]">正视</button>
+              <button type="button" onclick="viewer.resetCamera('side')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]">侧视</button>
+            </div>
+
+            <label class="flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="toggle-labels" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>显示方块简称</span>
+            </label>
+          </div>
+
+          <!-- Row 2: Layer Slicer (Core Feature!) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+            <div class="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button type="button" data-mode="all" onclick="setLayerMode('all')" class="mode-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">全部显示</button>
+              <button type="button" data-mode="stack" onclick="setLayerMode('stack')" class="mode-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">逐层叠加 (推荐)</button>
+              <button type="button" data-mode="single" onclick="setLayerMode('single')" class="mode-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">仅看当前层</button>
+            </div>
+
+            <div class="flex items-center gap-2 flex-1 min-w-[220px] justify-end">
+              <button type="button" onclick="stepLayer(-1)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] font-bold cursor-pointer" title="下一层">▼</button>
+              <input id="layer-slider" type="range" min="0" max="0" value="0" class="flex-1 max-w-[180px] accent-[var(--primary)]" />
+              <button type="button" onclick="stepLayer(1)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] font-bold cursor-pointer" title="上一层">▲</button>
+              <span id="layer-readout" class="font-mono font-bold text-[var(--primary)] min-w-[92px] text-right">全部层</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Viewport Canvas -->
+        <div class="relative w-full h-[460px] sm:h-[520px] select-none">
+          <canvas id="voxel-canvas" class="block w-full h-full"></canvas>
+
+          <!-- Floating Hover Tooltip -->
+          <div id="hover-pill" class="hidden pointer-events-none absolute top-3 left-3 px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg border" style="background:var(--card);border-color:var(--primary);color:var(--foreground);"></div>
+
+          <!-- Controls Hint -->
+          <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-xs border opacity-85" style="background:var(--card);border-color:var(--border);color:var(--muted-foreground);">
+            左键拖动旋转 · 滚轮缩放 · 右键/Shift拖动平移 · 点击方块查详情
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Selected Block Details + Layer Material List -->
+      <aside class="lg:col-span-4 space-y-4">
+
+        <!-- Selected Block Inspector -->
+        <div id="block-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+          <div class="font-bold text-sm">方块详情检视器</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            将鼠标移到 3D 模型上可实时查看坐标与名称；<strong>点击任意方块</strong>可锁定查看它的精确位置、配方/升级与 6 面配置。
+          </p>
+        </div>
+
+        <!-- Material / Block Breakdown (Clickable to highlight in 3D!) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm">方块材料清单</div>
+              <div class="text-[var(--muted-foreground)]">点击任意一项可在 3D 中高亮定位</div>
+            </div>
+            <button id="clear-hi-btn" type="button" onclick="clearHighlight()" class="hidden px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">取消高亮</button>
+          </div>
+
+          <div id="material-list" class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1"></div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
+
+  <script src="./assets/bg-parser.js"></script>
+  <script src="./assets/voxel3d.js"></script>
+  <script src="./assets/nav.js"></script>
+  <script>
+    const DRAFTS_KEY = "mc-bp-local-drafts";
+    let catalogItems = [];
+    let currentItem = null;
+    let currentVoxels = [];
+    let currentGadgetCode = "";
+    let layerMode = "all";
+    let activeY = 0;
+
+    const viewer = new window.Voxel3DViewer(document.getElementById("voxel-canvas"), {
+      onHover: handleHover,
+      onSelect: handleSelect
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
+    function handleHover(v) {
+      const pill = document.getElementById("hover-pill");
+      if (!v) {
+        pill.classList.add("hidden");
+        return;
+      }
+      pill.textContent = `(${v.x}, Y${v.y}, ${v.z}) · ${v.name}`;
+      pill.classList.remove("hidden");
+    }
+
+    function handleSelect(v) {
+      const panel = document.getElementById("block-inspector");
+      if (!v) {
+        panel.innerHTML = `
+          <div class="font-bold text-sm">方块详情检视器</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">点击 3D 模型中的任意方块即可查看其精确坐标、方块类型与配置详情。</p>
+        `;
+        return;
+      }
+
+      const sameCount = currentVoxels.filter(x => x.category === v.category).length;
+      const sameLayerCount = currentVoxels.filter(x => x.category === v.category && x.y === v.y).length;
+
+      panel.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <div class="min-w-0">
+            <div class="font-mono text-[var(--muted-foreground)]">坐标 X=${v.x}, Y=${v.y}, Z=${v.z}</div>
+            <div class="text-sm font-bold mt-0.5 flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-sm inline-block shrink-0 border border-white/30" style="background:${v.color}"></span>
+              <span class="truncate">${v.name}</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleHighlight('${String(v.category).replace(/'/g, "\\'")}')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] shrink-0 cursor-pointer">高亮同类</button>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-1">
+          ${v.id ? `<div><span class="text-[var(--muted-foreground)]">方块 ID：</span><span class="font-mono font-semibold">${v.id}</span></div>` : ""}
+          <div><span class="text-[var(--muted-foreground)]">同类数量：</span><span class="font-mono font-semibold">本层 ${sameLayerCount} 个 / 总计 ${sameCount} 个</span></div>
+          ${v.recipe ? `<div><span class="text-[var(--muted-foreground)]">作用/配方：</span><span>${v.recipe}</span></div>` : ""}
+          ${v.upgrades ? `<div><span class="text-[var(--muted-foreground)]">推荐升级：</span><span>${v.upgrades}</span></div>` : ""}
+          ${v.sides ? `<div class="pt-1 border-t border-[var(--border)]"><span class="text-[var(--muted-foreground)]">侧面配置：</span><span class="font-medium text-[var(--primary)]">${v.sides}</span></div>` : ""}
+        </div>
+      `;
+    }
+
+    function updateLayerUI() {
+      const { minY, maxY } = viewer.bounds;
+      const slider = document.getElementById("layer-slider");
+      slider.min = minY;
+      slider.max = maxY;
+      slider.value = activeY;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        const active = btn.dataset.mode === layerMode;
+        btn.className = "mode-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors " +
+          (active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      });
+
+      const layerBlocks = currentVoxels.filter(v => v.y === activeY).length;
+      const readout = document.getElementById("layer-readout");
+      readout.textContent = layerMode === "all"
+        ? `全部 (${minY}~${maxY})`
+        : `第 Y=${activeY} 层 (${layerBlocks}块)`;
+
+      renderMaterialList();
+    }
+
+    function setLayerMode(mode) {
+      layerMode = mode;
+      if (mode !== "all") {
+        // Default to bottom-most interesting layer when first entering slice mode
+        if (activeY < viewer.bounds.minY || activeY > viewer.bounds.maxY) activeY = viewer.bounds.minY;
+      }
+      viewer.setLayer(layerMode, activeY);
+      updateLayerUI();
+    }
+
+    function stepLayer(delta) {
+      if (layerMode === "all") layerMode = "stack";
+      activeY = Math.max(viewer.bounds.minY, Math.min(viewer.bounds.maxY, activeY + delta));
+      viewer.setLayer(layerMode, activeY);
+      updateLayerUI();
+    }
+
+    document.getElementById("layer-slider").addEventListener("input", e => {
+      if (layerMode === "all") layerMode = "stack";
+      activeY = parseInt(e.target.value, 10);
+      viewer.setLayer(layerMode, activeY);
+      updateLayerUI();
+    });
+
+    document.getElementById("toggle-labels").addEventListener("change", e => {
+      viewer.setShowLabels(e.target.checked);
+    });
+
+    function toggleHighlight(cat) {
+      viewer.setHighlight(cat);
+      document.getElementById("clear-hi-btn").classList.toggle("hidden", !viewer.highlightKey);
+      renderMaterialList();
+    }
+
+    function clearHighlight() {
+      viewer.highlightKey = null;
+      viewer.render();
+      document.getElementById("clear-hi-btn").classList.add("hidden");
+      renderMaterialList();
+    }
+
+    function renderMaterialList() {
+      const scope = layerMode === "single"
+        ? currentVoxels.filter(v => v.y === activeY)
+        : layerMode === "stack"
+        ? currentVoxels.filter(v => v.y <= activeY)
+        : currentVoxels;
+
+      const map = new Map();
+      for (const v of scope) {
+        const key = v.category;
+        if (!map.has(key)) map.set(key, { key, count: 0, layerCount: 0, color: v.color });
+        const rec = map.get(key);
+        rec.count++;
+        if (v.y === activeY) rec.layerCount++;
+      }
+
+      const sorted = Array.from(map.values()).sort((a, b) => b.count - a.count);
+      const listEl = document.getElementById("material-list");
+      listEl.innerHTML = sorted.map(m => {
+        const isHi = viewer.highlightKey === m.key;
+        const borderStyle = isHi ? "border-color:#facc15;background:rgba(250,204,21,0.12);" : "";
+        return `
+          <button type="button" onclick="toggleHighlight('${String(m.key).replace(/'/g, "\\'")}')" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer text-left" style="${borderStyle}">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-sm shrink-0 border border-white/20" style="background:${m.color}"></span>
+              <span class="font-mono truncate">${m.key}</span>
+            </span>
+            <span class="font-mono font-bold text-[var(--primary)] shrink-0">
+              ${layerMode === "stack" ? `本层 ${m.layerCount} / 共 ${m.count}` : `×${m.count}`}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    async function loadItemById(id) {
+      const item = catalogItems.find(i => i.id === id) || catalogItems[0];
+      if (!item) return;
+      currentItem = item;
+      document.getElementById("item-select").value = item.id;
+
+      // Update URL param without reload
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", item.id);
+      history.replaceState(null, "", url.toString());
+
+      const btn2d = document.getElementById("open-2d-btn");
+      const btnCopy = document.getElementById("copy-bg-btn");
+      currentGadgetCode = "";
+
+      if (item.type === "diagram" && item.voxelPath) {
+        btn2d.href = "./" + item.path;
+        btn2d.classList.remove("hidden");
+        btnCopy.classList.add("hidden");
+        const res = await fetch("./" + item.voxelPath + "?v=" + Date.now());
+        const data = await res.json();
+        currentVoxels = data.voxels || [];
+      } else if (item.type === "gadget") {
+        btn2d.classList.add("hidden");
+        btnCopy.classList.remove("hidden");
+        const code = item.inlineCode || (await (await fetch("./" + item.path + "?v=" + Date.now())).text()).trim();
+        currentGadgetCode = code;
+        const parsed = window.BGParser.parse(code);
+        currentVoxels = parsed.voxels || [];
+      } else {
+        btn2d.classList.add("hidden");
+        btnCopy.classList.add("hidden");
+        currentVoxels = [];
+      }
+
+      viewer.setData(currentVoxels);
+      const b = viewer.bounds;
+      const dx = currentVoxels.length ? (b.maxX - b.minX + 1) : 0;
+      const dy = currentVoxels.length ? (b.maxY - b.minY + 1) : 0;
+      const dz = currentVoxels.length ? (b.maxZ - b.minZ + 1) : 0;
+      document.getElementById("dim-badge").textContent = currentVoxels.length
+        ? `${dx}×${dy}×${dz} · 共 ${currentVoxels.length} 个方块`
+        : "暂不支持 3D 解码的格式";
+
+      // Default to "all" on first load, starting activeY at minY (or 0 for Mekanism)
+      layerMode = "all";
+      activeY = (b.minY <= 0 && b.maxY >= 0) ? 0 : b.minY;
+      viewer.setLayer("all", activeY);
+      handleSelect(null);
+      updateLayerUI();
+    }
+
+    document.getElementById("copy-bg-btn").onclick = async () => {
+      if (!currentGadgetCode) return;
+      await navigator.clipboard.writeText(currentGadgetCode);
+      showToast("已复制建筑小帮手蓝图码！");
+    };
+
+    document.getElementById("item-select").addEventListener("change", e => {
+      loadItemById(e.target.value);
+    });
+
+    // Redraw canvas when theme toggles
+    const themeObserver = new MutationObserver(() => viewer.render());
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    async function init() {
+      let repoItems = [];
+      try {
+        const res = await fetch("./data/catalog.json?v=" + Date.now());
+        const data = await res.json();
+        repoItems = Array.isArray(data.items) ? data.items : [];
+      } catch (_) {}
+
+      let drafts = [];
+      try {
+        drafts = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
+        if (!Array.isArray(drafts)) drafts = [];
+      } catch (_) {}
+
+      catalogItems = [...drafts, ...repoItems].filter(i => i.voxelPath || i.type === "gadget");
+
+      const sel = document.getElementById("item-select");
+      sel.innerHTML = catalogItems.map(i => `
+        <option value="${i.id}">${i.type === "gadget" ? "🏗️ " : "📐 "}${i.title}</option>
+      `).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const reqId = params.get("id");
+      loadItemById(reqId || (catalogItems[0] && catalogItems[0].id));
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC 模组蓝图库 · 通用产线布局与建筑小帮手蓝图馆</title>
+  <title>MC 模组蓝图库 · 3D 产线布局与建筑小帮手蓝图馆</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
@@ -16,16 +16,19 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="space-y-2 max-w-3xl">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">纯静态 · 零数据库</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">多整合包 / 多模组通用</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">🧊 3D 交互逐层预览</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">纯静态 · 零数据库 · 多模组通用</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组机器布局 &amp; 建筑小帮手蓝图库</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组机器布局 &amp; 建筑小帮手 3D 蓝图库</h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-          所有内容由 Git 仓库中的 <code class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)]">data/catalog.json</code> 统一索引，无需任何数据库。支持按整合包、模组、类型筛选，随时扩展任意模组的产线规划图或建筑小帮手蓝图码。
+          所有布局与建筑蓝图均支持 <strong>3D 鼠标旋转视角、逐层切片搭建视图、点击查看每个方块详情与同类高亮</strong>，由 Git 仓库中的 <code class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)]">data/catalog.json</code> 统一索引。
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <a href="./gadget-tool.html" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">
+        <a href="./viewer3d.html" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">
+          🧊 打开 3D 预览器
+        </a>
+        <a href="./gadget-tool.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]" style="text-decoration:none;color:var(--foreground);">
           ➕ 录入 / 解析建筑蓝图
         </a>
         <span id="stat-badge" class="px-3 py-2 rounded-lg text-xs font-mono border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
@@ -39,7 +42,6 @@
       <div class="flex flex-col sm:flex-row gap-3">
         <input id="search-input" type="search" placeholder="搜索标题、模组、整合包、标签或简介（如：裂变、聚乙烯、建筑小帮手、ATM9）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
 
-        <!-- Type filter -->
         <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] self-start sm:self-auto shrink-0">
           <button type="button" data-type="all" onclick="setType('all')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">全部</button>
           <button type="button" data-type="diagram" onclick="setType('diagram')" class="type-btn px-2.5 py-1 rounded text-xs font-semibold">📐 布局图</button>
@@ -47,7 +49,6 @@
         </div>
       </div>
 
-      <!-- Dynamic Modpack & Mod Filter Rows -->
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-[var(--border)] text-xs">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-[var(--muted-foreground)] font-semibold">整合包：</span>
@@ -66,7 +67,7 @@
     <!-- Empty state -->
     <div id="empty-state" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-10 text-center space-y-2">
       <div class="text-sm font-bold">没有找到匹配的蓝图</div>
-      <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索词或重置筛选条件，或者点击右上角「录入 / 解析助手」新增一条蓝图。</p>
+      <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索词或重置筛选条件，或者点击「录入 / 解析助手」新增一条蓝图。</p>
       <button type="button" onclick="resetFilters()" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">重置全部筛选</button>
     </div>
 
@@ -85,17 +86,11 @@
 
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
         <p id="modal-summary" class="text-[var(--muted-foreground)] leading-relaxed"></p>
-
-        <!-- Parsed stats -->
         <div id="modal-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-
-        <!-- Parsed materials -->
         <div id="modal-materials-wrap" class="hidden space-y-2">
           <div class="font-bold text-[var(--foreground)]">自动解析的方块材料清单</div>
           <div id="modal-materials" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-1"></div>
         </div>
-
-        <!-- Raw Blueprint String -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold text-[var(--foreground)]">蓝图代码（粘贴到游戏内「模板管理器」）</span>
@@ -105,14 +100,16 @@
         </div>
       </div>
 
-      <div class="px-5 py-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-end gap-2 bg-[var(--background)]/50">
-        <button id="modal-download-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">⬇️ 下载 .txt</button>
-        <button id="modal-copy-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 一键复制蓝图码</button>
+      <div class="px-5 py-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--background)]/50">
+        <a id="modal-3d-btn" href="#" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] text-[var(--primary)]" style="text-decoration:none;">🧊 在 3D 视图中逐层查看</a>
+        <div class="flex items-center gap-2">
+          <button id="modal-download-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">⬇️ 下载 .txt</button>
+          <button id="modal-copy-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 一键复制蓝图码</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
 
   <script src="./assets/bg-parser.js"></script>
@@ -143,9 +140,7 @@
       try {
         const arr = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
         return Array.isArray(arr) ? arr : [];
-      } catch (_) {
-        return [];
-      }
+      } catch (_) { return []; }
     }
 
     function deleteDraft(id) {
@@ -161,9 +156,7 @@
         const res = await fetch("./data/catalog.json?v=" + Date.now());
         const data = await res.json();
         repoItems = Array.isArray(data.items) ? data.items : [];
-      } catch (e) {
-        console.error("Failed to load catalog.json", e);
-      }
+      } catch (e) { console.error(e); }
 
       const drafts = getLocalDrafts().map(d => ({ ...d, isLocalDraft: true }));
       allItems = [...drafts, ...repoItems];
@@ -261,6 +254,7 @@
       document.getElementById("modal-summary").textContent = item.summary || "";
       document.getElementById("modal-code").value = code;
       document.getElementById("modal-char-count").textContent = `${code.length.toLocaleString()} 字符`;
+      document.getElementById("modal-3d-btn").href = `./viewer3d.html?id=${encodeURIComponent(item.id)}`;
 
       const stats = [
         { k: "识别格式", v: parsed.format },
@@ -280,7 +274,10 @@
         matWrap.classList.remove("hidden");
         document.getElementById("modal-materials").innerHTML = parsed.materials.map(m => `
           <div class="flex items-center justify-between gap-2 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5 font-mono">
-            <span class="truncate">${m.name}</span>
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${m.color}"></span>
+              <span class="truncate">${m.name}</span>
+            </span>
             ${m.count !== null ? `<span class="font-bold text-[var(--primary)] shrink-0">×${m.count}</span>` : ""}
           </div>
         `).join("");
@@ -291,17 +288,13 @@
       document.getElementById("gadget-modal").classList.remove("hidden");
     }
 
-    function closeModal() {
-      document.getElementById("gadget-modal").classList.add("hidden");
-    }
+    function closeModal() { document.getElementById("gadget-modal").classList.add("hidden"); }
 
     function downloadText(filename, content) {
       const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -333,23 +326,27 @@
         const typeBadge = isGadget
           ? `<span class="px-2 py-0.5 rounded text-xs font-semibold text-white" style="background:#8b5cf6">🏗️ 建筑小帮手</span>`
           : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📐 交互布局图</span>`;
-
         const draftBadge = item.isLocalDraft
-          ? `<span class="px-2 py-0.5 rounded text-xs font-mono font-semibold" style="background:rgba(245,158,11,0.18);color:#f59e0b">本地草稿(未入库)</span>`
+          ? `<span class="px-2 py-0.5 rounded text-xs font-mono font-semibold" style="background:rgba(245,158,11,0.18);color:#f59e0b">本地草稿</span>`
           : "";
+        const href3d = `./viewer3d.html?id=${encodeURIComponent(item.id)}`;
 
         const actions = isGadget
           ? `
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
-              <button type="button" onclick="copyGadgetDirect('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 一键复制蓝图码</button>
-              <button type="button" onclick="openGadgetModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">🔍 详情 / 材料清单</button>
-              ${item.isLocalDraft ? `<button type="button" onclick="deleteDraft('${item.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs text-red-400 border border-[var(--border)] cursor-pointer">删除草稿</button>` : ""}
+              <a href="${href3d}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">🧊 3D 逐层预览</a>
+              <button type="button" onclick="copyGadgetDirect('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">📋 复制蓝图码</button>
+              <button type="button" onclick="openGadgetModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">材料清单</button>
+              ${item.isLocalDraft ? `<button type="button" onclick="deleteDraft('${item.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs text-red-400 border border-[var(--border)] cursor-pointer">删除</button>` : ""}
             </div>
           `
           : `
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
               <span class="text-xs font-mono text-[var(--muted-foreground)]">更新于 ${item.updatedAt || "-"}</span>
-              <a href="./${item.path}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">打开交互蓝图 →</a>
+              <div class="flex items-center gap-2">
+                ${item.voxelPath ? `<a href="${href3d}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] text-[var(--primary)]" style="text-decoration:none;">🧊 3D 视角</a>` : ""}
+                <a href="./${item.path}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">2D 配置图 →</a>
+              </div>
             </div>
           `;
 

@@ -3,37 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>建筑小帮手蓝图解析与录入助手 · MC 模组蓝图库</title>
+  <title>建筑小帮手 3D 解析与录入助手 · MC 模组蓝图库</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="site-nav"></div>
 
-  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+  <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
     <header class="pb-4 border-b border-[var(--border)] space-y-1">
-      <h1 class="text-xl font-bold tracking-tight">🏗️ 建筑小帮手（Building Gadgets）蓝图解析与无数据库录入助手</h1>
+      <h1 class="text-xl font-bold tracking-tight">🏗️ 建筑小帮手（Building Gadgets）实时 3D 解析与无数据库录入助手</h1>
       <p class="text-xs text-[var(--muted-foreground)]">
-        粘贴游戏内复制的建筑小帮手 1/2 蓝图码 → 自动解析尺寸与方块清单 → 生成标准 <code class="px-1 rounded bg-[var(--card)]">.txt</code> 文件与 <code class="px-1 rounded bg-[var(--card)]">data/catalog.json</code> 条目，提交 Git 即可公网同步！
+        粘贴游戏里复制出的建筑小帮手 2 蓝图码，右侧立刻生成 <strong>可旋转、可逐层切片的 3D 预览</strong> 与方块材料清单，同时一键导出 <code class="px-1 rounded bg-[var(--card)]">.txt</code> 和 <code class="px-1 rounded bg-[var(--card)]">catalog.json</code> 条目！
       </p>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- Left: Input Form -->
-      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+      <section class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <label for="raw-code" class="text-xs font-bold">1. 粘贴建筑小帮手蓝图代码（或上传 .txt / .json 文件）</label>
-            <label class="px-2.5 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">
-              📂 读取本地文件
-              <input id="file-input" type="file" accept=".txt,.json" class="hidden" />
-            </label>
+            <label for="raw-code" class="text-xs font-bold">1. 粘贴蓝图代码（或读取本地 .txt / 加载示例体验 3D）</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadExample()" class="px-2 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">✨ 载入示例</button>
+              <label class="px-2 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+                📂 读文件
+                <input id="file-input" type="file" accept=".txt,.json" class="hidden" />
+              </label>
+            </div>
           </div>
-          <textarea id="raw-code" rows="6" placeholder='直接 Ctrl+V 粘贴从建筑小帮手模板管理器复制出的蓝图字符串（如 {"name":"...","statePosArrayList":"..."}）' class="w-full p-3 rounded-lg font-mono text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          <textarea id="raw-code" rows="5" placeholder='Ctrl+V 粘贴建筑小帮手模板管理器导出的蓝图字符串（如 {"name":"...","statePosArrayList":"..."}）' class="w-full p-3 rounded-lg font-mono text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
         </div>
 
-        <!-- Parsed Preview Banner -->
         <div id="parse-result" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
 
         <!-- Metadata Form -->
@@ -48,55 +50,64 @@
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-[var(--muted-foreground)]">所属整合包</label>
-            <input id="f-modpack" type="text" value="通用" placeholder="ATM9 / ATM10 / 通用" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <input id="f-modpack" type="text" value="通用" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-[var(--muted-foreground)]">涉及模组（逗号分隔）</label>
-            <input id="f-mods" type="text" value="Building Gadgets" placeholder="Building Gadgets, Create, Chipped" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <input id="f-mods" type="text" value="Building Gadgets" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div class="space-y-1">
-            <label class="font-semibold text-[var(--muted-foreground)]">尺寸（可自动识别）</label>
-            <input id="f-size" type="text" placeholder="如 16×8×16" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <label class="font-semibold text-[var(--muted-foreground)]">尺寸（自动识别）</label>
+            <input id="f-size" type="text" placeholder="如 9×5×9" class="w-full px-3 py-2 rounded-lg font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div class="space-y-1">
             <label class="font-semibold text-[var(--muted-foreground)]">标签（逗号分隔）</label>
-            <input id="f-tags" type="text" value="建筑小帮手, 基地建筑" placeholder="基地, 工业风, 装饰" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <input id="f-tags" type="text" value="建筑小帮手, 基地建筑" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div class="sm:col-span-2 space-y-1">
             <label class="font-semibold text-[var(--muted-foreground)]">简介说明</label>
-            <textarea id="f-summary" rows="2" placeholder="写点建造注意点、推荐材质或朝向说明..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+            <textarea id="f-summary" rows="2" placeholder="建造注意点、推荐材质或朝向说明..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-2">
-          <button type="button" onclick="downloadBlueprintTxt()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            ⬇️ 1. 下载 .txt (放入 gadgets/)
-          </button>
-          <button type="button" onclick="copyCatalogSnippet()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">
-            📋 2. 复制 catalog.json 条目
-          </button>
-          <button type="button" onclick="saveLocalDraft()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,0.10)">
-            🧪 暂存到本机首页预览
-          </button>
+          <button type="button" onclick="downloadBlueprintTxt()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">⬇️ 1. 下载 .txt</button>
+          <button type="button" onclick="copyCatalogSnippet()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">📋 2. 复制 JSON 条目</button>
+          <button type="button" onclick="saveLocalDraft()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border cursor-pointer" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,0.10)">🧪 暂存到本机首页</button>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="text-xs font-bold">生成的 catalog.json 条目</div>
+          <pre id="json-preview" class="p-3 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] overflow-x-auto leading-relaxed max-h-48"></pre>
         </div>
       </section>
 
-      <!-- Right: Generated JSON & Parsed Materials -->
-      <section class="lg:col-span-5 space-y-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">自动生成的 catalog.json 条目</h2>
-            <span class="text-xs font-mono text-[var(--muted-foreground)]">粘贴到 data/catalog.json</span>
+      <!-- Right: Live Embedded 3D Voxel Preview + Materials -->
+      <section class="lg:col-span-6 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="font-bold">🧊 实时 3D 预览（左键旋转 · 滚轮缩放）</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setPreviewMode('all')" class="pm-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">全部</button>
+              <button type="button" onclick="setPreviewMode('stack')" class="pm-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">逐层</button>
+              <button type="button" onclick="setPreviewMode('single')" class="pm-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">单层</button>
+              <input id="p-slider" type="range" min="0" max="0" value="0" class="w-24 accent-[var(--primary)]" />
+              <span id="p-layer-lbl" class="font-mono text-[var(--primary)] min-w-[46px]">全部</span>
+            </div>
           </div>
-          <pre id="json-preview" class="p-3 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] overflow-x-auto leading-relaxed"></pre>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>入库步骤：</strong>把下载的 <code class="px-1 rounded bg-[var(--background)]">.txt</code> 放进仓库的 <code class="px-1 rounded bg-[var(--background)]">gadgets/</code> 文件夹，将上方 JSON 粘贴进 <code class="px-1 rounded bg-[var(--background)]">data/catalog.json</code> 的 <code class="px-1 rounded bg-[var(--background)]">items</code> 数组，执行 <code class="px-1 rounded bg-[var(--background)]">git push</code> 即可公网同步！
-          </p>
+
+          <div class="relative w-full h-[360px] select-none">
+            <canvas id="preview-canvas" class="block w-full h-full"></canvas>
+            <div id="p-hover" class="hidden pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-xs font-mono border shadow" style="background:var(--card);border-color:var(--primary);"></div>
+          </div>
         </div>
 
-        <div id="mat-card" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2.5">
-          <h2 class="text-sm font-bold">自动解析的方块材料清单</h2>
-          <div id="mat-list" class="space-y-1.5 max-h-64 overflow-y-auto text-xs font-mono"></div>
+        <div id="mat-card" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <h2 class="text-sm font-bold">方块材料清单（点击可在上方 3D 高亮）</h2>
+            <button id="p-clear-hi" type="button" onclick="clearPreviewHi()" class="hidden px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">取消高亮</button>
+          </div>
+          <div id="mat-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto text-xs font-mono"></div>
         </div>
       </section>
     </div>
@@ -105,10 +116,25 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
 
   <script src="./assets/bg-parser.js"></script>
+  <script src="./assets/voxel3d.js"></script>
   <script src="./assets/nav.js"></script>
   <script>
     const DRAFTS_KEY = "mc-bp-local-drafts";
-    let lastParsed = { format: "Building Gadgets 2", dimensions: "", materials: [], totalBlocks: 0 };
+    let lastParsed = { format: "Building Gadgets 2", dimensions: "", materials: [], voxels: [], totalBlocks: 0 };
+    let pMode = "all";
+    let pY = 0;
+
+    const previewViewer = new window.Voxel3DViewer(document.getElementById("preview-canvas"), {
+      onHover: v => {
+        const el = document.getElementById("p-hover");
+        if (!v) return el.classList.add("hidden");
+        el.textContent = `(${v.x}, Y${v.y}, ${v.z}) · ${v.id || v.name}`;
+        el.classList.remove("hidden");
+      }
+    });
+
+    const themeObs = new MutationObserver(() => previewViewer.render());
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -119,10 +145,30 @@
     }
 
     function slugify(str) {
-      return (str || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "bg-blueprint-" + Date.now().toString().slice(-4);
+      return (str || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "bg-blueprint-" + Date.now().toString().slice(-4);
+    }
+
+    function setPreviewMode(m) {
+      pMode = m;
+      previewViewer.setLayer(pMode, pY);
+      document.getElementById("p-layer-lbl").textContent = pMode === "all" ? "全部" : `Y=${pY}`;
+    }
+
+    document.getElementById("p-slider").addEventListener("input", e => {
+      if (pMode === "all") pMode = "stack";
+      pY = parseInt(e.target.value, 10);
+      previewViewer.setLayer(pMode, pY);
+      document.getElementById("p-layer-lbl").textContent = `Y=${pY}`;
+    });
+
+    function togglePreviewHi(id) {
+      previewViewer.setHighlight(id);
+      document.getElementById("p-clear-hi").classList.toggle("hidden", !previewViewer.highlightKey);
+    }
+    function clearPreviewHi() {
+      previewViewer.highlightKey = null;
+      previewViewer.render();
+      document.getElementById("p-clear-hi").classList.add("hidden");
     }
 
     function buildEntry() {
@@ -132,19 +178,16 @@
       const mods = document.getElementById("f-mods").value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
       const tags = document.getElementById("f-tags").value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
       const size = document.getElementById("f-size").value.trim() || lastParsed.dimensions || "";
-      const summary = document.getElementById("f-summary").value.trim() || "通过建筑小帮手导出的结构蓝图，可一键复制并在游戏内模板管理器中导入。";
+      const summary = document.getElementById("f-summary").value.trim() || "通过建筑小帮手导出的结构蓝图，支持 3D 逐层预览与一键复制导入。";
       const today = new Date().toISOString().slice(0, 10);
 
       return {
-        id,
-        title,
-        type: "gadget",
+        id, title, type: "gadget",
         format: lastParsed.format || "Building Gadgets 2",
         modpack,
         mods: mods.length ? mods : ["Building Gadgets"],
-        tags,
-        size,
-        highlight: lastParsed.totalBlocks ? `${lastParsed.totalBlocks} 方块` : "一键复制蓝图码",
+        tags, size,
+        highlight: lastParsed.totalBlocks ? `${lastParsed.totalBlocks} 方块 · 3D 可切层` : "一键复制蓝图码",
         summary,
         path: `gadgets/${id}.txt`,
         updatedAt: today
@@ -158,8 +201,8 @@
       const stats = [
         { k: "识别格式", v: raw ? lastParsed.format : "等待粘贴" },
         { k: "识别尺寸", v: lastParsed.dimensions || "-" },
-        { k: "方块种类", v: lastParsed.materials.length ? `${lastParsed.materials.length} 种` : "-" },
-        { k: "字符长度", v: raw ? `${raw.length.toLocaleString()}` : "0" }
+        { k: "方块总数", v: lastParsed.totalBlocks ? `${lastParsed.totalBlocks}` : "-" },
+        { k: "3D 解码", v: lastParsed.voxels.length ? `✅ ${lastParsed.voxels.length}块` : "-" }
       ];
       document.getElementById("parse-result").innerHTML = stats.map(s => `
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-2">
@@ -168,14 +211,26 @@
         </div>
       `).join("");
 
+      previewViewer.setData(lastParsed.voxels);
+      const sl = document.getElementById("p-slider");
+      sl.min = previewViewer.bounds.minY;
+      sl.max = previewViewer.bounds.maxY;
+      pY = previewViewer.bounds.minY;
+      sl.value = pY;
+      pMode = "all";
+      document.getElementById("p-layer-lbl").textContent = "全部";
+
       const matCard = document.getElementById("mat-card");
       if (lastParsed.materials.length > 0) {
         matCard.classList.remove("hidden");
         document.getElementById("mat-list").innerHTML = lastParsed.materials.map(m => `
-          <div class="flex items-center justify-between gap-2 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5">
-            <span class="truncate">${m.name}</span>
+          <button type="button" onclick="togglePreviewHi('${m.id.replace(/'/g, "\\'")}')" class="flex items-center justify-between gap-2 bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] rounded-md px-2.5 py-1.5 cursor-pointer text-left">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${m.color}"></span>
+              <span class="truncate">${m.name}</span>
+            </span>
             ${m.count !== null ? `<span class="font-bold text-[var(--primary)] shrink-0">×${m.count}</span>` : ""}
-          </div>
+          </button>
         `).join("");
       } else {
         matCard.classList.add("hidden");
@@ -184,17 +239,18 @@
       document.getElementById("json-preview").textContent = JSON.stringify(buildEntry(), null, 2);
     }
 
+    async function loadExample() {
+      const res = await fetch("./gadgets/example-bg2-9x9-room.txt?v=" + Date.now());
+      document.getElementById("raw-code").value = (await res.text()).trim();
+      document.getElementById("raw-code").dispatchEvent(new Event("input"));
+      showToast("已载入 9×5×9 示例蓝图，可直接在右侧旋转 3D 预览！");
+    }
+
     document.getElementById("raw-code").addEventListener("input", () => {
       updateOutputs();
-      if (lastParsed.name && !document.getElementById("f-title").value.trim()) {
-        document.getElementById("f-title").value = lastParsed.name;
-      }
-      if (lastParsed.dimensions && !document.getElementById("f-size").value.trim()) {
-        document.getElementById("f-size").value = lastParsed.dimensions;
-      }
-      if (lastParsed.name && !document.getElementById("f-id").value.trim()) {
-        document.getElementById("f-id").value = slugify(lastParsed.name);
-      }
+      if (lastParsed.name && !document.getElementById("f-title").value.trim()) document.getElementById("f-title").value = lastParsed.name;
+      if (lastParsed.dimensions && !document.getElementById("f-size").value.trim()) document.getElementById("f-size").value = lastParsed.dimensions;
+      if (lastParsed.name && !document.getElementById("f-id").value.trim()) document.getElementById("f-id").value = slugify(lastParsed.name);
       document.getElementById("json-preview").textContent = JSON.stringify(buildEntry(), null, 2);
     });
 
@@ -207,13 +263,9 @@
     document.getElementById("file-input").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const text = await file.text();
-      document.getElementById("raw-code").value = text;
-      if (!document.getElementById("f-id").value.trim()) {
-        document.getElementById("f-id").value = slugify(file.name.replace(/\.(txt|json)$/i, ""));
-      }
+      document.getElementById("raw-code").value = await file.text();
+      if (!document.getElementById("f-id").value.trim()) document.getElementById("f-id").value = slugify(file.name.replace(/\.(txt|json)$/i, ""));
       document.getElementById("raw-code").dispatchEvent(new Event("input"));
-      showToast("已读取文件：" + file.name);
     });
 
     function downloadBlueprintTxt() {
@@ -223,16 +275,13 @@
       const blob = new Blob([raw], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `${entry.id}.txt`;
-      a.click();
+      a.href = url; a.download = `${entry.id}.txt`; a.click();
       URL.revokeObjectURL(url);
       showToast(`已下载 ${entry.id}.txt，请放入 gadgets/ 目录`);
     }
 
     async function copyCatalogSnippet() {
-      const snippet = JSON.stringify(buildEntry(), null, 2);
-      await navigator.clipboard.writeText(snippet);
+      await navigator.clipboard.writeText(JSON.stringify(buildEntry(), null, 2));
       showToast("已复制 catalog.json 条目！");
     }
 
@@ -244,7 +293,7 @@
       try { drafts = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]"); } catch (_) {}
       drafts = [entry, ...drafts.filter(d => d.id !== entry.id)];
       localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
-      showToast("已暂存到本机！返回首页即可预览效果");
+      showToast("已暂存！返回首页或点「3D 交互预览」即可查看");
     }
 
     updateOutputs();

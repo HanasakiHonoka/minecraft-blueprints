@@ -4,15 +4,26 @@
     document.documentElement.classList.add("light");
   }
 
-  // Detect relative root prefix based on script src attribute so any nesting depth works
   const currentScript = document.currentScript || document.querySelector('script[src*="assets/nav.js"]');
   const srcAttr = currentScript ? currentScript.getAttribute("src") || "" : "";
   const rootPrefix = srcAttr.replace(/assets\/nav\.js.*$/, "") || "./";
 
   const pathNorm = window.location.pathname.replace(/\\/g, "/");
-  const isTool = pathNorm.endsWith("/gadget-tool.html") || pathNorm === "gadget-tool.html";
+  const fileName = pathNorm.split("/").pop() || "index.html";
+  const isTool = fileName === "gadget-tool.html";
+  const isViewer = fileName === "viewer3d.html";
   const isBlueprint = pathNorm.includes("/blueprints/");
-  const isHome = !isTool && !isBlueprint;
+  const isHome = !isTool && !isViewer && !isBlueprint;
+
+  const bpToId = {
+    "fissile_fuel_blueprint.html": "mek-fissile-fuel-11x7",
+    "compact_fissile_fuel_4x3.html": "mek-compact-fuel-4x3",
+    "compact_fuel_and_hdpe_6x3.html": "mek-fuel-hdpe-6x3",
+    "endgame_11x11_masterplan.html": "mek-endgame-11x11-masterplan"
+  };
+  const current3dHref = bpToId[fileName]
+    ? `${rootPrefix}viewer3d.html?id=${bpToId[fileName]}`
+    : `${rootPrefix}viewer3d.html`;
 
   function renderNav() {
     const mount = document.getElementById("site-nav");
@@ -21,8 +32,9 @@
 
     const navItems = [
       { href: rootPrefix + "index.html", label: "🏠 全部蓝图", active: isHome && !location.hash },
-      { href: rootPrefix + "index.html#type=diagram", label: "📐 机器与产线布局", active: isBlueprint || location.hash === "#type=diagram" },
-      { href: rootPrefix + "index.html#type=gadget", label: "🏗️ 建筑小帮手蓝图", active: location.hash === "#type=gadget" },
+      { href: rootPrefix + "index.html#type=diagram", label: "📐 机器布局", active: isBlueprint || location.hash === "#type=diagram" },
+      { href: rootPrefix + "index.html#type=gadget", label: "🏗️ 建筑小帮手", active: location.hash === "#type=gadget" },
+      { href: current3dHref, label: "🧊 3D 交互预览", active: isViewer },
       { href: rootPrefix + "gadget-tool.html", label: "➕ 录入 / 解析助手", active: isTool }
     ];
 
@@ -30,7 +42,7 @@
       <nav style="background:var(--card);border-bottom:1px solid var(--border);" class="sticky top-0 z-50 backdrop-blur">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-            <a href="${rootPrefix}index.html" class="font-bold text-sm tracking-tight mr-3 flex items-center gap-1.5" style="color:var(--foreground);text-decoration:none;">
+            <a href="${rootPrefix}index.html" class="font-bold text-sm tracking-tight mr-2.5 flex items-center gap-1.5" style="color:var(--foreground);text-decoration:none;">
               <span>🧱</span><span>MC 模组蓝图库</span>
             </a>
             ${navItems.map(item => {
@@ -41,7 +53,7 @@
             }).join("")}
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            ${isBlueprint ? `<a href="${rootPrefix}index.html" class="px-2.5 py-1 rounded-md text-xs font-medium border" style="background:var(--background);border-color:var(--border);color:var(--foreground);text-decoration:none;">← 返回列表</a>` : ""}
+            ${isBlueprint ? `<a href="${current3dHref}" class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background:var(--primary);color:var(--primary-foreground);text-decoration:none;">🧊 切到 3D 视角</a>` : ""}
             <button id="theme-toggle-btn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer" style="background:var(--background);border-color:var(--border);color:var(--foreground);">
               ${isLight ? "🌙 深色" : "☀️ 浅色"}
             </button>
