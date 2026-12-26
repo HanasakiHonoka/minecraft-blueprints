@@ -166,6 +166,19 @@
       "summary": "完整 405 格真实 Building Gadgets 2 格式示例（含深板岩砖墙、铁块角柱、全景玻璃窗、南侧门洞、海晶灯与天窗屋顶）。支持 3D 鼠标旋转、逐层切片与一键复制粘贴进游戏！",
       "path": "gadgets/example-bg2-9x9-room.txt",
       "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "pb-atm9-genetics-guide",
+      "title": "资源蜜蜂（Productive Bees）基因工程与维度实测发展纪要",
+      "type": "guide",
+      "subCategory": "基因工程与维度机制",
+      "modpack": "ATM9",
+      "mods": ["Productive Bees"],
+      "tags": ["基因工程", "满级性状", "下界养蜂", "挖矿维度", "饲养板方位", "4产量vs3速度"],
+      "highlight": "Very High · 4 Omega 最优",
+      "summary": "ATM9 资源蜜蜂基因工程全流程纪要：五大满级性状最优供体蜂、种蜂无限基因库流程、下界/末地 vs ATM 挖矿维度实测对比、模拟器饲养板「前下方一格」方位图解，以及 4 产量 vs 1 产量 + 3 速度升级源码配比测算。",
+      "path": "guides/productive-bees/genetics_and_dimensions.html",
+      "updatedAt": "2026-12-27"
     }
   ]
 }

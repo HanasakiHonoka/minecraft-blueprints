@@ -13,7 +13,8 @@
   const isTool = fileName === "gadget-tool.html";
   const isViewer = fileName === "viewer3d.html";
   const isBlueprint = pathNorm.includes("/blueprints/");
-  const isHome = !isTool && !isViewer && !isBlueprint;
+  const isGuide = pathNorm.includes("/guides/");
+  const isHome = !isTool && !isViewer && !isBlueprint && !isGuide;
 
   const bpToId = {
     "fissile_fuel_blueprint.html": "mek-fissile-fuel-11x7",
@@ -35,6 +36,7 @@
       { href: rootPrefix + "index.html#type=multiblock", label: "🏛️ 多方块结构", active: location.hash === "#type=multiblock" },
       { href: rootPrefix + "index.html#type=diagram", label: "📐 机器布局", active: isBlueprint || location.hash === "#type=diagram" },
       { href: rootPrefix + "index.html#type=gadget", label: "🏗️ 建筑小帮手", active: location.hash === "#type=gadget" },
+      { href: rootPrefix + "index.html#type=guide", label: "📖 发展纪要", active: isGuide || location.hash === "#type=guide" },
       { href: current3dHref, label: "🧊 3D 预览器", active: isViewer },
       { href: rootPrefix + "gadget-tool.html", label: "➕ 录入助手", active: isTool }
     ];

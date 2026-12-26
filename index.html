@@ -21,7 +21,7 @@
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Minecraft 模组蓝图库</h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-          已按 <strong>🏛️ 多方块结构</strong>、<strong>⚙️ 机器与燃料产线</strong>、<strong>🏗️ 建筑小帮手蓝图</strong> 三大专区清晰归档，点击下方分类标签或直接搜索即可快速定位。
+          已按 <strong>🏛️ 多方块结构</strong>、<strong>⚙️ 机器与燃料产线</strong>、<strong>🏗️ 建筑小帮手蓝图</strong>、<strong>📖 模组发展纪要</strong> 四大专区清晰归档，点击下方分类标签或直接搜索即可快速定位。
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -50,11 +50,14 @@
         <button type="button" data-type="gadget" onclick="setType('gadget')" class="type-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors">
           🏗️ 建筑小帮手蓝图 <span id="cnt-gadget" class="ml-1 font-mono opacity-80"></span>
         </button>
+        <button type="button" data-type="guide" onclick="setType('guide')" class="type-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors">
+          📖 模组发展纪要 <span id="cnt-guide" class="ml-1 font-mono opacity-80"></span>
+        </button>
       </div>
 
       <!-- Search + Secondary filters -->
       <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
-        <input id="search-input" type="search" placeholder="搜索关键词（如：11×11×18、热力锅炉、涡轮机、聚乙烯、4×3、建筑小帮手）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        <input id="search-input" type="search" placeholder="搜索关键词（如：11×11×18、热力锅炉、涡轮机、资源蜜蜂、基因工程、饲养板）..." class="flex-1 px-3.5 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
 
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -148,6 +151,12 @@
         title: "🏗️ 建筑小帮手蓝图（Building Gadgets）",
         subtitle: "支持一键复制进游戏模板管理器、自动解析方块材料清单与 3D 逐层预览",
         accent: "#8b5cf6"
+      },
+      {
+        type: "guide",
+        title: "📖 模组发展纪要（Mod Guides & Notes）",
+        subtitle: "整合包实战路线、基因/配比速查表、源码机制实测结论与避坑备忘录",
+        accent: "#10b981"
       }
     ];
 
@@ -163,6 +172,7 @@
       if (location.hash === "#type=multiblock") state.type = "multiblock";
       else if (location.hash === "#type=diagram") state.type = "diagram";
       else if (location.hash === "#type=gadget") state.type = "gadget";
+      else if (location.hash === "#type=guide") state.type = "guide";
       else state.type = "all";
     }
 
@@ -195,6 +205,7 @@
       document.getElementById("cnt-multiblock").textContent = `(${allItems.filter(i => i.type === "multiblock").length})`;
       document.getElementById("cnt-diagram").textContent = `(${allItems.filter(i => i.type === "diagram").length})`;
       document.getElementById("cnt-gadget").textContent = `(${allItems.filter(i => i.type === "gadget").length})`;
+      document.getElementById("cnt-guide").textContent = `(${allItems.filter(i => i.type === "guide").length})`;
 
       renderFilterPills();
       renderSections();
@@ -318,6 +329,13 @@
             ${m.count !== null ? `<span class="font-bold text-[var(--primary)] shrink-0">×${m.count}</span>` : ""}
           </div>
         `).join("");
+      } else if (item.type === "guide") {
+        actions = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border)]">
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">更新于 ${item.updatedAt || "-"}</span>
+            <a href="./${item.path}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">📖 阅读发展纪要 →</a>
+          </div>
+        `;
       } else {
         matWrap.classList.add("hidden");
       }
@@ -370,6 +388,13 @@
             <button type="button" onclick="copyGadgetDirect('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">📋 复制蓝图码</button>
             <button type="button" onclick="openGadgetModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">材料清单</button>
             ${item.isLocalDraft ? `<button type="button" onclick="deleteDraft('${item.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-xs text-red-400 border border-[var(--border)] cursor-pointer">删除</button>` : ""}
+          </div>
+        `;
+      } else if (item.type === "guide") {
+        actions = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--border)]">
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">更新于 ${item.updatedAt || "-"}</span>
+            <a href="./${item.path}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">📖 阅读发展纪要 →</a>
           </div>
         `;
       } else {

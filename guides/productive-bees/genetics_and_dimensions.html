@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 资源蜜蜂（Productive Bees）基因工程与维度实测发展纪要</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <style>
+    .trait-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .trait-card:hover {
+      transform: translateY(-2px);
+    }
+    .trait-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .side-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 0.35rem;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+
+    <!-- Header -->
+    <header class="pb-4 border-b border-[var(--border)] space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📖 模组发展纪要</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">ATM9 · Productive Bees 12.6.0</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)]" style="color:var(--success);border-color:rgba(16,185,129,0.4)">源码核验 + 游戏内实测</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">资源蜜蜂（Productive Bees）基因工程与维度选择发展纪要</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        完整记录 ATM9 中资源蜜蜂的<strong>五大满级性状供体</strong>、<strong>无限基因库繁殖流程</strong>、<strong>下界 / 末地 vs ATM 挖矿维度实测差异</strong>、<strong>模拟器饲养板精准摆放方位</strong>，以及<strong>4 产量 vs 1 产量 + 3 速度升级源码配比测算</strong>。
+      </p>
+    </header>
+
+    <!-- Key Highlights Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-[var(--muted-foreground)]">满级黄金三件套</div>
+        <div class="text-sm font-bold font-mono mt-1" style="color:var(--primary)">Very High · Metaturnal · Any</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-1">后期 GT 联动 Apiary II 硬性门槛</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-[var(--muted-foreground)]">免昼夜/天气维度</div>
+        <div class="text-sm font-bold font-mono mt-1" style="color:var(--success)">下界 / 末地（已实测可行）</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-1">固定时间维度跳过昼夜与降雨判定</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-[var(--muted-foreground)]">ATM 挖矿维度陷阱</div>
+        <div class="text-sm font-bold font-mono mt-1" style="color:var(--warning)">非永昼 · 受主世界降雨影响</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-1">肉眼虽亮且无雨，但照常判定停工</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-[var(--muted-foreground)]">饲养板（喂食槽）铁律</div>
+        <div class="text-sm font-bold font-mono mt-1" style="color:var(--error)">出入口正前方「低一格」</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] mt-1">放平齐高度会导致模拟器完全不产</div>
+      </div>
+    </section>
+
+    <!-- Section 1: 5 Traits & Best Donor Bees -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">一、五大基因性状与最优供体蜜蜂</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">基于 ATM9 本地 <code class="font-mono px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">productivebees-1.20.1-12.6.0.jar</code> 数据实查，可按优先级筛选查看。</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-filter="all" onclick="filterTraits('all')" class="trait-filter-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">全部 (5)</button>
+          <button type="button" data-filter="core" onclick="filterTraits('core')" class="trait-filter-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">核心必做 (3)</button>
+          <button type="button" data-filter="optional" onclick="filterTraits('optional')" class="trait-filter-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">按需可选 (2)</button>
+        </div>
+      </div>
+
+      <div id="traits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs"></div>
+
+      <!-- Starter 4-Bee Combo Callout -->
+      <div class="rounded-xl p-4 border text-xs space-y-2" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.35);">
+        <div class="font-bold text-sm flex items-center gap-1.5"><span>🎯</span><span>最省力 4 蜂起手组合（一步集齐全部满级性状）</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 font-mono">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-bold text-[var(--foreground)]">1. 神风蜂 (KamikazBee)</div>
+            <div class="text-[11px] text-[var(--primary)] mt-0.5">→ Productivity: Very High</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-bold text-[var(--foreground)]">2. 海晶蜂 (Prismarine)</div>
+            <div class="text-[11px] text-[var(--primary)] mt-0.5">→ Weather: Any + Strong</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-bold text-[var(--foreground)]">3. 骷髅 / 僵尸蜂</div>
+            <div class="text-[11px] text-[var(--primary)] mt-0.5">→ 白天拴绳 → Metaturnal</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-bold text-[var(--foreground)]">4. 史莱姆蜂 (Slimy)</div>
+            <div class="text-[11px] text-[var(--primary)] mt-0.5">→ Temper: Passive (或喂点心)</div>
+          </div>
+        </div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          若不想去深海钓海晶蜂，也可用 <strong>水蜂（河流钓鱼 → Any）+ 龙蜂（末地做高阶升级必养 → Strong）</strong> 替代。若后期只打算在<strong>下界/末地</strong>建蜂场且不急着做 GT 联动，前期甚至只需先刷<strong>神风蜂（Very High）</strong>就能直接起飞。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Infinite Gene Bank Workflow -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="pb-3 border-b border-[var(--border)]">
+        <h2 class="text-base font-bold">二、基因提取与「无限满级基因库」搭建流程</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">核心思想：神风蜂无法自我繁殖，千万别反复挨打刷它——只要凑出第一套 100% 基因，造一对可繁殖的满基因“种蜂”即可无限复制！</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 01</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">压榨取样</span>
+          </div>
+          <div class="font-bold text-sm">活塞 + 装瓶机（Bottler）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            在装瓶机（放空玻璃瓶）上方空 1 格放朝下的活塞，将供体蜜蜂放进中间空隙拉动拉杆压成<strong>装瓶蜜蜂物质</strong>。
+          </p>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 02</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">离心提纯</span>
+          </div>
+          <div class="font-bold text-sm">离心机 + 基因索引器</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            放进<strong>离心机（Centrifuge）</strong>分离出各性状基因样本，再存入<strong>基因索引器（Gene Indexer）</strong>。⚠️ <strong>必须给基因索引器通红石信号（拉杆开启）</strong>才会自动合并到 100%。
+          </p>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 03</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">注入种蜂</span>
+          </div>
+          <div class="font-bold text-sm">蜂蜜点心注入满级基因</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            把凑齐的第一套 100% 满级基因与<strong>蜂蜜点心（Honey Treat）</strong>合成（可把多个 100% 基因同时合到同一块点心上），喂给<strong>两只可自我繁殖的廉价普通蜜蜂</strong>。
+          </p>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[var(--primary)]">STEP 04</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">无限量产</span>
+          </div>
+          <div class="font-bold text-sm">育种室繁殖 / Pokey 升级</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            用<strong>育种室（Breeding Chamber）</strong>无限繁殖这对种蜂（后代继承满级基因），批量压榨后代或把种蜂放进装有 <strong>Pokey Pokey 升级</strong>的蜂箱自动刮基因，彻底实现满级基因自由。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Dimension Comparison (Source-Verified + Tested) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">三、建蜂场维度选择：源码机制与游戏实测对比</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            底层判定：<code class="font-mono">AdvancedBeehiveBlockEntityAbstract.willLeaveHive</code> 与 <code class="font-mono">ProductiveBee.wantsToEnterHive</code> 会优先检查 <code class="font-mono">level.dimensionType().hasFixedTime()</code>。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" onclick="selectDim('nether_end')" data-dim="nether_end" class="dim-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">下界 / 末地</button>
+          <button type="button" onclick="selectDim('mining')" data-dim="mining" class="dim-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">ATM 挖矿维度</button>
+          <button type="button" onclick="selectDim('overworld')" data-dim="overworld" class="dim-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">主世界</button>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 px-3">维度</th>
+              <th class="py-2 px-3 font-mono">hasFixedTime</th>
+              <th class="py-2 px-3 font-mono">hasSkyLight</th>
+              <th class="py-2 px-3">昼夜停工判定</th>
+              <th class="py-2 px-3">降雨停工判定</th>
+              <th class="py-2 px-3">推荐必做性状</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2.5 px-3 font-bold">下界 / 末地</td>
+              <td class="py-2.5 px-3 font-mono" style="color:var(--success)">true</td>
+              <td class="py-2.5 px-3 font-mono">false</td>
+              <td class="py-2.5 px-3" style="color:var(--success)">跳过（白天/夜行均全天工作）</td>
+              <td class="py-2.5 px-3" style="color:var(--success)">跳过（不受天气影响）</td>
+              <td class="py-2.5 px-3 font-mono">前期只需 <strong>Very High</strong></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">ATM 挖矿维度</td>
+              <td class="py-2.5 px-3 font-mono" style="color:var(--error)">false</td>
+              <td class="py-2.5 px-3 font-mono" style="color:var(--warning)">true</td>
+              <td class="py-2.5 px-3" style="color:var(--error)">照常判定（虽然一直很亮）</td>
+              <td class="py-2.5 px-3" style="color:var(--warning)">照常判定（主世界下雨即停工）</td>
+              <td class="py-2.5 px-3 font-mono"><strong>Very High + Metaturnal + Any</strong></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">主世界</td>
+              <td class="py-2.5 px-3 font-mono" style="color:var(--error)">false</td>
+              <td class="py-2.5 px-3 font-mono">true</td>
+              <td class="py-2.5 px-3" style="color:var(--error)">照常判定</td>
+              <td class="py-2.5 px-3" style="color:var(--error)">照常判定</td>
+              <td class="py-2.5 px-3 font-mono"><strong>Very High + Metaturnal + Any</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Dynamic Dimension Detail Panel -->
+      <div id="dim-detail" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs space-y-2"></div>
+    </section>
+
+    <!-- Section 4: Feeding Slab Placement & Pitfalls -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: Visual Side-View Diagram for Feeding Slab -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base font-bold">四、模拟器升级「饲养板（喂食槽）」正确摆放方位</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">源码 <code class="font-mono">simulateBee</code> 坐标写死，摆错一格就会 0 产出（实测已验证）。</p>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+            <button type="button" onclick="setExpPos('top')" id="exp-top" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">扩展箱在上方（常用）</button>
+            <button type="button" onclick="setExpPos('bottom')" id="exp-bottom" class="px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]">扩展箱在下方</button>
+          </div>
+        </div>
+
+        <div id="slab-diagram" class="space-y-3"></div>
+
+        <div class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 leading-relaxed">
+          <strong>⚠️ 为什么不能放正前方平齐高度？</strong><br />
+          • <strong>装模拟器升级</strong>时：代码只检测 <code class="font-mono">pos.below(扩展箱在下方 ? 2 : 1).relative(facing)</code>，放平齐高度直接判定找不到花朵，永远空转不产蜂巢。<br />
+          • <strong>不装模拟器升级</strong>时：<code class="font-mono">releaseBee</code> 检查出入口正前方碰撞箱必须为空，放平齐高度会直接把蜂箱门堵死，蜜蜂根本飞不出来。
+        </div>
+      </div>
+
+      <!-- Right: ATM9 Timing & Quick Test Commands -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 text-xs">
+        <div class="pb-3 border-b border-[var(--border)]">
+          <h2 class="text-base font-bold">五、ATM9 参数备忘 & 复测指令</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">存档 <code class="font-mono">serverconfig/productivebees-server.toml</code> 实测默认值</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 font-mono">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] text-[11px]">timeInHive</div>
+            <div class="font-bold text-sm mt-0.5">4800 ticks</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">约 4 分钟 / 轮（首次 2 分钟）</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] text-[11px]">模拟器额外等待</div>
+            <div class="font-bold text-sm mt-0.5">+450 ticks</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">额外约 22.5 秒</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] text-[11px]">神风蜂触发率</div>
+            <div class="font-bold text-sm mt-0.5">30%</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">戴蜂巢头盔受伤触发</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] text-[11px]">驯化变异概率</div>
+            <div class="font-bold text-sm mt-0.5">10% / 周期</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">每 2337 ticks 判定一次</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-[var(--foreground)]">🧪 维度对照测试用指令（坚固蜜蜂笼 · 铁蜂）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            可随时生成白天蜂 / 夜行蜂（铁块采蜜）放入高级蜂箱，配合时间之瓶或升级加速快速验证任意模组维度是否跳过昼夜判定：
+          </p>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold">① 白天 + 无抗性（Diurnal / None）</span>
+              <button type="button" onclick="copyCmd('cmd-day')" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">📋 复制</button>
+            </div>
+            <pre id="cmd-day" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-[11px] overflow-x-auto whitespace-pre-wrap break-all">/give @s productivebees:sturdy_bee_cage{entity:"productivebees:configurable_bee",type:"productivebees:iron",name:"测试铁蜂(白天/无抗性)",isProductiveBee:1b,Health:20.0f,bee_productivity:3,bee_behavior:0,bee_weather_tolerance:0,bee_temper:0,bee_endurance:3}</pre>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold">② 夜行 + 无抗性（Nocturnal / None）</span>
+              <button type="button" onclick="copyCmd('cmd-night')" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">📋 复制</button>
+            </div>
+            <pre id="cmd-night" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-[11px] overflow-x-auto whitespace-pre-wrap break-all">/give @s productivebees:sturdy_bee_cage{entity:"productivebees:configurable_bee",type:"productivebees:iron",name:"测试铁蜂(夜行/无抗性)",isProductiveBee:1b,Health:20.0f,bee_productivity:3,bee_behavior:1,bee_weather_tolerance:0,bee_temper:0,bee_endurance:3}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Upgrade Ratio Calculator & Comparison -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">六、蜂箱升级配比源码测算：4 产量 vs 1 产量 + 3 速度</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            基于 <code class="font-mono">AdvancedBeehiveBlockEntity</code> 真实公式测算：<strong>所有产蜂巢的资源蜂全系都是「4 个产量升级」绝对最优</strong>（以 Omega 为例，4 Omega 是 1 Omega + 3 速度的 <strong>2.27 倍</strong>）。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" onclick="selectUpgradeTier('omega')" data-tier="omega" class="upg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">Omega (2.6×块)</button>
+          <button type="button" onclick="selectUpgradeTier('gamma')" data-tier="gamma" class="upg-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Gamma (2.0)</button>
+          <button type="button" onclick="selectUpgradeTier('beta')" data-tier="beta" class="upg-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Beta (1.5)</button>
+          <button type="button" onclick="selectUpgradeTier('alpha')" data-tier="alpha" class="upg-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Alpha (1.2)</button>
+        </div>
+      </div>
+
+      <!-- Formulas Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">📐 产量升级公式（线性相加 + 向下取整）</div>
+          <div class="font-mono text-[11px] px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">
+            rolls = max(1, floor(1.2×α + 1.5×β + 2.0×γ + 2.6×ω))
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <strong>不是叠乘</strong>，而是线性相加后直接砍掉小数！因此只插 1 个 Alpha（1.2）或 Beta（1.5）会被截断成 <code>1</code>（等于 0 加成）；1 个 Omega（2.6）也会损失 23% 截断余数，且仅第 1 个 Omega 提供蜂巢→蜂巢块（×4）质变。
+          </p>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">⏱️ 速度升级公式（模拟飞行耗时不缩减）</div>
+          <div class="font-mono text-[11px] px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">
+            T_total(k) ≈ (4800 × (1 - 0.2×k) + 20) + 450 ticks
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            ATM9 默认 <code class="font-mono">timeInHive = 4800</code>、<code class="font-mono">timeBonus = 0.2</code>，但模拟器固定的 <strong>450 ticks（22.5 秒）采蜜耗时</strong>不受速度升级缩减，导致 3 速度实际仅提速约 <strong>2.21×</strong>（从 ~5270 降至 ~2390 ticks）。
+          </p>
+        </div>
+      </div>
+
+      <!-- Dynamic Upgrade Comparison Table -->
+      <div id="upgrade-table-wrap" class="overflow-x-auto"></div>
+
+      <!-- When to actually use Time Upgrades -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">① 前期缺 Omega 过渡</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            手里只有 <strong>1 个 Omega</strong> 时，先插 <code>1 Omega + 3 速度</code>（<code>4.41×</code> 块，比裸插 1 Omega 翻一倍多）；攒够材料后逐个换成 <strong>4 Omega</strong>（<code>10.00×</code> 块），且 TPS 开销低一半以上。
+          </p>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">② 功能蜂箱（基因 / 育种）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <strong>Pokey Pokey（基因提取）</strong>与 <strong>Babee（育种）</strong>按每次回巢固定 5% 概率触发、不吃产量升级，这类蜂箱才适合 <code>1 模拟/Gamma + 1 Pokey + 2 速度</code>。
+          </p>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">③ 离心机（Centrifuge）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            离心机 / 加热离心机不能插产量升级，直接<strong>插满 4 个速度升级</strong>（减少 80% 加工时间），专门用来高速消化 4 Omega 产出的海量蜂巢块。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
+
+  <script src="../../assets/nav.js"></script>
+  <script>
+    const TRAITS = [
+      {
+        key: "productivity",
+        tier: "core",
+        badge: "最高优先级 · 必做",
+        badgeColor: "#ef4444",
+        name: "生产力（Productivity）",
+        target: "Very High（极高 · 等级 3）",
+        effect: "大幅提升单次采蜜产出的蜂巢数量，是所有维度提升产能的第一核心。",
+        donors: [
+          {
+            name: "神风蜂（KamikazBee）",
+            tag: "唯一自带 Very High",
+            how: "佩戴「蜂巢头盔（Bee Nest Helmet）」让怪物攻击你（30% 触发飞出）。自带 Hostile + Weak 且无法自我繁殖，务必拿蜜蜂笼秒抓，压榨凑出第一份 100% 基因后交给种蜂繁殖复制。"
+          }
+        ],
+        alt: "无平替（次一级的血蜂 / 龙钢蜂也仅 Medium，差距过大，必刷神风蜂）。"
+      },
+      {
+        key: "behavior",
+        tier: "core",
+        badge: "核心必做（下界/末地可暂缓）",
+        badgeColor: "#f59e0b",
+        name: "作息习性（Behavior）",
+        target: "Metaturnal（全天候 · 等级 2）",
+        effect: "白天黑夜不间断工作，直接翻倍有效产能时间；ATM9 后期 GT 联动 Apiary II 硬性要求。",
+        donors: [
+          {
+            name: "骷髅蜂 / 僵尸蜂 + 白天拴绳驯化（最推荐）",
+            tag: "零模组前置",
+            how: "在黑暗处放空的高级蜂箱自动刷出夜行蜂（Nocturnal）；再用拴绳拴在露天栅栏上熬过 1~2 个白天即可升级为 Metaturnal（驯化期间会掉血，备好蜂蜜点心回血）。"
+          },
+          {
+            name: "再生蜂（Regenerative Bee）",
+            tag: "唯一天生 Metaturnal",
+            how: "Blood Magic 血魔法联动：4 级血祭坛用嗜血蜂（Hematophagous）刷怪蛋转化，同时自带 Endurance: Strong。"
+          }
+        ],
+        alt: "也可把普通白天蜂先在夜晚拴绳驯化为 Nocturnal，再在白天拴绳驯化为 Metaturnal。"
+      },
+      {
+        key: "weather",
+        tier: "core",
+        badge: "核心必做（下界/末地可暂缓）",
+        badgeColor: "#38bdf8",
+        name: "天气耐受度（Weather Tolerance）",
+        target: "Any（任意天气 · 等级 2）",
+        effect: "雨天与雷暴天气仍正常工作；防止主世界下雨时导致主世界与 ATM 挖矿维度蜂箱停产。",
+        donors: [
+          {
+            name: "水蜂（Water Bee）",
+            tag: "前期最易得",
+            how: "在河流（River）生物群系用钓鱼竿钓鱼（5% 概率钓出），天生自带 Any 且无负面脾气。"
+          },
+          {
+            name: "海晶蜂（Prismarine Bee）",
+            tag: "一箭双雕",
+            how: "在深海（Deep Ocean 系列）生物群系钓鱼（5% 概率），同时自带 Weather: Any 与 Endurance: Strong（注意别把它的 Normal 生产力和 Hostile 脾气合进去）。"
+          },
+          {
+            name: "狂风蜂（Blitz Bee）",
+            tag: "热力联动",
+            how: "烈焰蜂刷怪蛋 + 狂风粉合成，同样自带 Any。"
+          }
+        ],
+        alt: "可拴绳挂露天淋雨/雷暴逐步驯化至 Any，但效率远不如直接钓鱼。"
+      },
+      {
+        key: "endurance",
+        tier: "optional",
+        badge: "按需可选（模拟器可忽略）",
+        badgeColor: "#10b981",
+        name: "耐力（Endurance）",
+        target: "Strong（强壮 · 等级 3）",
+        effect: "提高最大生命值并降低攻击掉尾针概率。装了模拟器升级后几乎不影响挂机产率，但对户外拴绳驯化防暴毙很有帮助。",
+        donors: [
+          {
+            name: "海晶蜂（Prismarine Bee）",
+            tag: "顺手获取",
+            how: "深海钓鱼，与 Weather: Any 同步到手。"
+          },
+          {
+            name: "龙蜂（Draconic Bee）",
+            tag: "流程必养",
+            how: "末地黑曜石巢 + 龙息诱捕；制作高阶生产力升级本身就要养龙蜂产龙尘，顺手即可提取 Strong。"
+          },
+          {
+            name: "黑曜石蜂（Obsidian Bee）",
+            tag: "前中期繁殖",
+            how: "岩浆蜂（Magmatic）+ 汗蜂（Sweat）繁殖获得。"
+          }
+        ],
+        alt: "中后期纯水晶蜂、难得素蜂、派大星蜂、星辰蜂也均自带 Strong。"
+      },
+      {
+        key: "temper",
+        tier: "optional",
+        badge: "按需可选（体验优化）",
+        badgeColor: "#a855f7",
+        name: "脾气（Temper）",
+        target: "Passive（温顺 · 等级 0）",
+        effect: "绝不主动攻击玩家，在抓蜂、繁殖、压榨或未装模拟器散养时避免误触挨蜇导致蜜蜂自杀。",
+        donors: [
+          {
+            name: "史莱姆蜂（Slimy Bee）",
+            tag: "最推荐",
+            how: "沼泽生物群系放置史莱姆巢（Slimy Nest）诱捕，天生 Passive。"
+          },
+          {
+            name: "糖袋蜂（Sugarbag Bee）",
+            tag: "丛林获取",
+            how: "热带/丛林破坏可可豆或在糖袋巢（Sugarbag Nest）获取。"
+          }
+        ],
+        alt: "给任意蜜蜂连续喂食蜂蜜点心（Honey Treat）即可逐步降低脾气至 Passive。"
+      }
+    ];
+
+    const DIM_INFO = {
+      nether_end: {
+        title: "🔥 下界（The Nether） & 🌌 末地（The End）—— 跳过昼夜与天气判定（已实测可行）",
+        points: [
+          "底层维度定义带有固定时间（<code class=\"font-mono\">fixed_time</code>），<code class=\"font-mono\">DimensionType.hasFixedTime()</code> 返回 <code class=\"font-mono\">true</code>。",
+          "Productive Bees 的 <code class=\"font-mono\">willLeaveHive</code> 和 <code class=\"font-mono\">wantsToEnterHive</code> 会直接跳过昼夜和降雨判定——实测白天蜂与夜行蜂在下界均可正常持续产蜜。",
+          "<strong>策略价值</strong>：前中期可直接把养蜂场建在下界或末地，只需优先搞定<strong>神风蜂（Very High 生产力）</strong>即可享受 24 小时满速产出，把 <code class=\"font-mono\">Metaturnal</code> 和 <code class=\"font-mono\">Any</code> 的基因工程留到中后期（如做 GregTech 联动 Apiary II 前）再补齐。",
+          "<strong>注意事项</strong>：在下界强烈建议搭配<strong>模拟器升级 / Gamma / Omega 生产力升级</strong>，避免普通蜜蜂飞出蜂箱撞进火或岩浆里暴毙。"
+        ]
+      },
+      mining: {
+        title: "⛏️ ATM 挖矿维度（Allthemodium Mining Dimension）—— 两大视觉陷阱！",
+        points: [
+          "<strong>陷阱 1（并非永昼）</strong>：挖矿维度只是 <code class=\"font-mono\">ambient_light: 1</code>（肉眼看永远明亮），但 <code class=\"font-mono\">dimension_type/mining.json</code> 里<strong>没有 <code class=\"font-mono\">fixed_time</code></strong>，依然与主世界同步昼夜时间——夜晚一到，<code class=\"font-mono\">Diurnal</code> 蜜蜂照样停工！",
+          "<strong>陷阱 2（仍受主世界天气影响）</strong>：虽然 <code class=\"font-mono\">mining</code> 群系 <code class=\"font-mono\">has_precipitation: false</code>（看不到雨），但该维度 <code class=\"font-mono\">has_skylight: true</code>，主世界下雨时 <code class=\"font-mono\">level.isRaining()</code> 会同步为 <code class=\"font-mono\">true</code>，<code class=\"font-mono\">Weather: None</code> 的蜜蜂会直接停产！",
+          "<strong>策略建议</strong>：如果主基地常驻挖矿维度并打算把蜂场放在家门口，务必老老实实配齐 <strong>Very High + Metaturnal + Any</strong> 三件套（省心且直接兼容后期 Apiary II）；装了模拟器升级后，耐力与脾气可忽略。"
+        ]
+      },
+      overworld: {
+        title: "🌍 主世界（Overworld）—— 全判定标准环境",
+        points: [
+          "完整经历昼夜交替、降雨与雷暴，蜂箱与实体蜜蜂会执行全部时间与天气检查。",
+          "<strong>策略建议</strong>：适合前期抓捕野生/独居蜂、户外拴绳驯化 <code class=\"font-mono\">Metaturnal</code>、压榨提纯基因与搭建育种室。正式规模化量产时，要么配齐 <strong>Very High + Metaturnal + Any</strong>，要么直接把量产蜂箱迁去下界 / 末地。"
+        ]
+      }
+    };
+
+    function renderTraits(filter = "all") {
+      const grid = document.getElementById("traits-grid");
+      const list = filter === "all" ? TRAITS : TRAITS.filter(t => t.tier === filter);
+      grid.innerHTML = list.map(t => `
+        <article class="trait-card bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div>
+                <h3 class="text-sm font-bold">${t.name}</h3>
+                <div class="font-mono font-semibold text-[var(--primary)] mt-0.5">目标：${t.target}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold text-white shrink-0" style="background:${t.badgeColor}">${t.badge}</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${t.effect}</p>
+            <div class="space-y-2">
+              ${t.donors.map(d => `
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-1">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="font-bold text-[var(--foreground)]">🐝 ${d.name}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">${d.tag}</span>
+                  </div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${d.how}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+            <strong>替代方案：</strong>${t.alt}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterTraits(f) {
+      document.querySelectorAll(".trait-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === f;
+        btn.className = "trait-filter-btn px-2.5 py-1 rounded-lg cursor-pointer " +
+          (active
+            ? "font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]");
+      });
+      renderTraits(f);
+    }
+
+    function selectDim(key) {
+      document.querySelectorAll(".dim-btn").forEach(btn => {
+        const active = btn.dataset.dim === key;
+        btn.className = "dim-btn px-2.5 py-1 rounded-lg cursor-pointer " +
+          (active
+            ? "font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]");
+      });
+      const info = DIM_INFO[key];
+      document.getElementById("dim-detail").innerHTML = `
+        <div class="font-bold text-sm text-[var(--foreground)]">${info.title}</div>
+        <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+          ${info.points.map(p => `<li>${p}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function setExpPos(pos) {
+      const topBtn = document.getElementById("exp-top");
+      const botBtn = document.getElementById("exp-bottom");
+      const activeCls = "px-2.5 py-1 rounded-md font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+      const idleCls = "px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]";
+      topBtn.className = pos === "top" ? activeCls : idleCls;
+      botBtn.className = pos === "bottom" ? activeCls : idleCls;
+
+      const rowsTop = [
+        [
+          { y: "Y+1", label: "扩展箱", sub: "Expansion Box", bg: "rgba(245,158,11,0.18)", border: "#f59e0b" },
+          { y: "", label: "空气", sub: "留空", bg: "var(--background)", border: "var(--border)", muted: true },
+          { y: "", label: "空气", sub: "留空", bg: "var(--background)", border: "var(--border)", muted: true }
+        ],
+        [
+          { y: "Y0", label: "高级蜂箱 →", sub: "洞口朝右（正面）", bg: "rgba(56,189,248,0.22)", border: "#38bdf8", bold: true },
+          { y: "", label: "❌ 必须留空", sub: "放这里会 0 产出！", bg: "rgba(239,68,68,0.12)", border: "#ef4444" },
+          { y: "", label: "空气", sub: "过道", bg: "var(--background)", border: "var(--border)", muted: true }
+        ],
+        [
+          { y: "Y-1", label: "地面方块", sub: "蜂箱底座", bg: "var(--background)", border: "var(--border)", muted: true },
+          { y: "", label: "✅ 饲养板", sub: "正前方低 1 格！", bg: "rgba(16,185,129,0.22)", border: "#10b981", bold: true },
+          { y: "", label: "地面方块", sub: "普通地面", bg: "var(--background)", border: "var(--border)", muted: true }
+        ]
+      ];
+
+      const rowsBottom = [
+        [
+          { y: "Y0", label: "高级蜂箱 →", sub: "洞口朝右（正面）", bg: "rgba(56,189,248,0.22)", border: "#38bdf8", bold: true },
+          { y: "", label: "❌ 必须留空", sub: "不要放这里", bg: "rgba(239,68,68,0.12)", border: "#ef4444" },
+          { y: "", label: "空气", sub: "留空", bg: "var(--background)", border: "var(--border)", muted: true }
+        ],
+        [
+          { y: "Y-1", label: "扩展箱", sub: "装在蜂箱下方", bg: "rgba(245,158,11,0.18)", border: "#f59e0b" },
+          { y: "", label: "❌ 空气", sub: "扩展箱装下方时低 2 格", bg: "var(--background)", border: "var(--border)", muted: true },
+          { y: "", label: "空气", sub: "过道", bg: "var(--background)", border: "var(--border)", muted: true }
+        ],
+        [
+          { y: "Y-2", label: "地面方块", sub: "底座", bg: "var(--background)", border: "var(--border)", muted: true },
+          { y: "", label: "✅ 饲养板", sub: "蜂箱前下方 2 格！", bg: "rgba(16,185,129,0.22)", border: "#10b981", bold: true },
+          { y: "", label: "地面方块", sub: "普通地面", bg: "var(--background)", border: "var(--border)", muted: true }
+        ]
+      ];
+
+      const rows = pos === "top" ? rowsTop : rowsBottom;
+      document.getElementById("slab-diagram").innerHTML = `
+        <div class="text-[11px] font-mono text-[var(--muted-foreground)] flex justify-between px-1">
+          <span>侧视图（假设蜂箱出入口朝右 →）</span>
+          <span>${pos === "top" ? "坐标：pos.below(1).relative(facing)" : "坐标：pos.below(2).relative(facing)"}</span>
+        </div>
+        <div class="space-y-2">
+          ${rows.map(r => `
+            <div class="grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-2 text-right font-mono text-xs text-[var(--muted-foreground)] pr-1">${r[0].y}</div>
+              <div class="col-span-10 grid grid-cols-3 gap-2">
+                ${r.map(c => `
+                  <div class="side-cell border-2" style="background:${c.bg};border-color:${c.border};opacity:${c.muted ? 0.72 : 1}">
+                    <div class="${c.bold ? "font-bold text-[var(--foreground)]" : "font-semibold"}">${c.label}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">${c.sub}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
+    async function copyCmd(id) {
+      const text = document.getElementById(id).textContent.trim();
+      await navigator.clipboard.writeText(text);
+      showToast("指令已复制到剪贴板！");
+    }
+
+    const UPGRADE_TIERS = {
+      omega: { name: "Omega 产量升级", mult: 2.6, unit: "块", note: "自带模拟器 + 蜂巢变蜂巢块（×4 等价蜂巢）" },
+      gamma: { name: "Gamma 产量升级", mult: 2.0, unit: "次", note: "自带模拟器，产单个蜂巢" },
+      beta:  { name: "Beta 产量升级",  mult: 1.5, unit: "次", note: "不含模拟器；只插 1 个时 floor(1.5)=1 等于 0 加成" },
+      alpha: { name: "Alpha 产量升级", mult: 1.2, unit: "次", note: "不含模拟器；只插 1 个时 floor(1.2)=1 等于 0 加成" }
+    };
+
+    function selectUpgradeTier(tierKey) {
+      document.querySelectorAll(".upg-btn").forEach(btn => {
+        const active = btn.dataset.tier === tierKey;
+        btn.className = "upg-btn px-2.5 py-1 rounded-lg cursor-pointer " +
+          (active
+            ? "font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]");
+      });
+      const cfg = UPGRADE_TIERS[tierKey];
+      const baseTicks = 4800 + 20 + 450; // 5270
+      const rows = [1, 2, 3, 4].map(prodCount => {
+        const speedCount = 4 - prodCount;
+        const raw = +(prodCount * cfg.mult).toFixed(1);
+        const rolls = Math.max(1, Math.floor(raw + 1e-9));
+        const ticks = Math.round(4800 * Math.max(0, 1 - 0.2 * speedCount) + 20 + 450);
+        const rel = rolls * (baseTicks / ticks);
+        return { prodCount, speedCount, raw, rolls, ticks, rel };
+      });
+      const maxRel = Math.max(...rows.map(r => r.rel));
+      const oneProdRel = rows[0].rel;
+
+      document.getElementById("upgrade-table-wrap").innerHTML = `
+        <div class="text-xs text-[var(--muted-foreground)] mb-2">
+          当前查看：<strong>${cfg.name}</strong>（单槽倍率 <code class="font-mono">${cfg.mult}</code>）· ${cfg.note}
+        </div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 px-3">4 槽升级搭配</th>
+              <th class="py-2 px-3 font-mono">单轮产出（截断前 → 实际）</th>
+              <th class="py-2 px-3 font-mono">单轮总周期</th>
+              <th class="py-2 px-3">相对单位时间产能</th>
+              <th class="py-2 px-3">相对「1产+3速」</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            ${rows.map(r => {
+              const isBest = Math.abs(r.rel - maxRel) < 1e-6;
+              const pct = Math.round((r.rel / maxRel) * 100);
+              const vsFirst = (r.rel / oneProdRel).toFixed(2);
+              return `
+                <tr style="${isBest ? "background:rgba(16,185,129,0.10);" : ""}">
+                  <td class="py-2.5 px-3 font-bold">
+                    ${r.prodCount} 产量${r.speedCount > 0 ? ` + ${r.speedCount} 速度` : "（满产量）"}
+                    ${isBest ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono text-white" style="background:var(--success)">🏆 最优</span>` : ""}
+                  </td>
+                  <td class="py-2.5 px-3 font-mono">${r.raw} → <strong>${r.rolls} ${cfg.unit}</strong></td>
+                  <td class="py-2.5 px-3 font-mono">~${r.ticks} ticks</td>
+                  <td class="py-2.5 px-3">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono font-bold w-14 shrink-0" style="color:${isBest ? "var(--success)" : "var(--foreground)"}">${r.rel.toFixed(2)}×</span>
+                      <div class="flex-1 h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden min-w-[80px]">
+                        <div class="h-full rounded-full" style="width:${pct}%;background:${isBest ? "var(--success)" : "var(--primary)"}"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3 font-mono ${isBest ? "font-bold" : "text-[var(--muted-foreground)]"}" style="${isBest ? "color:var(--success)" : ""}">
+                    ${r.prodCount === 1 ? "基准 (1.00×)" : `${vsFirst}×`}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    renderTraits("all");
+    selectDim("nether_end");
+    setExpPos("top");
+    selectUpgradeTier("omega");
+  </script>
+</body>
+</html>
