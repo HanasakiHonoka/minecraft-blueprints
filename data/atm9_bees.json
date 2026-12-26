@@ -1,0 +1,6190 @@
+[
+  {
+    "id": "minecraft:bee",
+    "zh": "蜜蜂",
+    "en": "Bee",
+    "category": "原版蜜蜂",
+    "methods": [
+      {
+        "type": "自然生成",
+        "text": "主世界平原/森林/繁花森林等群系自然生成的原版蜂巢，或在花旁催熟橡木/白桦/樱花树苗（5% 概率附带蜂巢）"
+      }
+    ],
+    "methodTypes": [
+      "自然生成"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:leafcutter_bee",
+    "zh": "切叶蜜蜂",
+    "en": "Leafcutter Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【泥土蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:bumble_bee",
+    "zh": "大黄蜂",
+    "en": "Bumble Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在平原群系放置【大黄蜂蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:chocolate_mining_bee",
+    "zh": "巧克力穴居蜜蜂",
+    "en": "Chocolate Mining Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【泥土蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "在沙滩/河流群系放置【沙砾蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "在沙漠/沙地群系放置【沙子蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:digger_bee",
+    "zh": "挖掘者蜜蜂",
+    "en": "Digger Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在沙滩/河流群系放置【沙砾蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【石头蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:resin_bee",
+    "zh": "树脂蜜蜂",
+    "en": "Resin Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【云杉木蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sweat_bee",
+    "zh": "汗蜜蜂",
+    "en": "Sweat Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在雪地/寒冷群系放置【雪蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ashy_mining_bee",
+    "zh": "灰烬穴居蜜蜂",
+    "en": "Ashy Mining Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【泥土蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "在沙滩/河流群系放置【沙砾蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "在沙漠/沙地群系放置【沙子蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:nomad_bee",
+    "zh": "牧游蜜蜂",
+    "en": "Nomad Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "寄生机制",
+        "text": "在泥土/沙砾/沙子巢中放置「灰烬穴居蜜蜂」，有概率被牧游蜜蜂寄生并生成"
+      }
+    ],
+    "methodTypes": [
+      "寄生机制"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:mason_bee",
+    "zh": "石匠蜜蜂",
+    "en": "Mason Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【石头蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【甘蔗蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:green_carpenter_bee",
+    "zh": "绿色木匠蜜蜂",
+    "en": "Green Carpenter Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【白桦木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【深色橡木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【丛林木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【橡木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【红树木蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:reed_bee",
+    "zh": "芦苇蜜蜂",
+    "en": "Reed Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【甘蔗蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blue_banded_bee",
+    "zh": "蓝色条纹蜜蜂",
+    "en": "Blue Banded Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【金合欢木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【樱花木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【深色橡木蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:neon_cuckoo_bee",
+    "zh": "霓虹杜鹃蜂",
+    "en": "Neon Cuckoo Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "寄生机制",
+        "text": "在泥土/沙砾/沙子巢中放置「蓝色条纹蜜蜂」，有概率被霓虹杜鹃蜂寄生并生成"
+      }
+    ],
+    "methodTypes": [
+      "寄生机制"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:yellow_black_carpenter_bee",
+    "zh": "黄色木匠蜜蜂",
+    "en": "Yellow Carpenter Bee",
+    "category": "独居蜂",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【白桦木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【深色橡木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【红树木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【橡木蜂巢】并用 蜂蜜点心 诱捕"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "放置【云杉木蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cupid_bee",
+    "zh": "丘比特蜜蜂",
+    "en": "CuBee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "农夫蜜蜂 + 牧场蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:farmer_bee",
+    "zh": "农夫蜜蜂",
+    "en": "Farmer Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "木场蜜蜂 + 牧场蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hoarder_bee",
+    "zh": "囤积者蜜蜂",
+    "en": "Hoarder Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【收集者蜜蜂】使用 潜影壳"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:collector_bee",
+    "zh": "收集者蜜蜂",
+    "en": "Collector Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蜜蜂】使用 漏斗"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lumber_bee",
+    "zh": "木场蜜蜂",
+    "en": "Lumber Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "黄色木匠蜜蜂 + 绿色木匠蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:dye_bee",
+    "zh": "染料蜜蜂",
+    "en": "Dye Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "青金石蜜蜂 + 骷髅蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rancher_bee",
+    "zh": "牧场蜜蜂",
+    "en": "Rancher Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "木场蜜蜂 + 汗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:quarry_bee",
+    "zh": "石料蜜蜂",
+    "en": "Quarry Bee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "巧克力穴居蜜蜂 + 挖掘者蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:creeper_bee",
+    "zh": "苦力怕蜜蜂",
+    "en": "CreeBee",
+    "category": "功能蜂",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蜜蜂】使用 TNT"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:kamikaz",
+    "zh": "“神风特攻队”蜜蜂",
+    "en": "KamikazBee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "佩戴「蜂巢头盔（Bee Nest Helmet）」受攻击时 30% 概率飞出（需拿蜜蜂笼秒抓，不可繁殖）"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "任意花朵",
+    "traits": [
+      "生产力:Very High"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:silky",
+    "zh": "丝绢蜜蜂",
+    "en": "Silky Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "芦苇蜜蜂 + 树脂蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "蜘蛛网",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:zombie",
+    "zh": "僵尸蜜蜂",
+    "en": "ZomBee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "将空的高级蜂箱放在光照为 0 的黑暗处，夜晚自动有概率入住"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "任意花朵",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:withered",
+    "zh": "凋灵蜜蜂",
+    "en": "Withered Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【骷髅蜜蜂】使用 凋零玫瑰"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "凋零玫瑰",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:sussy",
+    "zh": "可疑的蜜蜂",
+    "en": "Sussy Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "在沙漠神殿/海底废墟/古迹废墟中用刷子（Brush）清扫「可疑的沙子 / 可疑的沙砾」有概率直接飞出"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "无（无需花朵）",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:magmatic",
+    "zh": "岩浆蜜蜂",
+    "en": "Magmatic Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在下界群系放置【下界砖蜂巢】并用 岩浆膏 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "火等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sculk",
+    "zh": "幽匿蜜蜂",
+    "en": "Sculk Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【挖掘者蜜蜂】使用 幽匿块（30%概率）"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "幽匿尖啸体",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:ghostly",
+    "zh": "恶魂蜜蜂",
+    "en": "Ghostly Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在下界群系放置【灵魂沙蜂巢】并用 恶魂之泪 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "灵魂沙等",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:allergy",
+    "zh": "抗敏蜜蜂",
+    "en": "Allergy Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蜜蜂】使用 花粉（10%概率）"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "树叶",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:wanna",
+    "zh": "抽蜂",
+    "en": "WannaBee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】次水杨酸铋蜜蜂刷怪蛋 ×2 + 牧场蜜蜂刷怪蛋 + 回响碎片 ×2 + 音乐唱片（5） + 囤积者蜜蜂刷怪蛋 ×2 + 丘比特蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "琥珀块",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ender",
+    "zh": "末影蜜蜂",
+    "en": "Ender Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在末地群系放置【末地石蜂巢】并用 爆裂紫颂果 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "紫颂花等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:draconic",
+    "zh": "末影龙蜜蜂",
+    "en": "Draconic Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在末地群系放置【黑曜石蜂巢】并用 龙息 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "龙蛋",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:pepto_bismol",
+    "zh": "次水杨酸铋蜜蜂",
+    "en": "Pepto Beesmol",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "蜜袋蜜蜂 + 霓虹杜鹃蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:prismarine",
+    "zh": "海晶蜜蜂",
+    "en": "Prismarine Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "钓鱼",
+        "text": "在【封冻深海、冷水深海、深海、温水深海】钓鱼获得（约 5% 概率）"
+      }
+    ],
+    "methodTypes": [
+      "钓鱼"
+    ],
+    "flower": "暗海晶石等",
+    "traits": [
+      "天气:Any",
+      "耐力:Strong"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sponge",
+    "zh": "海绵蜜蜂",
+    "en": "Sponge Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "钓鱼",
+        "text": "在【封冻深海、冷水深海、深海、温水深海】钓鱼获得（约 3% 概率）"
+      }
+    ],
+    "methodTypes": [
+      "钓鱼"
+    ],
+    "flower": "海绵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:coal",
+    "zh": "煤炭蜜蜂",
+    "en": "Coal Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "岩浆蜜蜂 + 切叶蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "煤炭块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:amber",
+    "zh": "琥珀蜜蜂",
+    "en": "Amber Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "树脂蜜蜂（Resin Bee）在野外把生物包裹成琥珀时，或将其用于与蜂蜜块/树脂相关流程（本整合包主要用琥珀蜜蜂裹生物制作抽蜂 WannaBee 所需琥珀，可直接通过刷怪蛋或树脂蜜蜂相关玩法获取）"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "任意生物（裹琥珀）",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:experience",
+    "zh": "经验蜜蜂",
+    "en": "Experience Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "绿宝石蜜蜂 + 青金石蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "蓝辉木书架等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sugarbag",
+    "zh": "蜜袋蜜蜂",
+    "en": "Sugarbag Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "破坏热带/丛林中的可可豆有 2% 概率飞出，或直接采集自然生成的糖袋巢"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "甘蔗",
+    "traits": [
+      "脾气:Passive"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:frosty",
+    "zh": "霜冻蜜蜂",
+    "en": "Frosty Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【汗蜜蜂】使用 寒冰采蜜方块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "寒冰采蜜方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:skeletal",
+    "zh": "骷髅蜜蜂",
+    "en": "Skeletal Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "特殊机制",
+        "text": "将空的高级蜂箱放在光照为 0 的黑暗处，夜晚自动有概率入住"
+      }
+    ],
+    "methodTypes": [
+      "特殊机制"
+    ],
+    "flower": "骨块",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:slimy",
+    "zh": "黏液蜜蜂",
+    "en": "Slimy Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在沼泽群系放置【黏液蜂巢】并用 蜂蜜点心 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "花橡树叶等",
+    "traits": [
+      "脾气:Passive"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:obsidian",
+    "zh": "黑曜石蜜蜂",
+    "en": "Obsidian Bee",
+    "category": "基础/原版",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "岩浆蜜蜂 + 汗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "黑曜石",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:radioactive",
+    "zh": "辐射蜜蜂",
+    "en": "Radioactive Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "苦力怕蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "深层铀矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:netherite",
+    "zh": "远古蜜蜂",
+    "en": "Ancient Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 下界合金块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "下界合金块",
+    "traits": [
+      "耐力:Medium"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:gold",
+    "zh": "金蜜蜂",
+    "en": "Gold Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 石匠蜜蜂"
+      },
+      {
+        "type": "巢穴诱捕",
+        "text": "在下界群系放置【下界金蜂巢】并用 金锭 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "繁殖",
+      "巢穴诱捕"
+    ],
+    "flower": "深层金矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:titanium",
+    "zh": "钛蜜蜂",
+    "en": "Titanium Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钻石蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钛块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tungsten",
+    "zh": "钨蜜蜂",
+    "en": "Tungsten Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "末影蜜蜂 + 煤炭蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钨块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:iron",
+    "zh": "铁蜜蜂",
+    "en": "Iron Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 灰烬穴居蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铁砧等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:platinum",
+    "zh": "铂蜜蜂",
+    "en": "Platinum Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "末影蜜蜂 + 金蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铂块等",
+    "traits": [
+      "耐力:Medium"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lead",
+    "zh": "铅蜜蜂",
+    "en": "Lead Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 蓝色条纹蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铅块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:bismuth",
+    "zh": "铋蜜蜂",
+    "en": "Bismuth Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "金蜜蜂 + 石英蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铋块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:copper",
+    "zh": "铜蜜蜂",
+    "en": "Copper Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 灰烬穴居蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铜块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:aluminum",
+    "zh": "铝蜜蜂",
+    "en": "Aluminium Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 灰烬穴居蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铝块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:iridium",
+    "zh": "铱蜜蜂",
+    "en": "Iridium Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 霓虹杜鹃蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铱块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:silver",
+    "zh": "银蜜蜂",
+    "en": "Silver Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 石匠蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "储银块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:osmium",
+    "zh": "锇蜜蜂",
+    "en": "Osmium Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 霓虹杜鹃蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锇块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:zinc",
+    "zh": "锌蜜蜂",
+    "en": "Zinc Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 汗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锌块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tin",
+    "zh": "锡蜜蜂",
+    "en": "Tin Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 灰烬穴居蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锡块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:nickel",
+    "zh": "镍蜜蜂",
+    "en": "Nickel Bee",
+    "category": "基础矿物",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 汗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镍块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:glowing",
+    "zh": "发光蜜蜂",
+    "en": "Glowing Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在下界群系放置【荧石蜂巢】并用 荧石粉 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "荧石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blazing",
+    "zh": "烈焰蜜蜂",
+    "en": "Blazing Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "岩浆蜜蜂 + 牧游蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "火等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:salty",
+    "zh": "盐蜜蜂",
+    "en": "Salty Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蜜蜂】使用 盐等"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "水",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:niter",
+    "zh": "硝石蜜蜂",
+    "en": "Niter Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "苦力怕蜜蜂 + 煤炭蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "硝石块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sulfur",
+    "zh": "硫蜜蜂",
+    "en": "Sulfur Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "岩浆蜜蜂 + 煤炭蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "硫块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:redstone",
+    "zh": "红石蜜蜂",
+    "en": "Redstone Bee",
+    "category": "粉尘/下界",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "发光蜜蜂 + 巧克力穴居蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "幽暗红石矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cinnabar",
+    "zh": "朱砂蜜蜂",
+    "en": "Cinnabar Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "红石蜜蜂 + 汗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "朱砂块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:peridot",
+    "zh": "橄榄石蜜蜂",
+    "en": "Peridot Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 橄榄石块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "橄榄石块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:fluorite",
+    "zh": "氟石蜜蜂",
+    "en": "Fluorite Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 深层氟石矿石等"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "深层氟石矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rose_quartz",
+    "zh": "玫瑰石英蜜蜂",
+    "en": "Rose Quartz Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 玫瑰石英采蜜方块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "玫瑰石英采蜜方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:crystalline",
+    "zh": "石英蜜蜂",
+    "en": "Crystalline Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "巢穴诱捕",
+        "text": "在下界群系放置【石英蜂巢】并用 下界石英 诱捕"
+      }
+    ],
+    "methodTypes": [
+      "巢穴诱捕"
+    ],
+    "flower": "异界石英矿石等",
+    "traits": [
+      "耐力:Medium"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:apatite",
+    "zh": "磷灰石蜜蜂",
+    "en": "Apatite Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 磷灰石块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "磷灰石块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:amethyst",
+    "zh": "紫水晶蜜蜂",
+    "en": "Amethyst Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 紫水晶采蜜方块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "紫水晶采蜜方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ruby",
+    "zh": "红宝石蜜蜂",
+    "en": "RuBee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 红宝石块等"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "红宝石块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:emerald",
+    "zh": "绿宝石蜜蜂",
+    "en": "Emerald Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钻石蜜蜂 + 黏液蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "绿宝石采蜜方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sapphire",
+    "zh": "蓝宝石蜜蜂",
+    "en": "Sapphire Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 蓝宝石块等"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "蓝宝石块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:diamond",
+    "zh": "钻石蜜蜂",
+    "en": "Diamond Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "末影蜜蜂 + 青金石蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钻石采蜜方块",
+    "traits": [
+      "耐力:Medium"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lapis",
+    "zh": "青金石蜜蜂",
+    "en": "Lapis Bee",
+    "category": "宝石",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "红石蜜蜂 + 蓝色条纹蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "青金石块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:chocolate",
+    "zh": "巧克力蜜蜂",
+    "en": "Choco Bee",
+    "category": "流体",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蜜袋蜜蜂】使用 可可豆"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "可可果",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:water",
+    "zh": "水蜜蜂",
+    "en": "Water Bee",
+    "category": "流体",
+    "methods": [
+      {
+        "type": "钓鱼",
+        "text": "在【河流】钓鱼获得（约 5% 概率）"
+      }
+    ],
+    "methodTypes": [
+      "钓鱼"
+    ],
+    "flower": "水",
+    "traits": [
+      "天气:Any"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:oily",
+    "zh": "石油蜜蜂",
+    "en": "Oily Bee",
+    "category": "流体",
+    "methods": [
+      {
+        "type": "钓鱼",
+        "text": "在【封冻深海、冷水深海、深海、温水深海】钓鱼获得（约 5% 概率）"
+      }
+    ],
+    "methodTypes": [
+      "钓鱼"
+    ],
+    "flower": "原油",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tea",
+    "zh": "茶蜜蜂",
+    "en": "Tea Bee",
+    "category": "流体",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【切叶蜜蜂】使用 水桶"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "树叶",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:signalum",
+    "zh": "信素蜜蜂",
+    "en": "Signalum Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "银蜜蜂 + 铜蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "信素块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:constantan",
+    "zh": "康铜蜜蜂",
+    "en": "Constantan Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铜蜜蜂 + 镍蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "康铜块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:enderium",
+    "zh": "末影锭蜜蜂",
+    "en": "Enderium Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铅蜜蜂 + 钻石蜜蜂"
+      },
+      {
+        "type": "繁殖",
+        "text": "铅蜜蜂 + 铂蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "末影块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:invar",
+    "zh": "殷钢蜜蜂",
+    "en": "Invar Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 镍蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "殷钢块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lumium",
+    "zh": "流明蜜蜂",
+    "en": "Lumium Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "银蜜蜂 + 锡蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "流明块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:electrum",
+    "zh": "琥珀金蜜蜂",
+    "en": "Electrum Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "金蜜蜂 + 银蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "琥珀金块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:steel",
+    "zh": "钢蜜蜂",
+    "en": "Steel Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 煤炭蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钢块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:bronze",
+    "zh": "青铜蜜蜂",
+    "en": "Bronze Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铜蜜蜂 + 锡蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "青铜块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:brass",
+    "zh": "黄铜蜜蜂",
+    "en": "Brass Bee",
+    "category": "合金",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铜蜜蜂 + 锌蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "黄铜块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:starry",
+    "zh": "ATM之星蜜蜂",
+    "en": "Starry Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【派大星蜜蜂】使用 ATM之星块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "ATM之星块",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:allthemodium",
+    "zh": "ATM蜜蜂",
+    "en": "Allthemodium Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "远古蜜蜂 + 凋灵蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "ATM块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:vibranium",
+    "zh": "振金蜜蜂",
+    "en": "Vibranium Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "远古蜜蜂 + 末影龙蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "振金块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:gregstar",
+    "zh": "格雷之星蜜蜂",
+    "en": "GregStar Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·装配线】格雷之星块 + 中子素蜜蜂刷怪蛋 ×2 + ATM之星蜜蜂刷怪蛋 + 16安UHV能源仓 ×8 + 熔融铕 5000mB + 熔融中子素 6000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "GregStar Block",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:patrick",
+    "zh": "派大星蜜蜂",
+    "en": "Patrick Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "钓鱼",
+        "text": "在【暖水海洋】钓鱼获得（约 1% 概率）"
+      }
+    ],
+    "methodTypes": [
+      "钓鱼"
+    ],
+    "flower": "ATM之星块",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:soul_lava",
+    "zh": "灵魂熔岩蜜蜂",
+    "en": "Soul Lava Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：恶魂蜜蜂刷怪蛋 + 注入 灵魂熔岩 1000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "灵魂熔岩",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:unobtainium",
+    "zh": "难得素蜜蜂",
+    "en": "Unobtainium Bee",
+    "category": "ATM 专属",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "ATM蜜蜂 + 振金蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "难得素块",
+    "traits": [
+      "耐力:Strong"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:nitro_crystal",
+    "zh": "下界晶体蜜蜂",
+    "en": "Nitro Crystal Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【Powah·充能台 · 2,000,000,000 FE】红石蜜蜂刷怪蛋 + 富生晶体蜜蜂刷怪蛋 ×2 + 下界晶体块 ×2 + 烈焰晶体蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "下界晶体块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:energized_steel",
+    "zh": "充能钢蜜蜂",
+    "en": "Energized Steel Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【Powah·充能台 · 100,000 FE】充能钢块 ×2 + 铁蜜蜂刷怪蛋 ×2 + 金蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "充能钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:spirited_crystal",
+    "zh": "富生晶体蜜蜂",
+    "en": "Spirited Crystal Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【Powah·充能台 · 10,000,000 FE】富生晶体块 ×2 + 钻石晶体蜜蜂刷怪蛋 ×2 + 绿宝石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "富生晶体块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:uraninite",
+    "zh": "晶质铀矿蜜蜂",
+    "en": "Uraninite Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "苦力怕蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "晶质铀矿块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blazing_crystal",
+    "zh": "烈焰晶体蜜蜂",
+    "en": "Blazing Crystal Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【Powah·充能台 · 9,000,000 FE】烈焰晶体块 ×2 + 充能钢蜜蜂刷怪蛋 ×2 + 烈焰蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "烈焰晶体块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:niotic_crystal",
+    "zh": "钻石晶体蜜蜂",
+    "en": "Niotic Crystal Bee",
+    "category": "Powah",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【Powah·充能台 · 9,000,000 FE】钻石晶体块 ×2 + 烈焰晶体蜜蜂刷怪蛋 ×2 + 钻石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钻石晶体块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hyper_experience",
+    "zh": "超经验蜜蜂",
+    "en": "Hyper Experience Bee",
+    "category": "create_enchantment_industry",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【经验蜜蜂】使用 超越附魔之瓶"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "超越附魔之瓶",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:energetic_alloy",
+    "zh": "充能合金蜜蜂",
+    "en": "Energetic Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】红石蜜蜂刷怪蛋 + 金蜜蜂刷怪蛋 + 发光蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "充能合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:conductive_alloy",
+    "zh": "导电合金蜜蜂",
+    "en": "Conductive Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】铜合金蜜蜂刷怪蛋 + 铁蜜蜂刷怪蛋 + 红石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "导电合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:vibrant_alloy",
+    "zh": "振动合金蜜蜂",
+    "en": "Vibrant Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】充能合金蜜蜂刷怪蛋 + 末影蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "振动合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:infinity",
+    "zh": "无限蜜蜂",
+    "en": "Bee of Infinity",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【烈焰蜜蜂】对 黑曜石蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "强化黑曜石",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:end_steel",
+    "zh": "末地钢蜜蜂",
+    "en": "End Steel Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】末地石 + 玄钢蜜蜂刷怪蛋 + 黑曜石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "末地钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:dark_steel",
+    "zh": "玄钢蜜蜂",
+    "en": "Dark Steel Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】铁蜜蜂刷怪蛋 + 煤矿砂等 + 黑曜石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "玄钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:redstone_alloy",
+    "zh": "红石合金蜜蜂",
+    "en": "Redstone Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】红石蜜蜂刷怪蛋 + 硅蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "红石合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:pulsating_alloy",
+    "zh": "脉冲合金蜜蜂",
+    "en": "Pulsating Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】铁蜜蜂刷怪蛋 + 末影蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "脉冲合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:copper_alloy",
+    "zh": "铜合金蜜蜂",
+    "en": "Copper Alloy Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】铜蜜蜂刷怪蛋 + 硅蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铜合金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:soularium",
+    "zh": "魂金蜜蜂",
+    "en": "Soularium Bee",
+    "category": "enderio",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【末影接口·合金冶炼炉】恶魂蜜蜂刷怪蛋 + 金蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "魂金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:plastic",
+    "zh": "塑料蜜蜂",
+    "en": "Plastic Bee",
+    "category": "materials",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "树脂蜜蜂 + 木场蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "塑料片",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sticky_resin",
+    "zh": "黏性树脂蜜蜂",
+    "en": "Sticky Resin Bee",
+    "category": "materials",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【树脂蜜蜂】使用 蜂蜜桶等"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:alfsteel",
+    "zh": "精灵钢蜜蜂",
+    "en": "Alfsteel Bee",
+    "category": "mythicbotany",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神话植物学·魔力灌注器】源质钢蜜蜂刷怪蛋 + 龙石 + 精灵尘"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "精灵钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:insanite",
+    "zh": "狂质蜜蜂",
+    "en": "Insanite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【虚素蜜蜂】对 谑质蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "狂质块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:magentite",
+    "zh": "玫磁蜜蜂",
+    "en": "Magentite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【蓝钚蜜蜂】使用 玫磁块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "玫磁块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blutonium",
+    "zh": "蓝钚蜜蜂",
+    "en": "Blutonium Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【辐射蜜蜂】对 青氰蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "蓝钚块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:inanite",
+    "zh": "虚素蜜蜂",
+    "en": "Inanite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【谑质蜜蜂】对 谬素蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "虚素块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:ridiculite",
+    "zh": "谑质蜜蜂",
+    "en": "Ridiculite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【谬素蜜蜂】对 玫磁蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "谑质块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:ludicrite",
+    "zh": "谬素蜜蜂",
+    "en": "Ludicrite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【青氰蜜蜂】对 蓝钚蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "谬素块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:cyanite",
+    "zh": "青氰蜜蜂",
+    "en": "Cyanite Bee",
+    "category": "reactors",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【辐射蜜蜂】使用 青氰块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "青氰块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:quartz_enriched_iron",
+    "zh": "富石英铁蜜蜂",
+    "en": "Quartz Enriched Iron Bee",
+    "category": "refinedstorage",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "富石英铁块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:menril",
+    "zh": "门瑞欧蜜蜂",
+    "en": "Menril Bee",
+    "category": "动态联合",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 霓虹杜鹃蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ender_slimy",
+    "zh": "末影黏液蜜蜂",
+    "en": "Ender Slimy Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：黏液蜜蜂刷怪蛋 + 注入 末影黏液块 1000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ichor_slimy",
+    "zh": "灵浆蜜蜂",
+    "en": "Ichor Slimy Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：黏液蜜蜂刷怪蛋 + 注入 岩浆 1000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:manyullyn",
+    "zh": "玛玉灵蜜蜂",
+    "en": "Manyullyn Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：远古蜜蜂刷怪蛋 + 注入 熔融钴 1152mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "玛玉灵块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rose_gold",
+    "zh": "玫瑰金蜜蜂",
+    "en": "Rose Gold Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：金蜜蜂刷怪蛋 + 注入 熔融铜 1152mB"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】金蜜蜂刷怪蛋 + 铜锭 / 铜粉"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "玫瑰金块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:pig_iron",
+    "zh": "生铁蜜蜂",
+    "en": "Pig Iron Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：铁蜜蜂刷怪蛋 + 注入 熔融黏土 1000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "生铁块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:queens_slime",
+    "zh": "皇后史莱姆蜜蜂",
+    "en": "Queens Slime Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：金蜜蜂刷怪蛋 + 注入 熔融钴 1152mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "皇后史莱姆块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sky_slime",
+    "zh": "碧空黏液蜜蜂",
+    "en": "Sky Slime Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:amethyst_bronze",
+    "zh": "紫水晶青铜蜜蜂",
+    "en": "Amethyst Bronze Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：铜蜜蜂刷怪蛋 + 注入 熔融紫水晶 800mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "紫水晶青铜块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cobalt",
+    "zh": "钴蜜蜂",
+    "en": "Cobalt Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：铁蜜蜂刷怪蛋 + 注入 熔融钴 1152mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钴块等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:knightslime",
+    "zh": "骑士史莱姆蜜蜂",
+    "en": "Knightslime Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：铁蜜蜂刷怪蛋 + 注入 熔融骑士史莱姆 1152mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "骑士史莱姆块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:soulsteel",
+    "zh": "魂钢蜜蜂",
+    "en": "Soulsteel Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：钴蜜蜂刷怪蛋 + 注入 熔融魂钢 576mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "魂钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:slimesteel",
+    "zh": "黏钢蜜蜂",
+    "en": "Slimesteel Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：铁蜜蜂刷怪蛋 + 注入 碧空黏液块 1000mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "黏钢块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hepatizon",
+    "zh": "黑色科林斯青铜蜜蜂",
+    "en": "Hepatizon Bee",
+    "category": "匠魂 (Tinkers)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【匠魂·铸件台浇筑】铸件：黑曜石蜜蜂刷怪蛋 + 注入 熔融黑色科林斯青铜 1152mB"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "黑色科林斯青铜块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:grave",
+    "zh": "坟墓蜜蜂",
+    "en": "Grave's Bee",
+    "category": "墓碑",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "恶魂蜜蜂 + 骷髅蜜蜂"
+      },
+      {
+        "type": "繁殖",
+        "text": "恶魂蜜蜂 + 僵尸蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "装饰性墓碑等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ether_gas",
+    "zh": "以太气体蜜蜂",
+    "en": "Ether Gas Bee",
+    "category": "工业先锋 (IF)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【粉红黏液蜜蜂】使用 以太气体桶"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "凋灵（实体）",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:pink_slimy",
+    "zh": "粉红黏液蜜蜂",
+    "en": "Pink Slimy Bee",
+    "category": "工业先锋 (IF)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【黏液蜜蜂】使用 粉红黏液球"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "花橡树叶等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:soul_shard",
+    "zh": "灵魂碎片蜜蜂",
+    "en": "Soul Bee",
+    "category": "幻灵 (Eidolon)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【幻灵·坩埚】红石粉 ×2 + 凋灵蜜蜂刷怪蛋 + 灵魂碎片 + 灵魂碎片"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "暗影宝石块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:pewter",
+    "zh": "白镴蜜蜂",
+    "en": "Pewter Bee",
+    "category": "幻灵 (Eidolon)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铅蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "白镴块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:arcane_gold",
+    "zh": "秘金蜜蜂",
+    "en": "Arcane Gold Bee",
+    "category": "幻灵 (Eidolon)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "灵魂碎片蜜蜂 + 金蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "秘金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:silicon",
+    "zh": "硅蜜蜂",
+    "en": "Silicon Bee",
+    "category": "应用能源2 (AE2)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "牧游蜜蜂 + 芦苇蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "异界石英矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:fluix",
+    "zh": "福鲁伊克斯蜜蜂",
+    "en": "Fluix Bee",
+    "category": "应用能源2 (AE2)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【空间蜜蜂】使用 福鲁伊克斯珍珠"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "福鲁伊克斯块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:spacial",
+    "zh": "空间蜜蜂",
+    "en": "Spatial Bee",
+    "category": "应用能源2 (AE2)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "石英蜜蜂 + 末影蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "赛特斯石英块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:sky_steel",
+    "zh": "陨钢蜜蜂",
+    "en": "Sky Steel Bee",
+    "category": "应用能源2 (AE2)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【AE2·水中转化】空间蜜蜂刷怪蛋 + 陨钢块"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "陨钢块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:arcane",
+    "zh": "魔源蜜蜂",
+    "en": "Arcane Bee",
+    "category": "新生魔艺 (Ars Nouveau)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【新生魔艺·附魔装置】核心：紫水晶蜜蜂刷怪蛋；基座：魔源宝石 ×8"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "魔源宝石块",
+    "traits": [
+      "耐力:Medium"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cheese",
+    "zh": "奶酪蜜蜂",
+    "en": "CheezyB",
+    "category": "星际探索 (Ad Astra)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【牧场蜜蜂】对 奶酪块 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "奶酪块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:desh",
+    "zh": "戴斯蜜蜂",
+    "en": "Desh Bee",
+    "category": "星际探索 (Ad Astra)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钢蜜蜂】使用 戴斯块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "戴斯块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ostrum",
+    "zh": "紫金蜜蜂",
+    "en": "Ostrum Bee",
+    "category": "星际探索 (Ad Astra)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【戴斯蜜蜂】使用 紫金矿"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "紫金矿",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:calorite",
+    "zh": "耐热金属蜜蜂",
+    "en": "Calorite Bee",
+    "category": "星际探索 (Ad Astra)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【紫金蜜蜂】使用 耐热金属块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "耐热金属块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:neutronium",
+    "zh": "中子素蜜蜂",
+    "en": "Not a Neutronium Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【硅岩蜜蜂】使用 不再是菜鸟的证明"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "中子素块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:galena",
+    "zh": "方铅矿蜜蜂",
+    "en": "Galena Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】锌蜜蜂刷怪蛋 + 铅锭等 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗方铅矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:bastnasite",
+    "zh": "氟碳铈矿蜜蜂",
+    "en": "Bastnasite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电解机】煤炭蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗氟碳镧铈矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:oilsands",
+    "zh": "油砂蜜蜂",
+    "en": "Oilsands Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·离心机】黑曜石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗油砂块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:pyrochlore",
+    "zh": "烧绿石蜜蜂",
+    "en": "Pyrochlore Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电解机】磷灰石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗烧绿石块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:scheelite",
+    "zh": "白钨矿蜜蜂",
+    "en": "Scheelite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·研磨机】软锰矿蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗白钨矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:graphite",
+    "zh": "石墨蜜蜂",
+    "en": "Graphite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "粗石墨块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:naquadah",
+    "zh": "硅岩蜜蜂",
+    "en": "Naquadah Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电力高炉】锇蜜蜂刷怪蛋 + 硅岩块"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "硅岩块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tricalcium_phosphate",
+    "zh": "磷酸三钙蜜蜂",
+    "en": "Tricalcium Phosphate Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·离心机】磷灰石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗磷酸三钙块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:electrotine",
+    "zh": "蓝石蜜蜂",
+    "en": "Electrotine Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】红石蜜蜂刷怪蛋 + 琥珀金粉等 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗蓝石块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:sheldonite",
+    "zh": "谢尔顿矿蜜蜂",
+    "en": "Sheldonite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·离心机】铂蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗谢尔顿矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:pyrolusite",
+    "zh": "软锰矿蜜蜂",
+    "en": "Pyrolusite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·研磨机】钽铁矿蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗软锰矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:cobaltite",
+    "zh": "辉钴矿蜜蜂",
+    "en": "Cobaltite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】钴蜜蜂刷怪蛋 + 硫磺等 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗辉钴矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:stibnite",
+    "zh": "辉锑矿蜜蜂",
+    "en": "Stibnite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电解机】朱砂蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗辉锑矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:barite",
+    "zh": "重晶石蜜蜂",
+    "en": "Barite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】硫蜜蜂刷怪蛋 + 钡粉 ×3"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗重晶石块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:vanadium_magnetite",
+    "zh": "钒磁铁矿蜜蜂",
+    "en": "Vanadium Magnetite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电磁选矿机】金蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗钒磁铁矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:ilmenite",
+    "zh": "钛铁矿蜜蜂",
+    "en": "Ilmenite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】铁蜜蜂刷怪蛋 + 金红石粉 ×3"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗钛铁矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tungstate",
+    "zh": "钨酸锂蜜蜂",
+    "en": "Tungstate Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电解机】银蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗钨酸锂块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tantalite",
+    "zh": "钽铁矿蜜蜂",
+    "en": "Tantalite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】铬铁矿蜜蜂刷怪蛋 + 锰粉 ×3"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗钽铁矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:bauxite",
+    "zh": "铝土矿蜜蜂",
+    "en": "Bauxite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·合金炉】软锰矿蜜蜂刷怪蛋 + 镓粉 ×3"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗铝土矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:chromite",
+    "zh": "铬铁矿蜜蜂",
+    "en": "Chromite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·电解机】铁蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗铬铁矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:lepidolite",
+    "zh": "锂云母蜜蜂",
+    "en": "Lepidolite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·离心机】石匠蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗锂云母块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:sphalerite",
+    "zh": "闪锌矿蜜蜂",
+    "en": "Sphalerite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·离心机】锌蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗闪锌矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:realgar",
+    "zh": "雄黄蜜蜂",
+    "en": "Realgar Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 雄黄块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "雄黄块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tetrahedrite",
+    "zh": "黝铜矿蜜蜂",
+    "en": "Tetrahedrite Bee",
+    "category": "格雷科技 (GTCEu)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【格雷科技·研磨机】铜蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "粗黝铜矿块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:terrasteel",
+    "zh": "泰拉钢蜜蜂",
+    "en": "Terrasteel Bee",
+    "category": "植物魔法 (Botania)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【植物魔法·泰拉凝聚板】魔力钢蜜蜂刷怪蛋 + 魔力钻石 + 魔力珍珠"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【神话植物学·魔力灌注器】魔力钢蜜蜂刷怪蛋 + 魔力钻石 + 魔力珍珠"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "泰拉钢块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:elementium",
+    "zh": "源质钢蜜蜂",
+    "en": "Elementium Bee",
+    "category": "植物魔法 (Botania)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【植物魔法·精灵门交易】投入 魔力钢蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "源质钢块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:pure",
+    "zh": "白雏蜜蜂",
+    "en": "Pure Bee",
+    "category": "植物魔法 (Botania)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【植物魔法·花药台】白色微光蘑菇等 ×3 + 蜂蜜小食"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:mana",
+    "zh": "魔力蜜蜂",
+    "en": "Mana Bee",
+    "category": "植物魔法 (Botania)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【植物魔法·符文祭坛】白雏蜜蜂刷怪蛋 + 魔力符文 + 魔力符文 + 魔力符文 + 魔力符文 + 贪婪符文"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "盖亚水晶",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:manasteel",
+    "zh": "魔力钢蜜蜂",
+    "en": "Manasteel Bee",
+    "category": "植物魔法 (Botania)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【植物魔法·魔力池灌注 · 10,000 魔力】铁蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "魔力钢块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:compressed_iron",
+    "zh": "压缩铁蜜蜂",
+    "en": "Compressed Iron Bee",
+    "category": "气动工艺",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【气动工艺·压力室】铁蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "压缩铁块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hop_graphite",
+    "zh": "高定向热解石墨蜜蜂",
+    "en": "HOP Graphite Bee",
+    "category": "沉浸工程",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【沉浸工程·工业挤压机】煤炭蜜蜂刷怪蛋 ×8"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "石墨电极",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:neon",
+    "zh": "氖蜜蜂",
+    "en": "Neon Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氦蜜蜂刷怪蛋 + 氖 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氖气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:xenon",
+    "zh": "氙蜜蜂",
+    "en": "Xenon Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氪蜜蜂刷怪蛋 + 氙 ×48"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氙气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:fluorine",
+    "zh": "氟蜜蜂",
+    "en": "Fluorine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 岩浆蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氟气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:radon",
+    "zh": "氡蜜蜂",
+    "en": "Radon Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氙蜜蜂刷怪蛋 + 氡 ×64"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氡气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hydrogen",
+    "zh": "氢蜜蜂",
+    "en": "Hydrogen Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 水蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氢气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:helium",
+    "zh": "氦蜜蜂",
+    "en": "Helium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氧蜜蜂刷怪蛋 + 氦 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氦气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:oxygen",
+    "zh": "氧蜜蜂",
+    "en": "Oxygen Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 水蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氧气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:argon",
+    "zh": "氩蜜蜂",
+    "en": "Argon Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氖蜜蜂刷怪蛋 + 氩 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氩气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:krypton",
+    "zh": "氪蜜蜂",
+    "en": "Krypton Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】氩蜜蜂刷怪蛋 + 氪 ×32"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氪气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:nitrogen",
+    "zh": "氮蜜蜂",
+    "en": "Nitrogen Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 钾蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "氮气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:chlorine",
+    "zh": "氯蜜蜂",
+    "en": "Chlorine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "水蜜蜂 + 氧蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "氯气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:mercury",
+    "zh": "汞蜜蜂",
+    "en": "Mercury Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【铁蜜蜂】使用 汞桶"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "汞",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:neptunium",
+    "zh": "海王蜜蜂",
+    "en": "Neptunium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】辐射蜜蜂刷怪蛋 + 氦 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镎",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:bromine",
+    "zh": "溴蜜蜂",
+    "en": "Bromine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 海晶蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "溴气",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:arsenic",
+    "zh": "砷蜜蜂",
+    "en": "Arsenic Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铁蜜蜂刷怪蛋 + 石头 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "砷",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:astatine",
+    "zh": "砹蜜蜂",
+    "en": "Astatine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 钍蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "砹",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:silicium",
+    "zh": "硅元素蜜蜂",
+    "en": "Silicium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "氟蜜蜂 + 磷蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "硅",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:selenium",
+    "zh": "硒蜜蜂",
+    "en": "Selenium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 碲蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "硒",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:boron",
+    "zh": "硼蜜蜂",
+    "en": "Boron Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "水蜜蜂 + 煤炭蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "硼",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:iodine",
+    "zh": "碘蜜蜂",
+    "en": "Iodine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钾蜜蜂】使用 干海带块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "碘",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tellurium",
+    "zh": "碲蜜蜂",
+    "en": "Tellurium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】金蜜蜂刷怪蛋 + 碲 ×8"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "碲",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:phosphorus",
+    "zh": "磷蜜蜂",
+    "en": "Phosphorus Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 发光蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "磷",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:gadolinium",
+    "zh": "钆蜜蜂",
+    "en": "Gadolinium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 钴蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钆块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:yttrium",
+    "zh": "钇蜜蜂",
+    "en": "Yttrium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钾蜜蜂】使用 钇"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "钇",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:polonium",
+    "zh": "钋蜜蜂",
+    "en": "Polonium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钍蜜蜂 + 辐射蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钋块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ruthenium",
+    "zh": "钌蜜蜂",
+    "en": "Ruthenium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 钛蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钌",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:thorium",
+    "zh": "钍蜜蜂",
+    "en": "Thorium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "挖掘者蜜蜂 + 辐射蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钍块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:samarium",
+    "zh": "钐蜜蜂",
+    "en": "Samarium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钴蜜蜂 + 镧蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钐",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:vanadium",
+    "zh": "钒蜜蜂",
+    "en": "Vanadium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 钛蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钒",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:mendelevium",
+    "zh": "钔蜜蜂",
+    "en": "Mendelevium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锿蜜蜂刷怪蛋 + 氦 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钔",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:calcium",
+    "zh": "钙蜜蜂",
+    "en": "Calcium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 骷髅蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钙块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:plutonium",
+    "zh": "钚蜜蜂",
+    "en": "Plutonium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】辐射蜜蜂刷怪蛋 + 氧 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钚",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:sodium",
+    "zh": "钠蜜蜂",
+    "en": "Sodium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "水蜜蜂 + 磷蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钠块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:barium",
+    "zh": "钡蜜蜂",
+    "en": "Barium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铁蜜蜂刷怪蛋 + 钡 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钡块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:scandium",
+    "zh": "钪蜜蜂",
+    "en": "Scandium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钇蜜蜂 + 硅元素蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钪块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:francium",
+    "zh": "钫蜜蜂",
+    "en": "Francium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 锕蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钫块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:holmium",
+    "zh": "钬蜜蜂",
+    "en": "Holmium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铒蜜蜂 + 氧蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钬块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:promethium",
+    "zh": "钷元素蜜蜂",
+    "en": "Promethium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "钷",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tantalum",
+    "zh": "钽蜜蜂",
+    "en": "Tantalum Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 锰蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "钽块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:potassium",
+    "zh": "钾蜜蜂",
+    "en": "Potassium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 农夫蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "钾块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cerium",
+    "zh": "铈蜜蜂",
+    "en": "Cerium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钍蜜蜂 + 氧蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铈块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:thallium",
+    "zh": "铊蜜蜂",
+    "en": "Thallium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "硫蜜蜂 + 铅蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铊块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:niobium",
+    "zh": "铌蜜蜂",
+    "en": "Niobium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 锰蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铌",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:beryllium",
+    "zh": "铍蜜蜂",
+    "en": "Beryllium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "氯蜜蜂 + 钾蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铍块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rhodium",
+    "zh": "铑蜜蜂",
+    "en": "Rhodium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 铂蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铑",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:erbium",
+    "zh": "铒蜜蜂",
+    "en": "Erbium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钾蜜蜂】使用 铒块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "铒块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:europium",
+    "zh": "铕蜜蜂",
+    "en": "Europium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钐蜜蜂 + 钆蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铕",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:indium",
+    "zh": "铟蜜蜂",
+    "en": "Indium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 锌蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铟块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:thulium",
+    "zh": "铥蜜蜂",
+    "en": "Thulium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 铒蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铥块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hafnium",
+    "zh": "铪蜜蜂",
+    "en": "Hafnium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锆蜜蜂刷怪蛋 + 铀 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铪块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:chromium",
+    "zh": "铬蜜蜂",
+    "en": "Chromium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铅蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铬",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:cesium",
+    "zh": "铯蜜蜂",
+    "en": "Cesium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铁蜜蜂 + 水蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铯块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rubidium",
+    "zh": "铷蜜蜂",
+    "en": "Rubidium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "锂蜜蜂 + 钾蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "铷块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lawrencium",
+    "zh": "铹蜜蜂",
+    "en": "Lawrencium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锎蜜蜂刷怪蛋 + 硼 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铹",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:rhenium",
+    "zh": "铼蜜蜂",
+    "en": "Rhenium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "铼块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:terbium",
+    "zh": "铽蜜蜂",
+    "en": "Terbium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】钇蜜蜂刷怪蛋 + 铀 ×8"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "铽块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lithium",
+    "zh": "锂蜜蜂",
+    "en": "Lithium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】水蜜蜂刷怪蛋 + 锂 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锂块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:zirconium",
+    "zh": "锆蜜蜂",
+    "en": "Zirconium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "钻石蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锆块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:californium",
+    "zh": "锎蜜蜂",
+    "en": "Californium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锔蜜蜂刷怪蛋 + 氦 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锎",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:antimony",
+    "zh": "锑蜜蜂",
+    "en": "Antimony Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铅蜜蜂 + 锡蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锑",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:curium",
+    "zh": "锔蜜蜂",
+    "en": "Curium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】钚蜜蜂刷怪蛋 + 铀 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锔",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:actinium",
+    "zh": "锕蜜蜂",
+    "en": "Actinium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】镤蜜蜂刷怪蛋 + 锕 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锕块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:germanium",
+    "zh": "锗蜜蜂",
+    "en": "Germanium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铜蜜蜂 + 锌蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锗",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:nobelium",
+    "zh": "锘蜜蜂",
+    "en": "Nobelium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锔蜜蜂刷怪蛋 + 碳 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锘",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:technetium",
+    "zh": "锝蜜蜂",
+    "en": "Technetium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "锝",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:berkelium",
+    "zh": "锫蜜蜂",
+    "en": "Berkelium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锔蜜蜂刷怪蛋 + 铀 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锫",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:manganese",
+    "zh": "锰蜜蜂",
+    "en": "Manganese Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "骷髅蜜蜂 + 蜜袋蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "锰块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:strontium",
+    "zh": "锶蜜蜂",
+    "en": "Strontium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 钡蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锶块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:einsteinium",
+    "zh": "锿蜜蜂",
+    "en": "Einsteinium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】辐射蜜蜂刷怪蛋 + 钚 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "锿",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:magnesium",
+    "zh": "镁蜜蜂",
+    "en": "Magnesium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "骷髅蜜蜂 + 铁蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镁块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:fermium",
+    "zh": "镄蜜蜂",
+    "en": "Fermium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】辐射蜜蜂刷怪蛋 + 氧 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镄",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:americium",
+    "zh": "镅蜜蜂",
+    "en": "Americium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】钚蜜蜂刷怪蛋 + 钚 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镅",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:moscovium",
+    "zh": "镆蜜蜂",
+    "en": "Moscovium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】镅蜜蜂刷怪蛋 + 钙 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镆",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:cadmium",
+    "zh": "镉蜜蜂",
+    "en": "Cadmium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "锌蜜蜂 + 海晶蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镉块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:gallium",
+    "zh": "镓蜜蜂",
+    "en": "Gallium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "锌蜜蜂 + 锗蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镓块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:dysprosium",
+    "zh": "镝蜜蜂",
+    "en": "Dysprosium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铒蜜蜂 + 钬蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镝块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:protactinium",
+    "zh": "镤蜜蜂",
+    "en": "Protactinium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "镤块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lutetium",
+    "zh": "镥蜜蜂",
+    "en": "Lutetium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 镱蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镥块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:lanthanum",
+    "zh": "镧蜜蜂",
+    "en": "Lanthanum Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "铈蜜蜂 + 硫蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "镧块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:praseodymium",
+    "zh": "镨蜜蜂",
+    "en": "Praseodymium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "镨块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:radium",
+    "zh": "镭蜜蜂",
+    "en": "Radium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学溶解机】分解 辐射蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "镭块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:ytterbium",
+    "zh": "镱蜜蜂",
+    "en": "Ytterbium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【铁蜜蜂】使用 镱块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "镱块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:meitnerium",
+    "zh": "鿏蜜蜂",
+    "en": "Meitnerium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铋蜜蜂刷怪蛋 + 铁 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "鿏",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:copernicium",
+    "zh": "鿔蜜蜂",
+    "en": "Copernicium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铅蜜蜂刷怪蛋 + 锌 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "鿔",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:oganesson",
+    "zh": "鿫蜜蜂",
+    "en": "Oganesson Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锎蜜蜂刷怪蛋 + 钙 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "鿫",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tennessine",
+    "zh": "鿬蜜蜂",
+    "en": "Tennessine Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锫蜜蜂刷怪蛋 + 钙 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "鿬",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:nihonium",
+    "zh": "鿭蜜蜂",
+    "en": "Nihonium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铋蜜蜂刷怪蛋 + 锌 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "鿭",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:flerovium",
+    "zh": "𫓧蜜蜂",
+    "en": "Flerovium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】钚蜜蜂刷怪蛋 + 钙 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𫓧",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:livermorium",
+    "zh": "𫟷蜜蜂",
+    "en": "Livermorium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锔蜜蜂刷怪蛋 + 钙 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𫟷",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:darmstadtium",
+    "zh": "𫟼蜜蜂",
+    "en": "Darmstadtium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铋蜜蜂刷怪蛋 + 钴 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𫟼",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:roentgenium",
+    "zh": "𬬭蜜蜂",
+    "en": "Roentgenium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铋蜜蜂刷怪蛋 + 镍 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬬭",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:rutherfordium",
+    "zh": "𬬻蜜蜂",
+    "en": "Rutherfordium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】钚蜜蜂刷怪蛋 + 氖 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬬻",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:dubnium",
+    "zh": "𬭊蜜蜂",
+    "en": "Dubnium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】镅蜜蜂刷怪蛋 + 氖 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬭊",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:bohrium",
+    "zh": "𬭛蜜蜂",
+    "en": "Bohrium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】铋蜜蜂刷怪蛋 + 铬 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬭛",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:seaborgium",
+    "zh": "𬭳蜜蜂",
+    "en": "Seaborgium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锎蜜蜂刷怪蛋 + 氧 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬭳",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:hassium",
+    "zh": "𬭶蜜蜂",
+    "en": "Hassium Bee",
+    "category": "炼金化学 (Chemlib)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【炼金化学·化学合成机】锔蜜蜂刷怪蛋 + 锰 ×16"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "𬭶",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:twinite",
+    "zh": "双子物质蜜蜂",
+    "en": "Twinite Bee",
+    "category": "热力拓展 (Thermal Extra)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】磷灰石蜜蜂刷怪蛋 + 紫水晶蜜蜂刷怪蛋 + 末影锭蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】磷灰石蜜蜂刷怪蛋 + 紫水晶蜜蜂刷怪蛋 + 末影锭蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "双子物质块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:soul_infused",
+    "zh": "注灵蜜蜂",
+    "en": "Soul Infused Bee",
+    "category": "热力拓展 (Thermal Extra)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】磷灰石蜜蜂刷怪蛋 + 灵魂沙碎末 ×2 + 殷钢蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】磷灰石蜜蜂刷怪蛋 + 灵魂沙碎末 ×2 + 殷钢蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "注灵块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:shellite",
+    "zh": "潜影合金蜜蜂",
+    "en": "Shellite Bee",
+    "category": "热力拓展 (Thermal Extra)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】磷灰石蜜蜂刷怪蛋 + 潜影壳 ×2 + 青铜蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】磷灰石蜜蜂刷怪蛋 + 潜影壳 ×2 + 青铜蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "潜影合金块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:dragonsteel",
+    "zh": "龙钢蜜蜂",
+    "en": "Dragonsteel Bee",
+    "category": "热力拓展 (Thermal Extra)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】磷灰石蜜蜂刷怪蛋 + 龙息 ×3 + 远古蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】磷灰石蜜蜂刷怪蛋 + 龙息 ×3 + 远古蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "龙钢块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:destabilized_redstone",
+    "zh": "不稳红石蜜蜂",
+    "en": "Destabilized Redstone Bee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】红石蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】红石蜜蜂刷怪蛋 + 不稳红石桶 ×2"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "幽暗红石矿石等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:energized_glowstone",
+    "zh": "充能荧石蜜蜂",
+    "en": "Energized Glowstone Bee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】发光蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】发光蜜蜂刷怪蛋 + 充能荧石桶 ×2"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "任意花朵",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:basalz",
+    "zh": "岩石蜜蜂",
+    "en": "BazBee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】岩石粉 ×4 + 烈焰蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】岩石粉 ×8 + 烈焰蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "岩浆块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blizz",
+    "zh": "暴雪蜜蜂",
+    "en": "BizBee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·急速冷冻机】水 1000mB + 烈焰蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】暴雪粉 ×8 + 烈焰蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "寒冰采蜜方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:blitz",
+    "zh": "狂风蜜蜂",
+    "en": "BitzBee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】狂风粉 ×4 + 烈焰蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】狂风粉 ×8 + 烈焰蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "硝石块",
+    "traits": [
+      "天气:Any"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:resonant_ender",
+    "zh": "谐振末影蜜蜂",
+    "en": "Resonant Ender Bee",
+    "category": "热力系列 (Thermal)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【热力·感应炉】末影蜜蜂刷怪蛋"
+      },
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台无序合成】末影蜜蜂刷怪蛋 + 谐振末影桶 ×2"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "紫颂花等",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:inferium",
+    "zh": "下级精华蜜蜂",
+    "en": "Inferium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：活化蜜蜂刷怪蛋；基座：下级精华 ×4 + 下级精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "下级精华块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:tertium",
+    "zh": "中级精华蜜蜂",
+    "en": "Tertium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：初级精华蜜蜂刷怪蛋；基座：中级精华 ×4 + 中级精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "中级精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:prudentium",
+    "zh": "初级精华蜜蜂",
+    "en": "Prudentium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：下级精华蜜蜂刷怪蛋；基座：初级精华 ×4 + 初级精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "初级精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:prosperity",
+    "zh": "活化蜜蜂",
+    "en": "ProsperiBee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【石英蜜蜂】使用 活化水晶块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "活化水晶块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:soulium",
+    "zh": "灵魂锭蜜蜂",
+    "en": "Soulium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【恶魂蜜蜂】使用 灵魂匕首"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "灵魂块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:insanium",
+    "zh": "究极精华蜜蜂",
+    "en": "Insanium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：终极精华蜜蜂刷怪蛋；基座：究极精华 ×4 + 究极精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "究极精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:supremium",
+    "zh": "终极精华蜜蜂",
+    "en": "Supremium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：高级精华蜜蜂刷怪蛋；基座：终极精华 ×4 + 终极精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "终极精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:awakened_supremium",
+    "zh": "觉醒终极精华蜜蜂",
+    "en": "Awakened Supremium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·觉醒祭坛】核心：终极精华蜜蜂刷怪蛋；基座：觉醒终极精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "觉醒终极精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:imperium",
+    "zh": "高级精华蜜蜂",
+    "en": "Imperium Bee",
+    "category": "神秘农业",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘农业·注魔祭坛】核心：中级精华蜜蜂刷怪蛋；基座：高级精华 ×4 + 高级精华块 ×4"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "高级精华块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:iesnium",
+    "zh": "艾瑟金属蜜蜂",
+    "en": "Iesnium Bee",
+    "category": "神秘学 (Occultism)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【神秘学·灵火转化】向灵火投入 银蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "储艾瑟金属块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:deorum",
+    "zh": "圣金蜜蜂",
+    "en": "Deorum Bee",
+    "category": "禁忌与奥秘",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【禁忌与奥秘·克利巴诺熔炉】烧炼 金蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "圣金块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:arcane_crystal",
+    "zh": "神秘蜜蜂",
+    "en": "Arcanus Bee",
+    "category": "禁忌与奥秘",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 神秘水晶块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "神秘水晶块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:rune",
+    "zh": "符文蜜蜂",
+    "en": "Rune Bee",
+    "category": "禁忌与奥秘",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【神秘蜜蜂】使用 符文块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "符文块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:stellarite",
+    "zh": "陨星蜜蜂",
+    "en": "Stellarite Bee",
+    "category": "禁忌与奥秘",
+    "methods": [
+      {
+        "type": "仅刷怪蛋/暂无配方",
+        "text": "本整合包中未配置生存获取配方（仅刷怪蛋或需通过其他模组机制）"
+      }
+    ],
+    "methodTypes": [
+      "仅刷怪蛋/暂无配方"
+    ],
+    "flower": "陨星块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:tainted_gold",
+    "zh": "污染黄金蜜蜂",
+    "en": "Tainted Gold Bee",
+    "category": "自然灵气",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【自然灵气·自然祭坛】金蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "污染黄金块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:infused_iron",
+    "zh": "灌注铁蜜蜂",
+    "en": "Infused Iron Bee",
+    "category": "自然灵气",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【自然灵气·自然祭坛】铁蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "灌注铁块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:sky_ingot",
+    "zh": "苍穹蜜蜂",
+    "en": "Bee of the Sky",
+    "category": "自然灵气",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【自然灵气·祭祀台】投入 灌注铁蜜蜂刷怪蛋 + 呼唤之魂"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "Block of the Skies",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:brown_shroom",
+    "zh": "棕色蘑菇蜜蜂",
+    "en": "Brown Shroombee",
+    "category": "菌类/植物",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【绯红菌蜜蜂】使用 棕色蘑菇"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【红色蘑菇蜜蜂】使用 棕色蘑菇"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【诡异菌蜜蜂】使用 棕色蘑菇"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "棕色蘑菇",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:red_shroom",
+    "zh": "红色蘑菇蜜蜂",
+    "en": "Red Shroombee",
+    "category": "菌类/植物",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【棕色蘑菇蜜蜂】使用 红色蘑菇"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【绯红菌蜜蜂】使用 红色蘑菇"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【诡异菌蜜蜂】使用 红色蘑菇"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "红色蘑菇",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:crimson",
+    "zh": "绯红菌蜜蜂",
+    "en": "Crimson Shroombee",
+    "category": "菌类/植物",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【棕色蘑菇蜜蜂】使用 绯红菌"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【红色蘑菇蜜蜂】使用 绯红菌"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【诡异菌蜜蜂】使用 绯红菌"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "绯红菌",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:warped",
+    "zh": "诡异菌蜜蜂",
+    "en": "Warped Shroombee",
+    "category": "菌类/植物",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【棕色蘑菇蜜蜂】使用 诡异菌"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【绯红菌蜜蜂】使用 诡异菌"
+      },
+      {
+        "type": "喂食转化",
+        "text": "对【红色蘑菇蜜蜂】使用 诡异菌"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "诡异菌",
+    "traits": [
+      "作息:Nocturnal"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:regenerative",
+    "zh": "再生蜜蜂",
+    "en": "Regenerative Bee",
+    "category": "血魔法 (Blood Magic)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【血魔法·血祭坛（4级 · 10,000 LP）】吸血蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "任意花朵",
+    "traits": [
+      "作息:Metaturnal",
+      "耐力:Strong"
+    ],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:hematophagous",
+    "zh": "吸血蜜蜂",
+    "en": "Hematophagous Bee",
+    "category": "血魔法 (Blood Magic)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【血魔法·血祭坛（2级 · 5,000 LP）】牧游蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "动物（实体）",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:hellfire",
+    "zh": "狱火蜜蜂",
+    "en": "Hellfire Bee",
+    "category": "血魔法 (Blood Magic)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【血魔法·狱火锻炉】再生蜜蜂刷怪蛋 + 精密狱铸部件 + 精密狱铸部件 + 精密狱铸部件"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "Hellforged Block",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:wasted_radioactive",
+    "zh": "废辐蜜蜂",
+    "en": "Wasted Radioactive Bee",
+    "category": "通用机械 (Mekanism)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【辐射蜜蜂】使用 钋靶丸（5%概率）"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "反物质靶丸",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:refined_glowstone",
+    "zh": "强化荧石蜜蜂",
+    "en": "Refined Glowstone Bee",
+    "category": "通用机械 (Mekanism)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "锇蜜蜂 + 发光蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "强化荧石",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:refined_obsidian",
+    "zh": "强化黑曜石蜜蜂",
+    "en": "Refined Obsidian Bee",
+    "category": "通用机械 (Mekanism)",
+    "methods": [
+      {
+        "type": "繁殖",
+        "text": "锇蜜蜂 + 黑曜石蜜蜂"
+      }
+    ],
+    "methodTypes": [
+      "繁殖"
+    ],
+    "flower": "强化黑曜石",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:flux",
+    "zh": "通量粉尘蜜蜂",
+    "en": "Flux Dust Bee",
+    "category": "通量网络",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【蜜蜂授粉转化刷怪蛋】让【黑曜石蜜蜂】对 红石蜜蜂刷怪蛋 授粉转化"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "通量方块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:dark_gem",
+    "zh": "暗黑宝石蜜蜂",
+    "en": "Dark Gem Bee",
+    "category": "邪恶工艺 (EvilCraft)",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【钻石蜜蜂】使用 暗黑宝石块"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "暗黑宝石块",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:bloody",
+    "zh": "血腥蜜蜂",
+    "en": "Bloody Bee",
+    "category": "邪恶工艺 (EvilCraft)",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】血晶球 ×8 + 牧游蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "硬化血液",
+    "traits": [
+      "生产力:Medium",
+      "耐力:Strong"
+    ],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:arcane_debris",
+    "zh": "奥术残骸蜜蜂",
+    "en": "Arcane Debris Bee",
+    "category": "铁魔法",
+    "methods": [
+      {
+        "type": "喂食转化",
+        "text": "对【远古蜜蜂】使用 奥术残骸"
+      }
+    ],
+    "methodTypes": [
+      "喂食转化"
+    ],
+    "flower": "奥术残骸",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:arcane_essence",
+    "zh": "奥术源质蜜蜂",
+    "en": "Arcane Essence Bee",
+    "category": "铁魔法",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【工作台合成】奥术源质 ×8 + 钻石蜜蜂刷怪蛋"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "颓残之书",
+    "traits": [],
+    "selfbreed": true
+  },
+  {
+    "id": "productivebees:chaos",
+    "zh": "混沌蜜蜂",
+    "en": "Chaos Bee",
+    "category": "龙之研究",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【龙之研究·聚合合成】核心：觉醒蜜蜂刷怪蛋；注入：混沌核心 ×2 + 神龙核心 + 蜂蜜块 + 蜜脾块等 ×2 + 觉醒龙锭 + 小混沌残片"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "混沌碎片",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:awakened",
+    "zh": "觉醒蜜蜂",
+    "en": "Awakened Bee",
+    "category": "龙之研究",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【龙之研究·聚合合成】核心：龙锭蜜蜂刷怪蛋；注入：神龙核心 ×2 + 龙心 + 蜂蜜块 + 蜜脾块等 ×2 + 觉醒龙锭 ×2"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "觉醒龙块",
+    "traits": [],
+    "selfbreed": false
+  },
+  {
+    "id": "productivebees:draconium",
+    "zh": "龙锭蜜蜂",
+    "en": "Draconium Bee",
+    "category": "龙之研究",
+    "methods": [
+      {
+        "type": "模组合成/机器",
+        "text": "【龙之研究·聚合合成】核心：末影龙蜜蜂刷怪蛋；注入：龙核心 ×2 + 龙尘 ×2 + 蜜脾块等 ×2 + 龙块 ×2"
+      }
+    ],
+    "methodTypes": [
+      "模组合成/机器"
+    ],
+    "flower": "龙块",
+    "traits": [],
+    "selfbreed": false
+  }
+]

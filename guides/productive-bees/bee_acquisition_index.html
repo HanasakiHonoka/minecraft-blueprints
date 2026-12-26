@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 全 332 种资源蜜蜂获取方式总表（游戏内中文名）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <style>
+    .bee-table th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+    }
+    .bee-row:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .method-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.375rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .bee-link {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .bee-link:hover {
+      text-decoration-style: solid;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+
+  <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">📋 全蜜蜂获取总表</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">ATM9 实包解析 · 含汉化包游戏内名称</span>
+          <span id="total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono" style="background:rgba(16,185,129,0.16);color:var(--success)">加载中...</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ATM9 资源蜜蜂（Productive Bees）全种类获取方式一览</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          直接解析本 ATM9 整合包全部模组、KubeJS 覆写与启用汉化资源包生成，仅保留整合包中<strong>真实启用</strong>的蜜蜂。表格中所有蜜蜂名称均与游戏内一致，点击获取方式里的任意<strong>父本 / 前置蜜蜂</strong>可一键追溯其上游获取方法。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="./genetics_and_dimensions.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" style="text-decoration:none;">
+          🧬 基因工程与维度纪要
+        </a>
+        <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+          ⬇️ 导出 CSV 表格
+        </button>
+      </div>
+    </header>
+
+    <!-- Method Summary Strip -->
+    <section id="method-tabs" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-1.5" id="method-pills"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center pt-2 border-t border-[var(--border)] text-xs">
+        <div class="md:col-span-5 relative">
+          <input id="search-input" type="search" placeholder="搜索蜜蜂中文名 / 英文名 / 父本 / 材料 / 采蜜方块（如：神风、铁蜜蜂、水蜜蜂、ATM、格雷）..." class="w-full px-3.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="md:col-span-3">
+          <select id="cat-select" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="all">全部模组 / 分类</option>
+          </select>
+        </div>
+        <div class="md:col-span-4 flex flex-wrap items-center gap-3 justify-between md:justify-end">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            <input id="chk-traits" type="checkbox" class="accent-[var(--primary)]" />
+            <span>仅看自带优良基因</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            <input id="chk-nobred" type="checkbox" class="accent-[var(--primary)]" />
+            <span>仅看不可自繁</span>
+          </label>
+          <button type="button" onclick="resetFilters()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            重置
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <div id="result-info">正在读取本整合包蜜蜂数据...</div>
+        <div id="trace-bar" class="hidden flex items-center gap-2">
+          <span>正在追溯前置：</span>
+          <button type="button" onclick="clearSearch()" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--primary)] cursor-pointer">← 返回全部</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Data Table -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto max-h-[74vh] overflow-y-auto">
+        <table class="bee-table w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-3 px-3.5 w-[18%]">蜜蜂名称（游戏内）</th>
+              <th class="py-3 px-3 w-[12%]">模组 / 分类</th>
+              <th class="py-3 px-3.5 w-[44%]">获取方式（点击蓝色蜜蜂名可溯源）</th>
+              <th class="py-3 px-3 w-[14%]">采蜜目标（花朵）</th>
+              <th class="py-3 px-3 w-[12%]">自带优良性状</th>
+            </tr>
+          </thead>
+          <tbody id="bee-tbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="hidden p-10 text-center space-y-2 text-xs">
+        <div class="text-sm font-bold">没有找到匹配的蜜蜂</div>
+        <p class="text-[var(--muted-foreground)]">试试换个关键词（支持中文名、英文名或材料名）或清空筛选条件。</p>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 leading-relaxed space-y-1">
+      <div><strong>数据说明：</strong></div>
+      <ul class="list-disc pl-4 space-y-0.5">
+        <li>数据完全提取自本 ATM9 整合包的 439 个模组 Jar、<code class="font-mono">kubejs/data/productivebees</code> 覆写与当前启用的汉化资源包（<code class="font-mono">Minecraft-Mod-Language-Modpack-Converted-1.20.1.zip</code>）。</li>
+        <li>若同一只蜜蜂存在多种获取途径（如既可繁殖又可巢穴诱捕，或既可用热力感应炉又可用工作台合成），表格会全部列出供你选择最省事的路径。</li>
+        <li>标注为「仅刷怪蛋/暂无配方」的少量蜜蜂（如部分 Chemlib / GTCEu / 禁忌与奥秘蜜蜂）是因为整合包未为它们配置生存转化或合成配方。</li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--primary);color:var(--primary-foreground);"></div>
+
+  <script src="../../assets/nav.js"></script>
+  <script>
+    const METHOD_STYLE = {
+      "繁殖":       { bg: "rgba(16,185,129,0.18)",  color: "#10b981" },
+      "喂食转化":   { bg: "rgba(245,158,11,0.18)",  color: "#f59e0b" },
+      "模组合成/机器": { bg: "rgba(56,189,248,0.18)",  color: "#38bdf8" },
+      "巢穴诱捕":   { bg: "rgba(168,85,247,0.18)",  color: "#a855f7" },
+      "钓鱼":       { bg: "rgba(59,130,246,0.18)",  color: "#3b82f6" },
+      "特殊机制":   { bg: "rgba(244,63,94,0.18)",   color: "#f43f5e" },
+      "寄生机制":   { bg: "rgba(236,72,153,0.18)",  color: "#ec4899" },
+      "自然生成":   { bg: "rgba(34,197,94,0.18)",   color: "#22c55e" },
+      "仅刷怪蛋/暂无配方": { bg: "rgba(148,163,184,0.18)", color: "#94a3b8" }
+    };
+
+    const METHOD_ORDER = ["all", "繁殖", "喂食转化", "模组合成/机器", "巢穴诱捕", "钓鱼", "特殊机制", "寄生机制", "自然生成", "仅刷怪蛋/暂无配方"];
+
+    let allBees = [];
+    let beeNameSet = new Set();
+    let beeNameRegex = null;
+    let state = { query: "", method: "all", category: "all", onlyTraits: false, onlyNoBreed: false };
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function linkifyBeeNames(text, selfZh) {
+      const escaped = escapeHtml(text);
+      if (!beeNameRegex) return escaped;
+      return escaped.replace(beeNameRegex, (match) => {
+        if (match === selfZh || match === "蜜蜂") return match;
+        return `<span class="bee-link" onclick="jumpToBee('${match.replace(/'/g, "\\'")}')" title="点击查看「${match}」的获取方式">${match}</span>`;
+      });
+    }
+
+    function jumpToBee(name) {
+      state.query = name;
+      state.method = "all";
+      state.category = "all";
+      state.onlyTraits = false;
+      state.onlyNoBreed = false;
+      syncControls();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      state.query = "";
+      syncControls();
+      render();
+    }
+
+    function resetFilters() {
+      state = { query: "", method: "all", category: "all", onlyTraits: false, onlyNoBreed: false };
+      syncControls();
+      render();
+    }
+
+    function syncControls() {
+      document.getElementById("search-input").value = state.query;
+      document.getElementById("cat-select").value = state.category;
+      document.getElementById("chk-traits").checked = state.onlyTraits;
+      document.getElementById("chk-nobred").checked = state.onlyNoBreed;
+      renderMethodPills();
+    }
+
+    function renderMethodPills() {
+      const counts = { all: allBees.length };
+      for (const b of allBees) {
+        for (const t of (b.methodTypes || [])) {
+          counts[t] = (counts[t] || 0) + 1;
+        }
+      }
+      const html = METHOD_ORDER.filter(m => m === "all" || counts[m]).map(m => {
+        const active = state.method === m;
+        const label = m === "all" ? "全部获取方式" : m;
+        const cls = active
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+        return `<button type="button" onclick="setMethod('${m}')" class="${cls}">${label} <span class="font-mono opacity-80">(${counts[m] || 0})</span></button>`;
+      }).join("");
+      document.getElementById("method-pills").innerHTML = html;
+    }
+
+    function setMethod(m) {
+      state.method = m;
+      renderMethodPills();
+      render();
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return allBees.filter(b => {
+        if (state.method !== "all" && !(b.methodTypes || []).includes(state.method)) return false;
+        if (state.category !== "all" && b.category !== state.category) return false;
+        if (state.onlyTraits && !(b.traits && b.traits.length > 0)) return false;
+        if (state.onlyNoBreed && b.selfbreed !== false) return false;
+        if (q) {
+          const hay = [
+            b.zh, b.en, b.id, b.category, b.flower,
+            ...(b.traits || []),
+            ...(b.methods || []).map(m => `${m.type} ${m.text}`)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const list = getFiltered();
+      const tbody = document.getElementById("bee-tbody");
+      const empty = document.getElementById("empty-state");
+      const info = document.getElementById("result-info");
+      const traceBar = document.getElementById("trace-bar");
+
+      info.innerHTML = `当前显示 <strong class="font-mono text-[var(--foreground)]">${list.length}</strong> / ${allBees.length} 种蜜蜂`;
+      if (state.query.trim()) {
+        traceBar.classList.remove("hidden");
+      } else {
+        traceBar.classList.add("hidden");
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      tbody.innerHTML = list.map(b => {
+        const methodsHtml = (b.methods || []).map(m => {
+          const st = METHOD_STYLE[m.type] || { bg: "rgba(148,163,184,0.18)", color: "#94a3b8" };
+          return `
+            <div class="flex items-start gap-2 leading-relaxed">
+              <span class="method-badge shrink-0 mt-0.5" style="background:${st.bg};color:${st.color}">${escapeHtml(m.type)}</span>
+              <span class="text-[var(--foreground)] break-words">${linkifyBeeNames(m.text, b.zh)}</span>
+            </div>
+          `;
+        }).join("");
+
+        const traitsHtml = (b.traits && b.traits.length > 0)
+          ? b.traits.map(tr => `<span class="inline-block px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold mr-1 mb-1" style="background:rgba(16,185,129,0.16);color:var(--success)">${escapeHtml(tr)}</span>`).join("")
+          : `<span class="text-[var(--muted-foreground)] opacity-60">—</span>`;
+
+        const noBreedBadge = b.selfbreed === false
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-mono" style="background:rgba(239,68,68,0.14);color:var(--error)">不可自繁</span>`
+          : "";
+
+        return `
+          <tr class="bee-row align-top">
+            <td class="py-2.5 px-3.5">
+              <div class="font-bold text-[var(--foreground)]">${escapeHtml(b.zh)}</div>
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">${escapeHtml(b.en)}</div>
+              ${noBreedBadge}
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(b.category)}</span>
+            </td>
+            <td class="py-2.5 px-3.5 space-y-1.5">${methodsHtml}</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escapeHtml(b.flower || "—")}</td>
+            <td class="py-2.5 px-3">${traitsHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
+    function exportCSV() {
+      const list = getFiltered();
+      const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+      const header = ["蜜蜂名称（游戏内）", "英文原名", "分类/模组", "获取方式", "采蜜目标", "自带优良性状", "可否自繁"];
+      const rows = list.map(b => [
+        b.zh,
+        b.en,
+        b.category,
+        (b.methods || []).map(m => `[${m.type}] ${m.text}`).join("；"),
+        b.flower || "",
+        (b.traits || []).join(" / "),
+        b.selfbreed === false ? "否" : "是"
+      ]);
+      const csv = "\uFEFF" + [header, ...rows].map(r => r.map(esc).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `atm9-productive-bees-${list.length}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已导出当前筛选的 ${list.length} 条蜜蜂数据（CSV）`);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("../../data/atm9_bees.json?v=" + Date.now());
+        allBees = await res.json();
+      } catch (e) {
+        document.getElementById("result-info").textContent = "加载蜜蜂数据失败，请通过本地服务器或 GitHub Pages 访问。";
+        console.error(e);
+        return;
+      }
+
+      document.getElementById("total-badge").textContent = `共 ${allBees.length} 种启用蜜蜂`;
+
+      // Build longest-first regex of bee Chinese names for clickable ancestor tracing
+      const names = allBees
+        .map(b => b.zh)
+        .filter(n => n && n.length >= 2 && n !== "蜜蜂")
+        .sort((a, b) => b.length - a.length);
+      beeNameSet = new Set(names);
+      if (names.length > 0) {
+        beeNameRegex = new RegExp(names.map(escapeRegExp).join("|"), "g");
+      }
+
+      // Populate category dropdown with counts
+      const catCounts = {};
+      for (const b of allBees) catCounts[b.category] = (catCounts[b.category] || 0) + 1;
+      const catSel = document.getElementById("cat-select");
+      const cats = Object.keys(catCounts);
+      for (const c of cats) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `${c} (${catCounts[c]})`;
+        catSel.appendChild(opt);
+      }
+
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.query = e.target.value;
+        render();
+      });
+      catSel.addEventListener("change", e => {
+        state.category = e.target.value;
+        render();
+      });
+      document.getElementById("chk-traits").addEventListener("change", e => {
+        state.onlyTraits = e.target.checked;
+        render();
+      });
+      document.getElementById("chk-nobred").addEventListener("change", e => {
+        state.onlyNoBreed = e.target.checked;
+        render();
+      });
+
+      renderMethodPills();
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

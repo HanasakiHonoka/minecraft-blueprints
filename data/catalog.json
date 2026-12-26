@@ -179,6 +179,19 @@
       "summary": "ATM9 资源蜜蜂基因工程全流程纪要：五大满级性状最优供体蜂、种蜂无限基因库流程、下界/末地 vs ATM 挖矿维度实测对比、模拟器饲养板「前下方一格」方位图解，以及 4 产量 vs 1 产量 + 3 速度升级源码配比测算。",
       "path": "guides/productive-bees/genetics_and_dimensions.html",
       "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "pb-atm9-bee-acquisition",
+      "title": "ATM9 全 332 种资源蜜蜂获取方式总表（游戏内中文名）",
+      "type": "guide",
+      "subCategory": "全蜜蜂获取图鉴",
+      "modpack": "ATM9",
+      "mods": ["Productive Bees"],
+      "tags": ["全蜜蜂图鉴", "获取方式", "繁殖表", "中文名对照", "实包解析"],
+      "highlight": "332 种蜜蜂 · 可溯源搜索",
+      "summary": "直接解析 ATM9 全量 439 个模组、KubeJS 覆写与当前启用的汉化资源包生成。覆盖全部 332 种真实启用蜜蜂的游戏内中文名、繁殖/转化/诱捕/钓鱼/机器合成获取方式、采蜜目标与自带优良基因，支持一键点击父本溯源与导出 CSV。",
+      "path": "guides/productive-bees/bee_acquisition_index.html",
+      "updatedAt": "2026-12-27"
     }
   ]
 }
