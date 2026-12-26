@@ -33,7 +33,7 @@
           <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold text-white" style="background:#10b981">发电 26.24 MFE/t</span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">
-          钠冷无损闭环 · 17 台终局燃料产线（8×5 无交叉布局） + 11×11×11 裂变堆 + 9×9×9 热力锅炉 + 13×13×18 工业涡轮机
+          钠冷无损闭环 · 17 台终局燃料产线（8×5 无交叉布局） + 11×11×11 裂变堆 + 11×11×18 热力锅炉 + 13×13×18 工业涡轮机
         </p>
       </div>
 
@@ -136,9 +136,9 @@
 
             <!-- 2. Thermoelectric Boiler 9x9x9 -->
             <rect x="500" y="88" width="224" height="194" rx="14" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2.5" />
-            <text x="612" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--foreground)">② 热力锅炉 9×9×9</text>
-            <text x="612" y="142" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">底层：36~49 个过热元件</text>
-            <text x="612" y="164" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 7 层：49 个压力分散器</text>
+            <text x="612" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="var(--foreground)">② 热力锅炉 11×11×18</text>
+            <text x="612" y="142" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">底层：36 个过热元件 (6×6)</text>
+            <text x="612" y="164" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">第 16 层：81 个压力分散器</text>
             <text x="612" y="186" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">上层留 1 格蒸汽腔 + 封顶</text>
             <rect x="520" y="202" width="184" height="58" rx="8" fill="var(--card)" stroke="var(--border)" />
             <text x="612" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#f59e0b">产汽：6,560,000 mB/t</text>
@@ -183,18 +183,18 @@
           <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
             <li><strong>燃料组件</strong>：328 个（41 柱×8 高棋盘格），顶部 41 个控制棒。</li>
             <li><strong>最少 4 个端口</strong>：①燃料输入 ②废料输出 ③过热钠输出(贴锅炉) ④冷钠输入(贴锅炉)。</li>
-            <li><strong>启动注钠</strong>：灌满反应堆冷钠槽至 95%~100% 后立刻断开制钠管，不要把锅炉也灌满。</li>
+            <li><strong>启动注钠</strong>：闭环总注钠约 <strong>2.5 ~ 2.8 亿 mB</strong>（裂变堆灌满 1.33 亿 + 锅炉灌入 ~1.3 亿，切勿把锅炉灌满），再断开制钠管。</li>
             <li><strong>后端处理</strong>：328 mB/t 废料需 <strong>6 台太阳能中子活化机</strong>（主世界建议 10~12 台 + 废料桶防夜间堆积）。</li>
           </ul>
         </div>
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-          <div class="font-bold text-sm" style="color:#f59e0b">② 9×9×9 热力锅炉清单与要点</div>
+          <div class="font-bold text-sm" style="color:#f59e0b">② 11×11×18 热力锅炉清单与要点</div>
           <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
             <li><strong>过热元件</strong>：底层内部放 <strong>36 ~ 49 个</strong>（最低 21 个，每个可处理 16 mB/t 燃料热量）。</li>
-            <li><strong>压力分散器</strong>：第 7 层铺满 <strong>49 个</strong>（下方 6 层水/钠腔，上方 2 层蒸汽腔）。</li>
+            <li><strong>压力分散器</strong>：第 16 层铺满 <strong>81 个</strong>（留 1 层蒸汽腔，最大化下层水/钠腔容积，过热钠容积 4.55 亿 mB）。</li>
             <li><strong>阀门配置</strong>：①输入(贴堆过热钠) ②输出冷却剂(贴堆冷钠) ③输入×2(贴永恒水源块) ④输出蒸汽(贴涡轮阀门)。</li>
-            <li>若觉得 9×9×9 和 11×11×11 不对称，也可直接建 <strong>11×11×9</strong>，性能更充裕。</li>
+            <li>注：锅炉过热钠每 tick 仅冷却当前储量的约 35%，因此 328 mB/t 必须建 <strong>11×11×15</strong>（稳态 475）或 <strong>11×11×18</strong>（稳态 587），并向闭环注入约 2.6 亿 mB 钠。</li>
           </ul>
         </div>
 

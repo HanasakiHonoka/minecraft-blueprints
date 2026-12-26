@@ -12,18 +12,28 @@
 
   <main class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
 
-    <!-- Top Selector & Action Bar -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-          <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">🧊 3D 预览</span>
-          <select id="item-select" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] max-w-full"></select>
-          <span id="dim-badge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+    <!-- Top Categorized Selector & Action Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="font-semibold text-[var(--muted-foreground)] mr-1">分类筛选：</span>
+          <button type="button" data-cat="all" onclick="setSelectCategory('all')" class="cat-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">全部</button>
+          <button type="button" data-cat="multiblock" onclick="setSelectCategory('multiblock')" class="cat-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">🏛️ 多方块结构</button>
+          <button type="button" data-cat="diagram" onclick="setSelectCategory('diagram')" class="cat-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">⚙️ 机器与燃料产线</button>
+          <button type="button" data-cat="gadget" onclick="setSelectCategory('gadget')" class="cat-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">🏗️ 建筑小帮手</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
-          <a id="open-2d-btn" href="#" class="hidden px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)]" style="text-decoration:none;color:var(--foreground);">📐 查看 2D 平面蓝图</a>
-          <button id="copy-bg-btn" type="button" class="hidden px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 复制建筑小帮手蓝图码</button>
+          <a id="open-2d-btn" href="#" class="hidden px-3 py-1 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)]" style="text-decoration:none;color:var(--foreground);">📐 查看 2D 平面蓝图</a>
+          <button id="copy-bg-btn" type="button" class="hidden px-3 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">📋 复制建筑小帮手蓝图码</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
+          <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">🧊 当前模型</span>
+          <select id="item-select" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] max-w-full flex-1 sm:flex-initial sm:min-w-[340px]"></select>
+          <span id="dim-badge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
         </div>
       </div>
       <p id="model-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
@@ -35,9 +45,7 @@
       <!-- Left: 3D Stage & Controls -->
       <section class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col">
 
-        <!-- Camera & Layer Control Bar -->
         <div class="px-4 py-3 border-b border-[var(--border)] space-y-2.5 text-xs">
-          <!-- Row 1: Camera Presets + View Toggles -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[var(--muted-foreground)] font-semibold mr-1">视角：</span>
@@ -59,7 +67,6 @@
             </div>
           </div>
 
-          <!-- Row 2: Layer Slicer -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
             <div class="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
               <button type="button" data-mode="all" onclick="setLayerMode('all')" class="mode-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">全部显示</button>
@@ -76,12 +83,9 @@
           </div>
         </div>
 
-        <!-- 3D Viewport Canvas -->
         <div class="relative w-full h-[460px] sm:h-[540px] select-none">
           <canvas id="voxel-canvas" class="block w-full h-full"></canvas>
-
           <div id="hover-pill" class="hidden pointer-events-none absolute top-3 left-3 px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg border" style="background:var(--card);border-color:var(--primary);color:var(--foreground);"></div>
-
           <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-md text-xs border opacity-85" style="background:var(--card);border-color:var(--border);color:var(--muted-foreground);">
             左键拖动旋转 · 滚轮缩放 · 右键/Shift拖动平移 · 点击方块查详情
           </div>
@@ -90,7 +94,6 @@
 
       <!-- Right: Selected Block Details + Material List -->
       <aside class="lg:col-span-4 space-y-4">
-
         <div id="block-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
           <div class="font-bold text-sm">方块详情检视器</div>
           <p class="text-[var(--muted-foreground)] leading-relaxed">
@@ -106,7 +109,6 @@
             </div>
             <button id="clear-hi-btn" type="button" onclick="clearHighlight()" class="hidden px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">取消高亮</button>
           </div>
-
           <div id="material-list" class="space-y-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
       </aside>
@@ -122,6 +124,7 @@
   <script>
     const DRAFTS_KEY = "mc-bp-local-drafts";
     let catalogItems = [];
+    let activeCat = "all";
     let currentItem = null;
     let currentVoxels = [];
     let currentGadgetCode = "";
@@ -197,8 +200,7 @@
       });
 
       const layerBlocks = currentVoxels.filter(v => v.y === activeY && (!viewer.hideGlass || v.alpha >= 0.95)).length;
-      const readout = document.getElementById("layer-readout");
-      readout.textContent = layerMode === "all"
+      document.getElementById("layer-readout").textContent = layerMode === "all"
         ? `全部 (${minY}~${maxY})`
         : `第 Y=${activeY} 层 (${layerBlocks}块)`;
 
@@ -228,10 +230,7 @@
       updateLayerUI();
     });
 
-    document.getElementById("toggle-labels").addEventListener("change", e => {
-      viewer.setShowLabels(e.target.checked);
-    });
-
+    document.getElementById("toggle-labels").addEventListener("change", e => viewer.setShowLabels(e.target.checked));
     document.getElementById("toggle-hide-glass").addEventListener("change", e => {
       viewer.setHideGlass(e.target.checked);
       updateLayerUI();
@@ -284,11 +283,50 @@
       }).join("");
     }
 
+    function renderSelectOptions(selectedId) {
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === activeCat;
+        btn.className = "cat-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors " +
+          (active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      });
+
+      const groups = [
+        { type: "multiblock", label: "🏛️ 多方块结构（裂变堆 / 锅炉 / 涡轮机）" },
+        { type: "diagram", label: "⚙️ 机器与燃料产线布局" },
+        { type: "gadget", label: "🏗️ 建筑小帮手蓝图" }
+      ];
+
+      const sel = document.getElementById("item-select");
+      const visibleGroups = groups
+        .filter(g => activeCat === "all" || g.type === activeCat)
+        .map(g => ({ ...g, items: catalogItems.filter(i => i.type === g.type) }))
+        .filter(g => g.items.length > 0);
+
+      sel.innerHTML = visibleGroups.map(g => `
+        <optgroup label="${g.label}">
+          ${g.items.map(i => `<option value="${i.id}">${i.subCategory ? `[${i.subCategory}] ` : ""}${i.title}</option>`).join("")}
+        </optgroup>
+      `).join("");
+
+      if (selectedId && visibleGroups.some(g => g.items.some(i => i.id === selectedId))) {
+        sel.value = selectedId;
+      }
+      return sel.value;
+    }
+
+    function setSelectCategory(cat) {
+      activeCat = cat;
+      const nextId = renderSelectOptions(currentItem && currentItem.id);
+      if (nextId && (!currentItem || nextId !== currentItem.id)) {
+        loadItemById(nextId);
+      }
+    }
+
     async function loadItemById(id) {
       const item = catalogItems.find(i => i.id === id) || catalogItems[0];
       if (!item) return;
       currentItem = item;
-      document.getElementById("item-select").value = item.id;
+      renderSelectOptions(item.id);
       document.getElementById("model-desc").textContent = item.summary || "";
 
       const url = new URL(window.location.href);
@@ -324,12 +362,10 @@
         currentVoxels = [];
       }
 
-      // Auto-set labels off for large multiblocks (>150 blocks) so the 3D view stays ultra crisp
       const autoLabels = currentVoxels.length <= 150;
       document.getElementById("toggle-labels").checked = autoLabels;
       viewer.showLabels = autoLabels;
 
-      // Reset hideGlass
       document.getElementById("toggle-hide-glass").checked = false;
       viewer.hideGlass = false;
 
@@ -377,14 +413,12 @@
 
       catalogItems = [...drafts, ...repoItems].filter(i => i.voxelPath || i.type === "gadget");
 
-      const iconOf = t => t === "multiblock" ? "🏛️ " : t === "gadget" ? "🏗️ " : "📐 ";
-      document.getElementById("item-select").innerHTML = catalogItems.map(i => `
-        <option value="${i.id}">${iconOf(i.type)}${i.title}</option>
-      `).join("");
-
       const params = new URLSearchParams(window.location.search);
       const reqId = params.get("id");
-      loadItemById(reqId || (catalogItems[0] && catalogItems[0].id));
+      const target = catalogItems.find(i => i.id === reqId) || catalogItems[0];
+      activeCat = "all";
+      renderSelectOptions(target && target.id);
+      if (target) loadItemById(target.id);
     }
 
     init();
