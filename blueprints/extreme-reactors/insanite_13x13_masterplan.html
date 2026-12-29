@@ -459,9 +459,32 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- TAB 3: MULTIBLOCK SPECS & BUILD GUIDES                                 -->
+    <!-- TAB 3: MULTIBLOCK SPECS, BOM & MODERATOR GUIDE                         -->
     <!-- ====================================================================== -->
     <section id="view-multiblocks" class="hidden space-y-5">
+
+      <!-- Moderator / Coolant Design Explanation -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded font-bold text-white" style="background:#14b8a6">反应堆内部冷却 / 减速剂设计说明</span>
+          <span class="font-bold text-sm">极限反应堆不会爆炸！内部 12 格（4 柱×3 层）可按目标自由取舍</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-bold" style="color:#14b8a6">方案 A · 均衡默认（3D 蓝图方案）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">在 5×5×5 内部 4 柱空位放 <strong>12 块减速剂方块</strong>（钻石块 / 绿宝石块 / 末影合金块 / 石墨块 / 赤寒素流体），降低堆温并提升单位燃料发电效率。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-bold" style="color:#eab308">方案 B · 极速烧废料（全铺 27 燃料棒）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">极限反应堆<strong>无熔毁/爆炸机制</strong>！若只追求最快把绿钒烧成赤锶，可直接把那 12 格全换成燃料棒（共 9 柱×3 层 = <strong>27 燃料棒 + 9 控制棒</strong>），产废速度翻倍！</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-bold" style="color:#6366f1">方案 C · 省料留空 / R2 紧凑单柱</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">5×5×5 留空气也能正常运行且高温下耗燃料更快；而 <strong>R2（3×5×3）</strong> 内部仅 1×3×1（3 根燃料棒），刻意无减速剂位以节省占地。</p>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
 
         <!-- 1. 5x5x5 Reinforced Reactor -->
@@ -473,14 +496,16 @@
             </div>
             <h3 class="text-base font-bold">① 强化反应堆（Reinforced Reactor）</h3>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              <strong>R3（绿钒→赤锶）必须使用强化部件</strong>，因为只有强化反应堆拥有 <code>反应堆燃料注入端口（强化）</code>！内部 3×3×3 空间排 5 根棋盘格燃料柱（×3 层 = 15 燃料棒）+ 4 柱减速剂（钻石/石墨块），追求极速也可排满 9 柱（27 燃料棒）。
+              <strong>R3（绿钒→赤锶）必须使用强化部件</strong>，因为只有强化反应堆拥有 <code>反应堆燃料注入端口（强化）</code>！ATM9 中每次合成产出 4 个强化外壳（4 钢 + 4 石墨 + 1 铁块）。
             </p>
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 5×5×5）</div>
-              <div class="text-[var(--muted-foreground)]">• 反应堆外壳（强化）：56 块（12条棱 + 底面 + 顶面非控制棒格）</div>
-              <div class="text-[var(--muted-foreground)]">• 反应堆玻璃（强化）：32 块（垂直四面，也可全换外壳）</div>
-              <div class="text-[var(--muted-foreground)]">• 燃料棒（强化）×15 · 控制棒（强化）×5 · 减速剂方块 ×12</div>
+              <div class="font-bold text-[var(--foreground)]">单台部件清单（共需合成 128 个强化外壳，余 3）</div>
+              <div class="text-[var(--muted-foreground)]">• 强化外壳 ×57 · 强化玻璃 ×32 · 燃料棒 ×15 · 控制棒 ×5 · 自选减速剂 ×12</div>
               <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 主动FE能量端口 ×1 · 固体访问口 ×2 (R1) 或 <strong>强化流体燃料口 ×2 (R3)</strong></div>
+              <div class="font-bold text-[var(--primary)] pt-1.5 border-t border-[var(--border)]">单台折合原始耗材（ATM9 实测配方）</div>
+              <div class="text-[var(--foreground)] leading-relaxed">
+                钢锭 <strong>202</strong> · 石墨棒 <strong>163</strong> · 铁块 <strong>32</strong>（288 铁）· 玻璃 <strong>94</strong> · 铀锭 <strong>17</strong> · 钻石块 <strong>1</strong> · 红石块 <strong>4</strong> · 红石粉 <strong>7</strong> · 活塞 <strong>7</strong> · 漏斗 <strong>2</strong> · 比较器 <strong>1</strong> · 箱子×2(R1) / 铁桶×2(R3) + 12 自选减速剂
+              </div>
             </div>
           </div>
           <a href="../../viewer3d.html?id=er-multiblock-reactor-5x5x5" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
@@ -497,14 +522,16 @@
             </div>
             <h3 class="text-base font-bold">② 再处理器（Reprocessor）</h3>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              尺寸固定不可缩放！内部 1×5×1 必须保持空气空心。<strong>最容易装错的两个部件位置</strong>：<code>废料注入口</code>严格放在<strong>顶面正中 (Y=6)</strong>，<code>收集器</code>严格放在<strong>底面正中 (Y=0)</strong>（部分汉化报错文案误写为顶面，切勿被误导！）。
+              尺寸固定不可缩放！内部 1×5×1 必须空心。<code>废料注入口</code>放<strong>顶面正中 (Y=6)</strong>，<code>收集器</code>放<strong>底面正中 (Y=0)</strong>（修正汉化报错误写）。注意再处理器外壳每次仅产 1 个且需 4 青氰！
             </p>
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 3×7×3）</div>
-              <div class="text-[var(--muted-foreground)]">• 再处理器外壳：36 块（框架棱边）+ 16 块再处理器玻璃（垂直面，可换外壳，纯外壳共 52 块）</div>
-              <div class="text-[var(--muted-foreground)]">• 顶面正中：再处理器废料注入口 ×1</div>
-              <div class="text-[var(--muted-foreground)]">• 底面正中：再处理器收集器 ×1</div>
-              <div class="text-[var(--muted-foreground)]">• 垂直侧面：控制器 ×1 · 流体注入口 ×1 · 能量端口 ×1 · 输出端口 ×1</div>
+              <div class="font-bold text-[var(--foreground)]">单台部件清单（共需合成 76 个再处理器外壳）</div>
+              <div class="text-[var(--muted-foreground)]">• 再处理器外壳 ×36 · 再处理器玻璃 ×16（若不用玻璃则纯外壳 52 块，省 32 玻璃）</div>
+              <div class="text-[var(--muted-foreground)]">• 顶面：废料注入口 ×1 · 底面：收集器 ×1 · 侧面：控制器 / 流体口 / 能量口 / 输出口各 ×1</div>
+              <div class="font-bold text-[var(--primary)] pt-1.5 border-t border-[var(--border)]">单台折合原始耗材（ATM9 实测配方）</div>
+              <div class="text-[var(--foreground)] leading-relaxed">
+                青氰锭 <strong>308</strong> · 铁锭 <strong>306</strong> · 下界合金锭 <strong>2</strong> · 玻璃 <strong>32</strong> · 青金石块 <strong>2</strong> · 红石块 <strong>2</strong> · 钻石 <strong>2</strong> · 绿宝石 <strong>1</strong> · 海晶碎片 <strong>2</strong> · 海晶砂粒/粉 <strong>1</strong> · 青金石 <strong>2</strong> · 红石粉 <strong>2</strong> · 活塞 <strong>1</strong> · 黏性活塞 <strong>1</strong> · 漏斗 <strong>1</strong> · 发射器 <strong>1</strong> · 箱子 <strong>2</strong> · 比较器 <strong>1</strong> · 中继器 <strong>1</strong>
+              </div>
             </div>
           </div>
           <a href="../../viewer3d.html?id=er-multiblock-reprocessor-3x7x3" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
@@ -521,14 +548,16 @@
             </div>
             <h3 class="text-base font-bold">③ 流化器（Fluidizer · 单固体 / 双固体混合）</h3>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              工作模式完全由你安装的<strong>注入口数量</strong>决定：装 <strong>1 个固体注入口</strong> = 单固体液化模式（F1 青氰→液、F2 玫磁→液）；装 <strong>2 个固体注入口</strong> = 双固体混合模式（F3 2铀+1蓝钚→2桶绿钒）。强烈建议分建 3 台避免频繁拆装！
+              装 <strong>1 个固体注入口</strong> = 单固体液化模式（F1/F2）；装 <strong>2 个固体注入口</strong> = 双固体混合模式（F3）。ATM9 KubeJS 已把配方中的黄铀锭全部改为普通铀锭，固体注入口改为普通活塞。
             </p>
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 3×3×3）</div>
-              <div class="text-[var(--muted-foreground)]">• 流化器外壳：21 块（12 条棱 20 块 + 底面正中 1 块，ATM9 配方：铁+铀+水桶）</div>
-              <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 输出端口 ×1 · 能量端口 ×1</div>
-              <div class="text-[var(--muted-foreground)]">• 单固体模式 (F1/F2)：固体注入口 ×1 + 流化器玻璃 ×1</div>
-              <div class="text-[var(--muted-foreground)]">• 双固体混合 (F3)：<strong>固体注入口 ×2</strong>（剩余 0 面空余，恰好 6 个中心位全满）</div>
+              <div class="font-bold text-[var(--foreground)]">单台部件清单（单固需 38 外壳 / 双混需 41 外壳）</div>
+              <div class="text-[var(--muted-foreground)]">• 流化器外壳 ×21 · 控制器 ×1 · 输出端口 ×1 · 能量端口 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 单固体 (F1/F2)：固体注入口 ×1 + 玻璃 ×1 ｜ 双固体 (F3)：<strong>固体注入口 ×2</strong></div>
+              <div class="font-bold text-[var(--primary)] pt-1.5 border-t border-[var(--border)]">单台折合原始耗材（单固 F1/F2 ｜ 双混 F3）</div>
+              <div class="text-[var(--foreground)] leading-relaxed">
+                铁锭 <strong>152 / 164</strong> · 铀锭 <strong>156 / 170</strong> · 玻璃 <strong>2 / 0</strong> · 活塞 <strong>1 / 2</strong> · 红石粉 <strong>2 / 4</strong> · 钻石 <strong>2</strong> · 红石块 <strong>2</strong> · 青金石块 <strong>2</strong> · 箱子 <strong>2</strong> · 绿宝石 <strong>1</strong> · 萤石粉 <strong>1</strong> · 发射器 <strong>1</strong> · 比较器 <strong>1</strong> · 中继器 <strong>1</strong>
+              </div>
             </div>
           </div>
           <a href="../../viewer3d.html?id=er-multiblock-fluidizer-3x3x3" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
@@ -545,20 +574,54 @@
             </div>
             <h3 class="text-base font-bold">④ 蓝钚专用反应堆（R2 · 蓝钚→玫磁）</h3>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              每做 1 块狂质块只需燃烧 16 个蓝钚锭产出 16 个玫磁锭，因此无需建 5×5 大堆，用 <strong>3×5×3</strong>（3×3 占地、内部 3 格高单柱燃料棒）即可几分钟烧完，同时正好嵌在西区块 R1 与 F1 中间且留足 1 格安全隔离！
+              单块狂质块只需烧 16 个蓝钚锭，用 <strong>3×5×3</strong>（内部单柱 3 根燃料棒）即可几分钟烧完；端口集中在北/南两面，不干扰左右邻居。也可直接用更廉价的基础反应堆部件替代。
             </p>
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
-              <div class="font-bold text-[var(--foreground)]">核心材料清单（3×5×3）</div>
-              <div class="text-[var(--muted-foreground)]">• 反应堆外壳：29 块（基础或强化均可，推荐统一用强化部件）</div>
-              <div class="text-[var(--muted-foreground)]">• 反应堆玻璃：8 块 · 燃料棒 ×3 · 控制棒 ×1</div>
+              <div class="font-bold text-[var(--foreground)]">单台部件清单（共需合成 60 个强化外壳，余 3）</div>
+              <div class="text-[var(--muted-foreground)]">• 强化外壳 ×29 · 强化玻璃 ×8 · 燃料棒 ×3 · 控制棒 ×1</div>
               <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 主动FE能量端口 ×1 · 固体访问端口 ×2（入蓝钚 / 出玫磁）</div>
-              <div class="text-[var(--muted-foreground)]">• 端口集中放北/南两面，东西两面全封玻璃不干扰左右邻居</div>
+              <div class="font-bold text-[var(--primary)] pt-1.5 border-t border-[var(--border)]">单台折合原始耗材（强化版）</div>
+              <div class="text-[var(--foreground)] leading-relaxed">
+                钢锭 <strong>78</strong> · 石墨棒 <strong>67</strong> · 铁块 <strong>15</strong>（135 铁）· 玻璃 <strong>22</strong> · 铀锭 <strong>5</strong> · 钻石块 <strong>1</strong> · 红石块 <strong>4</strong> · 红石粉 <strong>3</strong> · 活塞 <strong>3</strong> · 漏斗 <strong>2</strong> · 箱子 <strong>2</strong> · 比较器 <strong>1</strong>
+              </div>
             </div>
           </div>
           <a href="../../viewer3d.html?id=er-insanite-13x13-factory" class="px-3.5 py-2 rounded-lg font-semibold border border-[var(--primary)] text-[var(--primary)] text-center" style="text-decoration:none;">
             🧊 在 3D 总装图中查看 R2 位置（X6~8, Z1~3） →
           </a>
         </article>
+      </div>
+
+      <!-- Full 11-Multiblock Grand Total BOM Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">全厂 11 座多方块原始耗材总计（R1 + R2 + R3 + F1×2 + F3 + P1~P5）</h3>
+            <p class="text-[var(--muted-foreground)] mt-0.5">
+              提示：最大头消耗来自 5 台再处理器（占 1,540 青氰 + 10 下界合金锭）；若前期资源紧张，可先建 <strong>1 台再处理器</strong>手动切流体起步，或先种神秘农业青氰种子！
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">水桶合成时均返还空桶</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 font-mono">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>铁锭 (含铁块)</span><strong style="color:#38bdf8">2,709</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>青氰锭</span><strong style="color:#06b6d4">1,540</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>铀锭</span><strong style="color:#eab308">521</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>钢锭</span><strong>482</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>石墨棒</span><strong>393</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>玻璃</span><strong>374</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>红石块 / 粉</span><strong style="color:#ef4444">28 / 35</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>活塞 / 黏性</span><strong>26 / 5</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>箱子 / 漏斗</span><strong>20 / 11</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>青金石块 / 颗</span><strong>16 / 10</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>钻石块 / 颗</span><strong style="color:#38bdf8">3 / 16</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>下界合金锭</span><strong style="color:#a855f7">10</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>比较器 / 中继</span><strong>11 / 8</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>发射器 / 绿宝</span><strong>8 / 8</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>海晶碎 / 粉</span><strong>10 / 5</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>萤石粉 / 铁桶</span><strong>3 / 2</strong></div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex justify-between col-span-2"><span>自选减速剂 (R1+R3)</span><strong style="color:#14b8a6">24 格 (可留空)</strong></div>
+        </div>
       </div>
     </section>
 
