@@ -20,7 +20,8 @@
     "fissile_fuel_blueprint.html": "mek-fissile-fuel-11x7",
     "compact_fissile_fuel_4x3.html": "mek-compact-fuel-4x3",
     "compact_fuel_and_hdpe_6x3.html": "mek-fuel-hdpe-6x3",
-    "endgame_11x11_masterplan.html": "mek-endgame-11x11-masterplan"
+    "endgame_11x11_masterplan.html": "mek-endgame-11x11-masterplan",
+    "insanite_13x13_masterplan.html": "er-insanite-13x13-factory"
   };
   const current3dHref = bpToId[fileName]
     ? `${rootPrefix}viewer3d.html?id=${bpToId[fileName]}`

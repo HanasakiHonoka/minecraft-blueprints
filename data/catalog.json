@@ -192,6 +192,66 @@
       "summary": "直接解析 ATM9 全量 439 个模组、KubeJS 覆写与当前启用的汉化资源包生成。覆盖全部 332 种真实启用蜜蜂的游戏内中文名、繁殖/转化/诱捕/钓鱼/机器合成获取方式、采蜜目标与自带优良基因，支持一键点击父本溯源与导出 CSV。",
       "path": "guides/productive-bees/bee_acquisition_index.html",
       "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "er-insanite-13x13-factory",
+      "title": "极限反应堆：双 13×13 区块狂质块全自动产线（含流程图与 3D 管道）",
+      "type": "diagram",
+      "subCategory": "极限反应堆产线",
+      "modpack": "ATM9",
+      "mods": ["Extreme Reactors", "EvilCraft"],
+      "tags": ["狂质块", "Insanite", "双13×13区块", "3格空隙管廊", "发展流程图", "3D立体布线"],
+      "size": "29×9×13 (双13×13+3格)",
+      "highlight": "11座多方块 · 0串液立体布线",
+      "summary": "专为 13×13 区块 + 3 格空隙基地设计的狂质块全自动产线总规划：西区块放 3 台反应堆 + 3 台流化器，东区块放 5 台 3×7×3 再处理器 + 终端合块站；地下 Y=-1 走 3 条物理隔离流体专线，顶层 Y=7 走废料投料天桥。内含完整发展流程图、物料计算器与交互式 3D 模型。",
+      "path": "blueprints/extreme-reactors/insanite_13x13_masterplan.html",
+      "voxelPath": "data/voxels/er-insanite-13x13-factory.json",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "id": "er-multiblock-reactor-5x5x5",
+      "title": "5×5×5 强化反应堆（绿钒烧赤锶专用 · 15 燃料棒棋盘格）",
+      "type": "multiblock",
+      "subCategory": "极限反应堆",
+      "modpack": "ATM9",
+      "mods": ["Extreme Reactors"],
+      "tags": ["多方块", "强化反应堆", "绿钒", "赤锶", "棋盘格"],
+      "size": "5×5×5",
+      "highlight": "15 燃料棒 · 强化流体燃料口",
+      "summary": "燃烧绿钒流体产出赤锶流体的必备强化反应堆结构：内部 3×3×3 棋盘格排布 5 柱×3 层 = 15 根燃料棒 + 4 柱减速剂，东面配置 2 个错位强化流体燃料口（间距 ≥2 格防串液）。把流体口换为固体访问口即可直接用作铀→青氰反应堆。",
+      "path": "viewer3d.html?id=er-multiblock-reactor-5x5x5",
+      "voxelPath": "data/voxels/er-multiblock-reactor-5x5x5.json",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "id": "er-multiblock-reprocessor-3x7x3",
+      "title": "3×7×3 再处理器（Reprocessor · 废料精炼核心塔）",
+      "type": "multiblock",
+      "subCategory": "极限反应堆",
+      "modpack": "ATM9",
+      "mods": ["Extreme Reactors"],
+      "tags": ["多方块", "再处理器", "蓝钚", "虚素", "狂质"],
+      "size": "3×7×3",
+      "highlight": "顶面废料口 · 底面收集器",
+      "summary": "极限反应堆固定 3×7×3 精炼塔（内部 1×5×1 空心）：顶面正中必放废料注入口，底面正中必放收集器（修正汉化报错误写），垂直侧面配控制器、流体注入口、能量端口与输出端口。",
+      "path": "viewer3d.html?id=er-multiblock-reprocessor-3x7x3",
+      "voxelPath": "data/voxels/er-multiblock-reprocessor-3x7x3.json",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "id": "er-multiblock-fluidizer-3x3x3",
+      "title": "3×3×3 流化器（Fluidizer · 单固体液化 / 双固体混合）",
+      "type": "multiblock",
+      "subCategory": "极限反应堆",
+      "modpack": "ATM9",
+      "mods": ["Extreme Reactors"],
+      "tags": ["多方块", "流化器", "绿钒", "青氰流体", "玫磁流体"],
+      "size": "3×3×3",
+      "highlight": "1口液化 / 2口混合绿钒",
+      "summary": "最小 3×3×3 中空结构：装 2 个固体注入口即锁定双固体混合模式（2 铀 + 1 蓝钚 → 2,000 mB 绿钒流体）；将第 2 个固体注入口换为流化器玻璃即切为单固体液化模式（青氰/玫磁转流体）。",
+      "path": "viewer3d.html?id=er-multiblock-fluidizer-3x3x3",
+      "voxelPath": "data/voxels/er-multiblock-fluidizer-3x3x3.json",
+      "updatedAt": "2026-12-30"
     }
   ]
 }

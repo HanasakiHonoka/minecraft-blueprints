@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM9 极限反应堆狂质块全自动产线（双 13×13 区块 + 流程图）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <style>
+    .node-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .node-card:hover {
+      transform: translateY(-2px);
+    }
+    .node-card.selected {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .connector-line {
+      stroke: var(--muted-foreground);
+      stroke-width: 2;
+      fill: none;
+      opacity: 0.65;
+    }
+    .connector-line.highlight {
+      stroke: var(--primary);
+      stroke-width: 2.8;
+      opacity: 1;
+    }
+    .connector-label {
+      font-size: 12px;
+      fill: var(--muted-foreground);
+    }
+    .connector-label.highlight {
+      fill: var(--primary);
+      font-weight: 700;
+    }
+    .pad-unit {
+      transition: opacity 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+    }
+    .pad-unit:hover {
+      filter: brightness(1.12);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="site-nav"></div>
+
+  <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Top Header + Tab Switcher -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">ATM9 实测配方</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold text-white" style="background:#f43f5e">目标：狂质块 (Insanite Block)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">适配 13×13 区块 + 3 格空隙</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">极限反应堆（Extreme Reactors）狂质块全自动产线总规划</h1>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            完整整合 <strong>双 13×13 区块（+3 格空隙管廊）2D/3D 产线布局</strong>、<strong>全链路发展流程图与物料计算器</strong>、以及 <strong>4 种核心多方块尺寸与搭建规范</strong>。
+          </p>
+        </div>
+
+        <!-- 3-Tab Switcher -->
+        <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] self-start lg:self-auto shrink-0">
+          <button id="tab-layout" type="button" onclick="switchTab('layout')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+            🏗️ 双 13×13 产线 & 3D 布线
+          </button>
+          <button id="tab-flow" type="button" onclick="switchTab('flow')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            🔀 发展流程图 & 物料计算器
+          </button>
+          <button id="tab-multiblocks" type="button" onclick="switchTab('multiblocks')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            🏛️ 多方块尺寸与搭建指南
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs pt-3 border-t border-[var(--border)]">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">占地与区块适配</div>
+          <div class="text-sm sm:text-base font-bold font-mono mt-0.5">2 × (13×13) <span class="text-xs font-normal text-[var(--muted-foreground)]">+ 3格空隙</span></div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">多方块总规模</div>
+          <div class="text-sm sm:text-base font-bold font-mono mt-0.5" style="color:#38bdf8">11 座 <span class="text-xs font-normal text-[var(--muted-foreground)]">(3堆 + 3流 + 5再)</span></div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">空间三维布线策略</div>
+          <div class="text-sm sm:text-base font-bold font-mono mt-0.5" style="color:#10b981">Y-1 流体 · Y7 物品</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">单块狂质块原始消耗</div>
+          <div class="text-sm sm:text-base font-bold font-mono mt-0.5" style="color:#f43f5e">240铀 · 128蓝锥 · 1下界块</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 1: TWO-CHUNK 13x13 PRODUCTION LINE LAYOUT (2D + EMBEDDED 3D)       -->
+    <!-- ====================================================================== -->
+    <section id="view-layout" class="space-y-5">
+
+      <!-- Why 3D Piping Callout -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+        <div class="space-y-1">
+          <div class="font-bold text-sm flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">为什么必须用 3D 分层布线？</span>
+            <span>再处理器（高 7 格）顶底端口立体错位，2D 无法单独表达！</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            再处理器强制要求<strong>顶面正中（Y=6）放废料注入口</strong>、<strong>底面正中（Y=0）放收集器</strong>、<strong>侧面（Y=1~2）接流体和导出成品</strong>。因此最优解为<strong>三层立体解耦</strong>：
+            <strong style="color:#06b6d4">地下 Y=-1 走 3 条互不交叉的独立流体专线（Z=0 青氰 / Z=6 玫磁 / Z=12 赤锶）</strong>，
+            <strong style="color:#10b981">地面 Y=0~6 留出 3 格宽中央走廊直视全部 11 台控制器</strong>，
+            <strong style="color:#f59e0b">高空 Y=7 架设物品天桥直落 5 台再处理器顶面废料口</strong>。
+          </p>
+        </div>
+        <a href="../../viewer3d.html?id=er-insanite-13x13-factory" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0 text-center" style="text-decoration:none;">
+          🧊 全屏打开 3D 总装图 →
+        </a>
+      </div>
+
+      <!-- 2D Floorplan SVG + Machine Port Inspector -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">2D 俯视分区总图（西区块 13×13 + 3 格空隙 + 东区块 13×13 = 29×13）</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">点击任意机器查看精确坐标、端口位置与进出管线；虚线为地下 Y=-1 独立流体管（物理间距 ≥2 格，0 串液）。</p>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">上北 N (-Z) · 下南 S (+Z) · 左西 W (-X) · 右东 E (+X)</span>
+          </div>
+
+          <div class="overflow-x-auto pb-1">
+            <svg id="floorplan-svg" viewBox="0 0 920 460" class="w-full min-w-[780px] h-auto select-none">
+              <defs>
+                <marker id="fp-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#06b6d4"/></marker>
+                <marker id="fp-arr-mag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#ec4899"/></marker>
+                <marker id="fp-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#ef4444"/></marker>
+                <marker id="fp-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#22c55e"/></marker>
+              </defs>
+
+              <!-- Pad A background: X=0..12 => x=30..420 (30px per block), Z=0..12 => y=45..435 -->
+              <rect x="30" y="45" width="390" height="390" rx="10" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" stroke-width="2" />
+              <text x="225" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">西区块 Pad A (13×13 · X0~X12) — 反应堆产废 + 流化器液化</text>
+
+              <!-- 3-Block Gap: X=13..15 => x=420..510 -->
+              <rect x="420" y="45" width="90" height="390" fill="rgba(148,163,184,0.09)" stroke="var(--border)" stroke-dasharray="5 4" />
+              <text x="465" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">3格空隙</text>
+              <text x="465" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">X13~X15</text>
+              <text x="465" y="264" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">地面可走人</text>
+              <text x="465" y="280" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Y-1 流体管廊</text>
+              <text x="465" y="296" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Y+7 物品天桥</text>
+
+              <!-- Pad B background: X=16..28 => x=510..900 -->
+              <rect x="510" y="45" width="390" height="390" rx="10" fill="rgba(168,85,247,0.06)" stroke="#a855f7" stroke-width="2" />
+              <text x="705" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">东区块 Pad B (13×13 · X16~X28) — 5×再处理器精炼 + 合块站</text>
+
+              <!-- Central Walkway Band Z=5..7 (y=195..285) -->
+              <rect x="32" y="195" width="866" height="90" fill="rgba(16,185,129,0.06)" />
+              <text x="225" y="244" text-anchor="middle" font-size="12" font-weight="600" fill="#10b981" opacity="0.85">中央维护通道 Z5~Z7（3 格宽，与基地走道贯通）</text>
+              <text x="705" y="244" text-anchor="middle" font-size="12" font-weight="600" fill="#10b981" opacity="0.85">中央操作走廊 Z4~Z8（直面 P1~P5 全部控制器与输出口）</text>
+
+              <!-- Underground Fluid Pipes (dashed lines, exact Z lanes!) -->
+              <!-- 1. Cyanite Fluid: F1 east (X12,Z2 => 420,120) -> X13 -> Z0 (y=60) -> X22 (705,60) -> P2 north (705,75) -->
+              <path d="M 420 120 L 435 120 L 435 60 L 705 60 L 705 74" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#fp-arr-cyan)" />
+              <text x="580" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#06b6d4">青氰流体 (Y-1 · Z0 专线)</text>
+
+              <!-- 2. Magentite Fluid: F2 east (420,360) -> X13 (435,360) -> Z6 (y=240) -> X27 (855,240) -> Z0 (855,60) -> P3 north (855,74) -->
+              <path d="M 420 360 L 435 360 L 435 228 L 855 228 L 855 60 L 855 74" fill="none" stroke="#ec4899" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#fp-arr-mag)" />
+              <text x="645" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899">玫磁流体 (Y-1 · Z6 地下专线 → P3 北)</text>
+
+              <!-- 3. Rossinite Fluid: R3 east (X4,Z11 => 180,390) -> X5 (195,390) -> Z12 (y=420) -> X22 (705,420) + branch X17 (555,420) -->
+              <path d="M 180 390 L 195 390 L 195 420 L 705 420 L 705 406" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#fp-arr-red)" />
+              <path d="M 555 420 L 555 406" fill="none" stroke="#ef4444" stroke-width="3" marker-end="url(#fp-arr-red)" />
+              <text x="465" y="415" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">赤锶流体 (Y-1 · Z12 专线 → P4 & P5)</text>
+
+              <!-- 4. Verderium Fluid: 1-block direct F3(X6,Z10 => 210,360) -> R3(X4,Z10 => 180,360) -->
+              <path d="M 210 360 L 184 360" fill="none" stroke="#22c55e" stroke-width="4.5" marker-end="url(#fp-arr-green)" />
+              <text x="195" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#22c55e">绿钒</text>
+
+              <!-- ===== WEST PAD MACHINES ===== -->
+              <!-- R1: X0..4, Z0..4 => x=30..180, y=45..195 -->
+              <g class="pad-unit" onclick="selectMachine('R1')">
+                <rect id="fp-R1" x="30" y="45" width="150" height="150" rx="8" fill="rgba(234,179,8,0.16)" stroke="#eab308" stroke-width="2.5" />
+                <text x="105" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--foreground)">R1 强化堆</text>
+                <text x="105" y="118" text-anchor="middle" font-size="12" fill="#eab308" font-weight="600">5×5×5 · 铀→青氰</text>
+                <text x="105" y="138" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">X0~4, Z0~4</text>
+                <text x="105" y="156" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">(种青氰可省)</text>
+              </g>
+
+              <!-- R2: X6..8, Z1..3 => x=210..300, y=75..165 -->
+              <g class="pad-unit" onclick="selectMachine('R2')">
+                <rect id="fp-R2" x="210" y="75" width="90" height="90" rx="8" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="2.5" />
+                <text x="255" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">R2 反应堆</text>
+                <text x="255" y="126" text-anchor="middle" font-size="11" fill="#818cf8" font-weight="600">3×5×3</text>
+                <text x="255" y="144" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">蓝钚→玫磁</text>
+              </g>
+
+              <!-- F1: X10..12, Z1..3 => x=330..420, y=75..165 -->
+              <g class="pad-unit" onclick="selectMachine('F1')">
+                <rect id="fp-F1" x="330" y="75" width="90" height="90" rx="8" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="2.5" />
+                <text x="375" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">F1 流化器</text>
+                <text x="375" y="126" text-anchor="middle" font-size="11" fill="#06b6d4" font-weight="600">3×3×3 单固</text>
+                <text x="375" y="144" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">青氰→液</text>
+              </g>
+
+              <!-- R3: X0..4, Z8..12 => x=30..180, y=285..435 -->
+              <g class="pad-unit" onclick="selectMachine('R3')">
+                <rect id="fp-R3" x="30" y="285" width="150" height="150" rx="8" fill="rgba(34,197,94,0.16)" stroke="#22c55e" stroke-width="2.5" />
+                <text x="105" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="var(--foreground)">R3 强化堆</text>
+                <text x="105" y="360" text-anchor="middle" font-size="12" fill="#22c55e" font-weight="600">5×5×5 · 绿钒→赤锶</text>
+                <text x="105" y="380" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">X0~4, Z8~12</text>
+                <text x="105" y="398" text-anchor="middle" font-size="11" fill="#ef4444">必用强化流体燃料口</text>
+              </g>
+
+              <!-- F3: X6..8, Z9..11 => x=210..300, y=315..405 -->
+              <g class="pad-unit" onclick="selectMachine('F3')">
+                <rect id="fp-F3" x="210" y="315" width="90" height="90" rx="8" fill="rgba(34,197,94,0.18)" stroke="#16a34a" stroke-width="2.5" />
+                <text x="255" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">F3 流化器</text>
+                <text x="255" y="366" text-anchor="middle" font-size="11" fill="#22c55e" font-weight="600">3×3×3 双混</text>
+                <text x="255" y="384" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">铀+蓝→绿钒</text>
+              </g>
+
+              <!-- F2: X10..12, Z9..11 => x=330..420, y=315..405 -->
+              <g class="pad-unit" onclick="selectMachine('F2')">
+                <rect id="fp-F2" x="330" y="315" width="90" height="90" rx="8" fill="rgba(236,72,153,0.18)" stroke="#ec4899" stroke-width="2.5" />
+                <text x="375" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">F2 流化器</text>
+                <text x="375" y="366" text-anchor="middle" font-size="11" fill="#ec4899" font-weight="600">3×3×3 单固</text>
+                <text x="375" y="384" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">玫磁→液</text>
+              </g>
+
+              <!-- ===== EAST PAD MACHINES ===== -->
+              <!-- Eternal water touching P1 north: (17,1,0) => x=540..570, y=45..75 -->
+              <rect x="543" y="49" width="24" height="24" rx="4" fill="#2563eb" />
+              <text x="555" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">水</text>
+
+              <!-- P1: X16..18, Z1..3 => x=510..600, y=75..165 -->
+              <g class="pad-unit" onclick="selectMachine('P1')">
+                <rect id="fp-P1" x="510" y="75" width="90" height="90" rx="8" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2.5" />
+                <text x="555" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">P1 再处理</text>
+                <text x="555" y="126" text-anchor="middle" font-size="11" fill="#60a5fa" font-weight="600">3×7×3</text>
+                <text x="555" y="144" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">青氰+水→蓝钚</text>
+              </g>
+
+              <!-- P2: X21..23, Z1..3 => x=660..750, y=75..165 -->
+              <g class="pad-unit" onclick="selectMachine('P2')">
+                <rect id="fp-P2" x="660" y="75" width="90" height="90" rx="8" fill="rgba(168,85,247,0.18)" stroke="#a855f7" stroke-width="2.5" />
+                <text x="705" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">P2 再处理</text>
+                <text x="705" y="126" text-anchor="middle" font-size="11" fill="#c084fc" font-weight="600">3×7×3</text>
+                <text x="705" y="144" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">蓝+青液→谬素</text>
+              </g>
+
+              <!-- P3: X26..28, Z1..3 => x=810..900, y=75..165 -->
+              <g class="pad-unit" onclick="selectMachine('P3')">
+                <rect id="fp-P3" x="810" y="75" width="90" height="90" rx="8" fill="rgba(236,72,153,0.18)" stroke="#ec4899" stroke-width="2.5" />
+                <text x="855" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">P3 再处理</text>
+                <text x="855" y="126" text-anchor="middle" font-size="11" fill="#f472b6" font-weight="600">3×7×3</text>
+                <text x="855" y="144" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">谬+玫液→谑质</text>
+              </g>
+
+              <!-- P4: X16..18, Z9..11 => x=510..600, y=315..405 -->
+              <g class="pad-unit" onclick="selectMachine('P4')">
+                <rect id="fp-P4" x="510" y="315" width="90" height="90" rx="8" fill="rgba(168,85,247,0.18)" stroke="#9333ea" stroke-width="2.5" />
+                <text x="555" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">P4 再处理</text>
+                <text x="555" y="366" text-anchor="middle" font-size="11" fill="#c084fc" font-weight="600">3×7×3</text>
+                <text x="555" y="384" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">谑+赤液→虚素</text>
+              </g>
+
+              <!-- P5: X21..23, Z9..11 => x=660..750, y=315..405 -->
+              <g class="pad-unit" onclick="selectMachine('P5')">
+                <rect id="fp-P5" x="660" y="315" width="90" height="90" rx="8" fill="rgba(244,63,94,0.20)" stroke="#f43f5e" stroke-width="2.5" />
+                <text x="705" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">P5 再处理</text>
+                <text x="705" y="366" text-anchor="middle" font-size="11" fill="#fb7185" font-weight="600">3×7×3</text>
+                <text x="705" y="384" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">蓝锥+赤→狂质</text>
+              </g>
+
+              <!-- Terminal Zone: X26..28, Z9..11 => x=810..900, y=315..405 -->
+              <g class="pad-unit" onclick="selectMachine('TERM')">
+                <rect id="fp-TERM" x="810" y="315" width="90" height="90" rx="8" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2.5" />
+                <text x="855" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">🏆 终端站</text>
+                <text x="855" y="366" text-anchor="middle" font-size="11" fill="#f59e0b" font-weight="600">3×3 合块区</text>
+                <text x="855" y="384" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">虚素块→狂质块</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 inline-block rounded" style="background:#22c55e"></span>绿钒直连 (1格)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 inline-block rounded" style="background:#06b6d4"></span>青氰流体 (Z0 地下)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 inline-block rounded" style="background:#ec4899"></span>玫磁流体 (Z6 地下)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 inline-block rounded" style="background:#ef4444"></span>赤锶流体 (Z12 地下)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 inline-block rounded" style="background:#f59e0b"></span>固体物品：全部走 Y=7 高空天桥</span>
+          </div>
+        </div>
+
+        <!-- Right Machine Inspector -->
+        <aside id="machine-inspector" class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 text-xs">
+          <!-- populated by JS -->
+        </aside>
+      </div>
+
+      <!-- Embedded Live 3D Voxel Viewer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div>
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span>🧊 3D 交互式立体管道与总装预览（29×9×13 · 共 889 方块）</span>
+            </h2>
+            <p class="text-[var(--muted-foreground)] mt-0.5">
+              拖动旋转、滚轮缩放；点击快捷层按钮可单独查看 <strong>Y=-1 地下三色流体管廊</strong> 或 <strong>Y=7 顶层废料投料天桥</strong>！
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setEmbeddedLayer('all', 0, this)" class="emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">全景</button>
+            <button type="button" onclick="setEmbeddedLayer('single', -1, this)" class="emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Y=-1 地下流体</button>
+            <button type="button" onclick="setEmbeddedLayer('single', 1, this)" class="emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Y=1 机器端口层</button>
+            <button type="button" onclick="setEmbeddedLayer('single', 6, this)" class="emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Y=6 顶面废料口</button>
+            <button type="button" onclick="setEmbeddedLayer('single', 7, this)" class="emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Y=7 物品天桥</button>
+            <label class="flex items-center gap-1.5 ml-2 cursor-pointer select-none">
+              <input id="emb-hide-glass" type="checkbox" class="accent-[var(--primary)]" />
+              <span>隐藏玻璃</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-9 relative h-[440px] sm:h-[500px] select-none border-b lg:border-b-0 lg:border-r border-[var(--border)]">
+            <canvas id="emb-canvas" class="block w-full h-full"></canvas>
+            <div id="emb-hover" class="hidden pointer-events-none absolute top-3 left-3 px-3 py-1.5 rounded-lg text-xs font-mono shadow border" style="background:var(--card);border-color:var(--primary);"></div>
+            <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded text-xs border opacity-85" style="background:var(--card);border-color:var(--border);color:var(--muted-foreground);">
+              左键旋转 · 滚轮缩放 · 右键平移 · 点击方块查精确坐标
+            </div>
+          </div>
+          <div class="lg:col-span-3 p-4 space-y-3 text-xs">
+            <div class="font-bold text-sm">3D 方块 / 管道检视</div>
+            <div id="emb-select" class="text-[var(--muted-foreground)] leading-relaxed">
+              点击左侧 3D 模型中的任意机器端口或管道，即可查看它在双 13×13 基地中的精确 `(X, Y, Z)` 坐标与连接关系。
+            </div>
+            <div class="pt-3 border-t border-[var(--border)] space-y-2">
+              <div class="font-bold">推荐管道与供电方案 (ATM9)</div>
+              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li><strong>4 条流体专线</strong>：Pipez 流体管 + 进阶升级（或 Mekanism 机械管道），各占独立通道绝不交叉。</li>
+                <li><strong>Y=7 物品天桥</strong>：Pipez 物品管 + 终极升级（白名单过滤）或 <strong>LaserIO / AE2 子网</strong> 自动把 7 种中间产物精准送入对应顶口。</li>
+                <li><strong>全厂供电</strong>：直接用 <strong>通量网络 (Flux Networks)</strong> 贴在各能量端口，0 根电线最清爽！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 2: PROGRESSION FLOWCHART & INSANITE CALCULATOR                     -->
+    <!-- ====================================================================== -->
+    <section id="view-flow" class="hidden space-y-5">
+      <!-- Calculator Control + Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">全链路发展流程图 & 狂质块物料计算器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任意节点高亮上下游链路并查看 ATM9 实测配方；调整目标数量实时重算全部原料与流体。</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2">
+              <label for="targetCount" class="text-xs font-medium text-[var(--muted-foreground)]">目标狂质块：</label>
+              <button id="btnMinus" type="button" class="w-7 h-7 rounded border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">−</button>
+              <input id="targetCount" type="number" min="1" max="64" value="1" class="w-14 text-center font-mono font-bold text-sm py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+              <button id="btnPlus" type="button" class="w-7 h-7 rounded border border-[var(--border)] bg-[var(--card)] font-bold cursor-pointer">+</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button data-preset="1" class="preset-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer">1块 (ATM之星)</button>
+              <button data-preset="9" class="preset-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer">9块</button>
+              <button data-preset="18" class="preset-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer">18块</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-3 border-t border-[var(--border)]">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">总计铀锭 (纯烧)</div>
+            <div id="sum-uranium" class="text-base font-mono font-bold" style="color:#eab308">240</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">青氰锭 (可种植)</div>
+            <div id="sum-cyanite" class="text-base font-mono font-bold" style="color:#06b6d4">216</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">蓝钚锭 (中间产)</div>
+            <div id="sum-blutonium" class="text-base font-mono font-bold" style="color:#3b82f6">92</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">蓝锥矿 (下界挖)</div>
+            <div id="sum-benitoite" class="text-base font-mono font-bold" style="color:#a855f7">128</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">下界合金块</div>
+            <div id="sum-netherite" class="text-base font-mono font-bold">1</div>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">赤锶流体总计</div>
+            <div id="sum-rossinite" class="text-base font-mono font-bold" style="color:#ef4444">24,000 mB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)] text-xs">
+            <span class="font-bold text-sm">工艺发展流程图（从上至下推进）</span>
+            <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#eab308"></span>反应堆燃烧</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#6366f1"></span>再处理器</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#06b6d4"></span>流化器</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#f43f5e"></span>工作台合块</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div id="flowContainer" class="relative mx-auto" style="width: 790px; height: 930px;">
+              <svg id="flowSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 790 930">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" opacity="0.75"></path>
+                  </marker>
+                  <marker id="arrow-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                  </marker>
+                </defs>
+                <g id="edgesLayer"></g>
+              </svg>
+              <div class="absolute left-0 top-1 text-xs font-semibold text-[var(--muted-foreground)] opacity-80">阶段 1 · 起步与基础产废</div>
+              <div class="absolute left-0 top-[158px] text-xs font-semibold text-[var(--muted-foreground)] opacity-80">阶段 2 · 再处理器制蓝钚</div>
+              <div class="absolute left-0 top-[308px] text-xs font-semibold text-[var(--muted-foreground)] opacity-80">阶段 3 · 流化器液化与双线产废</div>
+              <div class="absolute left-0 top-[515px] text-xs font-semibold text-[var(--muted-foreground)] opacity-80">阶段 4 · 再处理器阶梯提纯</div>
+              <div class="absolute left-0 top-[758px] text-xs font-semibold text-[var(--muted-foreground)] opacity-80">阶段 5 · 工作台合块</div>
+              <div id="nodesLayer" class="absolute inset-0"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="xl:col-span-4 space-y-4 min-w-0">
+          <div id="detailPanel" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4"></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 class="text-sm font-bold">ATM9 专属避坑与省时贴士</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">铀替代黄铀</strong>：ATM9 禁用了原生黄铀矿，KubeJS 已将流化器绿钒配方覆写为 <code>alltheores:uranium_ingot</code>。</li>
+              <li><strong class="text-[var(--foreground)]">种青氰跳过烧铀</strong>：神秘农业 <strong>青氰种子</strong> 可直接种青氰锭，省去烧 216 铀锭与建 R1 的时间。</li>
+              <li><strong class="text-[var(--foreground)]">涡轮机非必需</strong>：做狂质块全程无需主动冷却或蒸汽涡轮机，被动反应堆配合通量插头把电抽走即可满速烧废料。</li>
+              <li><strong class="text-[var(--foreground)]">下界高时运挖蓝锥矿</strong>：每块狂质块需 128 个蓝锥矿，在下界带高时运镐挖蓝锥矿矿石效率最高。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 3: MULTIBLOCK SPECS & BUILD GUIDES                                 -->
+    <!-- ====================================================================== -->
+    <section id="view-multiblocks" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+
+        <!-- 1. 5x5x5 Reinforced Reactor -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded font-mono font-bold text-white" style="background:#22c55e">尺寸 5×5×5（高 5）</span>
+              <span class="font-mono text-[var(--muted-foreground)]">本产线需 2 台（R1 + R3）</span>
+            </div>
+            <h3 class="text-base font-bold">① 强化反应堆（Reinforced Reactor）</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              <strong>R3（绿钒→赤锶）必须使用强化部件</strong>，因为只有强化反应堆拥有 <code>反应堆燃料注入端口（强化）</code>！内部 3×3×3 空间排 5 根棋盘格燃料柱（×3 层 = 15 燃料棒）+ 4 柱减速剂（钻石/石墨块），追求极速也可排满 9 柱（27 燃料棒）。
+            </p>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 5×5×5）</div>
+              <div class="text-[var(--muted-foreground)]">• 反应堆外壳（强化）：56 块（12条棱 + 底面 + 顶面非控制棒格）</div>
+              <div class="text-[var(--muted-foreground)]">• 反应堆玻璃（强化）：32 块（垂直四面，也可全换外壳）</div>
+              <div class="text-[var(--muted-foreground)]">• 燃料棒（强化）×15 · 控制棒（强化）×5 · 减速剂方块 ×12</div>
+              <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 主动FE能量端口 ×1 · 固体访问口 ×2 (R1) 或 <strong>强化流体燃料口 ×2 (R3)</strong></div>
+            </div>
+          </div>
+          <a href="../../viewer3d.html?id=er-multiblock-reactor-5x5x5" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
+            🧊 进入 5×5×5 强化反应堆 3D 逐层搭建视图 →
+          </a>
+        </article>
+
+        <!-- 2. 3x7x3 Reprocessor -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded font-mono font-bold text-white" style="background:#a855f7">固定尺寸 3×7×3（高 7）</span>
+              <span class="font-mono text-[var(--muted-foreground)]">本产线需 5 台（P1~P5）</span>
+            </div>
+            <h3 class="text-base font-bold">② 再处理器（Reprocessor）</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              尺寸固定不可缩放！内部 1×5×1 必须保持空气空心。<strong>最容易装错的两个部件位置</strong>：<code>废料注入口</code>严格放在<strong>顶面正中 (Y=6)</strong>，<code>收集器</code>严格放在<strong>底面正中 (Y=0)</strong>（部分汉化报错文案误写为顶面，切勿被误导！）。
+            </p>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 3×7×3）</div>
+              <div class="text-[var(--muted-foreground)]">• 再处理器外壳：36 块（框架棱边）+ 16 块再处理器玻璃（垂直面，可换外壳，纯外壳共 52 块）</div>
+              <div class="text-[var(--muted-foreground)]">• 顶面正中：再处理器废料注入口 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 底面正中：再处理器收集器 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 垂直侧面：控制器 ×1 · 流体注入口 ×1 · 能量端口 ×1 · 输出端口 ×1</div>
+            </div>
+          </div>
+          <a href="../../viewer3d.html?id=er-multiblock-reprocessor-3x7x3" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
+            🧊 进入 3×7×3 再处理器 3D 逐层搭建视图 →
+          </a>
+        </article>
+
+        <!-- 3. 3x3x3 Fluidizer -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded font-mono font-bold text-white" style="background:#06b6d4">最小尺寸 3×3×3（高 3）</span>
+              <span class="font-mono text-[var(--muted-foreground)]">本产线需 3 台（F1~F3）</span>
+            </div>
+            <h3 class="text-base font-bold">③ 流化器（Fluidizer · 单固体 / 双固体混合）</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              工作模式完全由你安装的<strong>注入口数量</strong>决定：装 <strong>1 个固体注入口</strong> = 单固体液化模式（F1 青氰→液、F2 玫磁→液）；装 <strong>2 个固体注入口</strong> = 双固体混合模式（F3 2铀+1蓝钚→2桶绿钒）。强烈建议分建 3 台避免频繁拆装！
+            </p>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+              <div class="font-bold text-[var(--foreground)]">核心材料清单（单台 3×3×3）</div>
+              <div class="text-[var(--muted-foreground)]">• 流化器外壳：21 块（12 条棱 20 块 + 底面正中 1 块，ATM9 配方：铁+铀+水桶）</div>
+              <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 输出端口 ×1 · 能量端口 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 单固体模式 (F1/F2)：固体注入口 ×1 + 流化器玻璃 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 双固体混合 (F3)：<strong>固体注入口 ×2</strong>（剩余 0 面空余，恰好 6 个中心位全满）</div>
+            </div>
+          </div>
+          <a href="../../viewer3d.html?id=er-multiblock-fluidizer-3x3x3" class="px-3.5 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-center" style="text-decoration:none;">
+            🧊 进入 3×3×3 流化器 3D 逐层搭建视图 →
+          </a>
+        </article>
+
+        <!-- 4. 3x5x3 Blutonium Reactor -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded font-mono font-bold text-white" style="background:#6366f1">紧凑尺寸 3×5×3（高 5）</span>
+              <span class="font-mono text-[var(--muted-foreground)]">本产线需 1 台（R2）</span>
+            </div>
+            <h3 class="text-base font-bold">④ 蓝钚专用反应堆（R2 · 蓝钚→玫磁）</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              每做 1 块狂质块只需燃烧 16 个蓝钚锭产出 16 个玫磁锭，因此无需建 5×5 大堆，用 <strong>3×5×3</strong>（3×3 占地、内部 3 格高单柱燃料棒）即可几分钟烧完，同时正好嵌在西区块 R1 与 F1 中间且留足 1 格安全隔离！
+            </p>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
+              <div class="font-bold text-[var(--foreground)]">核心材料清单（3×5×3）</div>
+              <div class="text-[var(--muted-foreground)]">• 反应堆外壳：29 块（基础或强化均可，推荐统一用强化部件）</div>
+              <div class="text-[var(--muted-foreground)]">• 反应堆玻璃：8 块 · 燃料棒 ×3 · 控制棒 ×1</div>
+              <div class="text-[var(--muted-foreground)]">• 控制器 ×1 · 主动FE能量端口 ×1 · 固体访问端口 ×2（入蓝钚 / 出玫磁）</div>
+              <div class="text-[var(--muted-foreground)]">• 端口集中放北/南两面，东西两面全封玻璃不干扰左右邻居</div>
+            </div>
+          </div>
+          <a href="../../viewer3d.html?id=er-insanite-13x13-factory" class="px-3.5 py-2 rounded-lg font-semibold border border-[var(--primary)] text-[var(--primary)] text-center" style="text-decoration:none;">
+            🧊 在 3D 总装图中查看 R2 位置（X6~8, Z1~3） →
+          </a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../assets/voxel3d.js"></script>
+  <script src="../../assets/nav.js"></script>
+  <script>
+    // =========================================================================
+    // TAB SWITCHER
+    // =========================================================================
+    let embViewer = null;
+    let embLoaded = false;
+
+    function switchTab(tab) {
+      ["layout", "flow", "multiblocks"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+        }
+      });
+      if (tab === "layout" && embViewer) {
+        setTimeout(() => embViewer.resize(), 40);
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: 2D MACHINE INSPECTOR + EMBEDDED 3D VIEWER
+    // =========================================================================
+    const MACHINES = {
+      R1: {
+        title: "R1 · 铀→青氰强化反应堆",
+        size: "5×5×5 · 西区块 (X0~4, Z0~4)",
+        color: "#eab308",
+        role: "燃烧 AllTheOres 铀锭 1:1 产出青氰锭（每块狂质块需 216 青氰；若用神秘农业青氰种子可直接省略本台）",
+        ports: [
+          "南面 (1,1,4)：固体访问口（输入铀锭）← 接 Y=7 物品天桥立管",
+          "南面 (2,1,4)：反应堆控制器（强化）",
+          "南面 (3,1,4)：固体访问口（输出青氰锭）→ 经 Y=7 送至 P1 与 F1",
+          "北面 (2,1,0)：主动 FE 能量端口（贴通量插头抽电防降速）"
+        ],
+        tip: "内部 5 根棋盘格燃料柱 × 3 层 = 15 根燃料棒，顶面 5 个控制棒插入深度保持 0% 满速产废。"
+      },
+      R2: {
+        title: "R2 · 蓝钚→玫磁反应堆",
+        size: "3×5×3 · 西区块 (X6~8, Z1~3)",
+        color: "#6366f1",
+        role: "燃烧来自 P1 的蓝钚锭 1:1 产出玫磁锭（每块狂质块仅需烧 16 蓝钚）",
+        ports: [
+          "南面 (7,1,3)：反应堆控制器",
+          "南面 (7,2,3)：固体访问口（输出玫磁锭）→ 经 Y=7 送至 F2 顶面",
+          "北面 (7,2,1)：固体访问口（输入蓝钚锭）← 来自 P1 输出",
+          "北面 (7,1,1)：主动 FE 能量端口"
+        ],
+        tip: "与左右 R1 (X4) 和 F1 (X10) 各留 1 格空隙，绝不触发多方块粘连。"
+      },
+      F1: {
+        title: "F1 · 青氰单固体流化器",
+        size: "3×3×3 · 西区块 (X10~12, Z1~3)",
+        color: "#06b6d4",
+        role: "单固体液化模式：1 青氰锭 → 1,000 mB 青氰流体（单块狂质块需 32,000 mB）",
+        ports: [
+          "南面 (11,1,3)：流化器控制器",
+          "顶面 (11,2,2)：流化器固体注入口（仅此 1 个！）← 输入青氰锭",
+          "东面 (12,1,2)：流化器输出端口 → 下潜至 Y=-1 沿 Z=0 专线直供 P2",
+          "北面 (11,1,1)：流化器能量端口"
+        ],
+        tip: "紧贴西区块东边缘，流体一出端口即下潜穿过 3 格空隙 (X13~15) 的地下管廊。"
+      },
+      R3: {
+        title: "R3 · 绿钒→赤锶强化反应堆",
+        size: "5×5×5 · 西区块 (X0~4, Z8~12)",
+        color: "#22c55e",
+        role: "必须用强化部件！燃烧绿钒流体 1:1 产出赤锶流体（单块狂质块需 24,000 mB）",
+        ports: [
+          "北面 (2,1,8)：反应堆控制器（强化）",
+          "北面 (3,1,8)：主动 FE 能量端口（强化）",
+          "东面 (4,1,10)：强化流体燃料口（输入绿钒）← 仅 1 格管 (5,1,10) 直连 F3！",
+          "东面 (4,2,11)：强化流体燃料口（输出赤锶）→ 绕南下潜至 Z=12 地下专线供 P4/P5"
+        ],
+        tip: "绿钒输入口 (4,1,10) 与赤锶输出口 (4,2,11) 错开高度且管线间距 ≥2 格，天然零串液无需扳手断管！"
+      },
+      F3: {
+        title: "F3 · 绿钒双固体混合流化器",
+        size: "3×3×3 · 西区块 (X6~8, Z9~11)",
+        color: "#16a34a",
+        role: "双固体混合模式：2 铀锭 + 1 蓝钚锭 → 2,000 mB 绿钒流体（单块需 24 铀 + 12 蓝钚）",
+        ports: [
+          "北面 (7,1,9)：流化器控制器",
+          "顶面 (7,2,10)：流化器固体注入口 #1 ← 喂入铀锭",
+          "东面 (8,1,10)：流化器固体注入口 #2 ← 喂入蓝钚锭",
+          "西面 (6,1,10)：流化器输出端口 → 经 (5,1,10) 1 格直连 R3",
+          "南面 (7,1,11)：流化器能量端口"
+        ],
+        tip: "恰好安装 2 个固体注入口即可自动激活双固体混合模式，ATM9 支持直接用铀块+蓝钚块提速 9 倍。"
+      },
+      F2: {
+        title: "F2 · 玫磁单固体流化器",
+        size: "3×3×3 · 西区块 (X10~12, Z9~11)",
+        color: "#ec4899",
+        role: "单固体液化模式：1 玫磁锭 → 1,000 mB 玫磁流体（单块狂质块需 16,000 mB）",
+        ports: [
+          "北面 (11,1,9)：流化器控制器",
+          "顶面 (11,2,10)：流化器固体注入口（仅此 1 个！）← 输入玫磁锭",
+          "东面 (12,1,10)：流化器输出端口 → 下潜至 Y=-1 沿 Z=6 地下走廊直供 P3",
+          "南面 (11,1,11)：流化器能量端口"
+        ],
+        tip: "玫磁流体走 Z=6 地下专线，与北边 Z=0 青氰流体、南边 Z=12 赤锶流体完全隔离。"
+      },
+      P1: {
+        title: "P1 · 再处理器（青氰 + 水 → 蓝钚）",
+        size: "3×7×3 · 东区块 (X16~18, Z1~3)",
+        color: "#3b82f6",
+        role: "2 青氰锭 + 1,000 mB 水 → 1 蓝钚锭（单块狂质块需产出 92 蓝钚锭）",
+        ports: [
+          "顶面正中 (17,6,2)：废料注入口 ← 青氰锭 (184个/块)",
+          "底面正中 (17,0,2)：收集器（必放底面！）",
+          "北面 (17,1,1)：流体注入口 ← (17,1,0) 紧贴永恒水源块，0 根水管道！",
+          "南面 (17,1,3) 控制器 · (17,2,3) 输出端口 → 蓝钚分流给 P2 / R2 / F3"
+        ],
+        tip: "永恒水源块位于 Y=1，青氰流体管从它正下方 Y=-1 穿过，互不干扰。"
+      },
+      P2: {
+        title: "P2 · 再处理器（蓝钚 + 青氰液 → 谬素）",
+        size: "3×7×3 · 东区块 (X21~23, Z1~3)",
+        color: "#a855f7",
+        role: "2 蓝钚锭 + 1,000 mB 青氰流体 → 1 谬素锭（单块狂质块需产出 32 谬素锭）",
+        ports: [
+          "顶面正中 (22,6,2)：废料注入口 ← 蓝钚锭 (64个/块)",
+          "底面正中 (22,0,2)：收集器",
+          "北面 (22,1,1)：流体注入口 ← 接 Z=0 地下青氰流体专线",
+          "南面 (22,1,3) 控制器 · (22,2,3) 输出端口 → 谬素送至 P3 顶面"
+        ],
+        tip: "与左右 P1、P3 各留 2 格宽维护通道。"
+      },
+      P3: {
+        title: "P3 · 再处理器（谬素 + 玫磁液 → 谑质）",
+        size: "3×7×3 · 东区块 (X26~28, Z1~3)",
+        color: "#ec4899",
+        role: "2 谬素锭 + 1,000 mB 玫磁流体 → 1 谑质锭（单块狂质块需产出 16 谑质锭）",
+        ports: [
+          "顶面正中 (27,6,2)：废料注入口 ← 谬素锭 (32个/块)",
+          "底面正中 (27,0,2)：收集器",
+          "北面 (27,1,1)：流体注入口 ← 接 Z=6 地下玫磁流体专线",
+          "南面 (27,1,3) 控制器 · (27,2,3) 输出端口 → 谑质送至 P4 顶面"
+        ],
+        tip: "输出口统一朝向中央走廊，维护和查库存极为直观。"
+      },
+      P4: {
+        title: "P4 · 再处理器（谑质 + 赤锶液 → 虚素）",
+        size: "3×7×3 · 东区块 (X16~18, Z9~11)",
+        color: "#9333ea",
+        role: "2 谑质锭 + 1,000 mB 赤锶流体 → 1 虚素锭（单块狂质块需产出 8 虚素锭）",
+        ports: [
+          "顶面正中 (17,6,10)：废料注入口 ← 谑质锭 (16个/块)",
+          "底面正中 (17,0,10)：收集器",
+          "南面 (17,1,11)：流体注入口 ← 接 Z=12 地下赤锶流体专线",
+          "北面 (17,1,9) 控制器 · (17,2,9) 输出端口 → 虚素锭送至终端合块站"
+        ],
+        tip: "与 P5 共用南缘 Z=12 赤锶流体专线，P4 消耗 8,000 mB，P5 消耗 16,000 mB。"
+      },
+      P5: {
+        title: "P5 · 再处理器（蓝锥矿 + 赤锶液 → 狂质）",
+        size: "3×7×3 · 东区块 (X21~23, Z9~11)",
+        color: "#f43f5e",
+        role: "16 蓝锥矿 + 2,000 mB 赤锶流体 → 1 狂质锭（单块狂质块需产出 8 狂质锭）",
+        ports: [
+          "顶面正中 (22,6,10)：废料注入口 ← 蓝锥矿 (128个/块)",
+          "底面正中 (22,0,10)：收集器",
+          "南面 (22,1,11)：流体注入口 ← 接 Z=12 地下赤锶流体专线",
+          "北面 (22,1,9) 控制器 · (22,2,9) 输出端口 → 狂质锭送至终端合块站"
+        ],
+        tip: "蓝锥矿仅需从原料箱投入即可沿 Y=7 物品天桥直落入 P5 顶口。"
+      },
+      TERM: {
+        title: "🏆 终端交互与狂质块合成站",
+        size: "3×3 · 东区块 (X26~28, Z9~11)",
+        color: "#f59e0b",
+        role: "全厂唯一需要人机交互的 3×3 角落：一键投料 + 自动/手动合出狂质块！",
+        ports: [
+          "(26,0,9) 原料总输入箱 / AE2 供应器：放铀锭、蓝锥矿、下界合金块",
+          "(27,0,9) 合成台 / 分子装配室：8 虚素锭+下界合金块→虚素块；8 狂质锭+虚素块→狂质块",
+          "(28,0,9) 成品箱：产出终极狂质块",
+          "(27,0,11) 通量网络总控 / AE2 终端"
+        ],
+        tip: "将 AE2 自动合成样板绑在这里后，只需要在终端下单“狂质块”即可全自动跑完双 13×13 产线！"
+      }
+    };
+
+    let selectedMachine = "R3";
+    function selectMachine(id) {
+      selectedMachine = id;
+      const m = MACHINES[id];
+      const box = document.getElementById("machine-inspector");
+      box.innerHTML = `
+        <div class="pb-3 border-b border-[var(--border)] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded font-mono font-bold text-white" style="background:${m.color}">${id}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${m.size}</span>
+          </div>
+          <h3 class="text-sm font-bold pt-1">${m.title}</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${m.role}</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">精确端口坐标与布线</div>
+          ${m.ports.map(p => `<div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] leading-relaxed">${p}</div>`).join("")}
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <span class="font-bold text-[var(--primary)]">实操要点：</span>
+          <span class="text-[var(--muted-foreground)]">${m.tip}</span>
+        </div>
+      `;
+    }
+
+    async function initEmbedded3D() {
+      if (embLoaded) return;
+      embLoaded = true;
+      const canvas = document.getElementById("emb-canvas");
+      embViewer = new window.Voxel3DViewer(canvas, {
+        onHover: v => {
+          const pill = document.getElementById("emb-hover");
+          if (!v) return pill.classList.add("hidden");
+          pill.textContent = `(${v.x}, Y${v.y}, ${v.z}) · ${v.name}`;
+          pill.classList.remove("hidden");
+        },
+        onSelect: v => {
+          const el = document.getElementById("emb-select");
+          if (!v) return;
+          el.innerHTML = `
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+              <div class="font-mono text-[var(--muted-foreground)]">X=${v.x}, Y=${v.y}, Z=${v.z}</div>
+              <div class="font-bold text-sm flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm inline-block shrink-0" style="background:${v.color}"></span>
+                <span>${v.name}</span>
+              </div>
+              <div class="text-[var(--foreground)]">${v.recipe || ""}</div>
+              ${v.sides ? `<div class="text-[var(--primary)] font-medium pt-1 border-t border-[var(--border)]">${v.sides}</div>` : ""}
+            </div>
+          `;
+        }
+      });
+
+      const res = await fetch("../../data/voxels/er-insanite-13x13-factory.json?v=" + Date.now());
+      const data = await res.json();
+      embViewer.showLabels = false;
+      embViewer.setData(data.voxels || []);
+      embViewer.setLayer("all", 0);
+
+      document.getElementById("emb-hide-glass").addEventListener("change", e => {
+        embViewer.setHideGlass(e.target.checked);
+      });
+
+      const obs = new MutationObserver(() => embViewer.render());
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    function setEmbeddedLayer(mode, y, clickedBtn) {
+      if (!embViewer) return;
+      embViewer.setLayer(mode, y);
+      document.querySelectorAll(".emb-layer-btn").forEach(btn => {
+        btn.className = "emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer";
+      });
+      if (clickedBtn) {
+        clickedBtn.className = "emb-layer-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer";
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PROGRESSION FLOWCHART & INSANITE CALCULATOR
+    // =========================================================================
+    const NODES = [
+      {
+        id: 'uranium', title: '铀锭 + 石墨棒', subtitle: 'ATM9 初始燃料与建机材料', color: '#eab308',
+        x: 20, y: 26, w: 200, h: 100,
+        qtyFn: n => `${240 * n} 铀锭`, qtyNoteFn: n => `烧青氰 ${216 * n} + 混绿钒 ${24 * n}`,
+        machine: '挖矿 / 熔炉烧煤制石墨',
+        recipe: ['煤炭 / 木炭 → 熔炼得到 石墨棒 (Graphite Ingot)', 'ATM9 中使用 铀锭 (alltheores:uranium_ingot) 替代黄铀锭', '建机需额外准备：铁锭、钢锭、沙子、红石、绿宝石等'],
+        tips: 'ATM9 已关闭黄铀矿生成，直接使用 AllTheOres 铀锭即可投入反应堆与流化器。'
+      },
+      {
+        id: 'cyanite', title: '青氰锭 (Cyanite)', subtitle: '反应堆燃烧铀的废料', color: '#eab308',
+        x: 280, y: 26, w: 215, h: 100,
+        qtyFn: n => `${216 * n} 锭`, qtyNoteFn: n => `做蓝钚 ${184 * n} + 液化 ${32 * n}`,
+        machine: 'R1 强化反应堆（或青氰种子）',
+        recipe: ['1× 铀锭 → [反应堆燃烧] → 1× 青氰锭', 'ATM9 捷径：神秘农业【青氰种子】可直接合成青氰锭', '建 5 台再处理器外壳还需额外青氰储备'],
+        tips: '若已有神秘农业青氰种子，可直接跳过 R1 烧铀阶段大幅提速。'
+      },
+      {
+        id: 'benitoite', title: '蓝锥矿 (Benitoite)', subtitle: '下界采集晶体', color: '#a855f7',
+        x: 545, y: 26, w: 195, h: 100,
+        qtyFn: n => `${128 * n} 个`, qtyNoteFn: n => `8 狂质锭 × 16 个`,
+        machine: '下界挖矿 (Nether)',
+        recipe: ['在下界挖掘 蓝锥矿矿石 (Benitoite Ore)', '受时运附魔加成，高时运镐可大幅减少挖矿量', '配方 ID：bigreactors:benitoite_crystal'],
+        tips: '下界每区块最多 2 簇、每簇最多 5 格，可用透视药水或数字化采矿机快速收集。'
+      },
+      {
+        id: 'blutonium', title: '蓝钚锭 (Blutonium)', subtitle: '再处理器 P1 一阶产物', color: '#6366f1',
+        x: 280, y: 184, w: 215, h: 98,
+        qtyFn: n => `${92 * n} 锭`, qtyNoteFn: n => `谬素 ${64 * n} + 烧玫磁 ${16 * n} + 绿钒 ${12 * n}`,
+        machine: 'P1 再处理器 (3×7×3)',
+        recipe: ['2× 青氰锭（顶面废料口） + 1,000 mB 水（北面贴永恒水源块）', '→ 1× 蓝钚锭（南面输出口）', '总计消耗水：92 桶 / 狂质块'],
+        tips: 'P1 北面紧贴永恒水源块即可无限供水，无需铺设任何水管道。'
+      },
+      {
+        id: 'cyanite_fluid', title: '青氰流体', subtitle: 'F1 单固体液化模式', color: '#06b6d4',
+        x: 20, y: 334, w: 195, h: 98,
+        qtyFn: n => `${(32000 * n).toLocaleString()} mB`, qtyNoteFn: n => `消耗 ${32 * n} 青氰锭`,
+        machine: 'F1 流化器（1× 固体注入口）',
+        recipe: ['1× 青氰锭 → 1,000 mB 青氰流体（或 1 青氰块 → 9,000 mB）', '经地下 Z=0 专线送入 P2 流体注入口'],
+        tips: '只装 1 个固体注入口即锁定为单固体液化模式。'
+      },
+      {
+        id: 'magentite', title: '玫磁锭 → 玫磁流体', subtitle: 'R2 烧蓝钚 + F2 液化', color: '#ec4899',
+        x: 245, y: 334, w: 225, h: 152,
+        qtyFn: n => `${(16000 * n).toLocaleString()} mB`, qtyNoteFn: n => `烧 ${16 * n} 蓝钚 → ${16 * n} 玫磁 → 液化`,
+        machine: 'R2 反应堆 (3×5×3) → F2 流化器',
+        recipe: ['第一步：1× 蓝钚锭 → [R2 燃烧] → 1× 玫磁锭', '第二步：1× 玫磁锭 → [F2 单固体液化] → 1,000 mB 玫磁流体', '经地下 Z=6 专线送入 P3 北面流体口'],
+        tips: '1 块狂质块只需烧 16 蓝钚，3×5×3 紧凑反应堆几分钟即可烧完。'
+      },
+      {
+        id: 'verderium_rossinite', title: '绿钒流体 → 赤锶流体', subtitle: 'F3 双固体混合 + R3 强化堆', color: '#22c55e',
+        x: 500, y: 334, w: 240, h: 152,
+        qtyFn: n => `${(24000 * n).toLocaleString()} mB`, qtyNoteFn: n => `${24 * n} 铀 + ${12 * n} 蓝钚 → 绿钒 → 赤锶`,
+        machine: 'F3 流化器（2× 固体口）→ R3 强化堆',
+        recipe: ['第一步 [F3 双固体混合]：2× 铀锭 + 1× 蓝钚锭 → 2,000 mB 绿钒流体', '第二步 [R3 强化反应堆]：1,000 mB 绿钒 → 1,000 mB 赤锶流体', '赤锶分配：P4 虚素 8,000 mB + P5 狂质 16,000 mB'],
+        tips: '必须使用强化反应堆并配 2 个强化流体燃料口；赤锶仅有流体形态，经 Z=12 地下专线直供 P4 与 P5。'
+      },
+      {
+        id: 'ludicrite', title: '谬素锭 (Ludicrite)', subtitle: '再处理器 P2 二阶产物', color: '#6366f1',
+        x: 20, y: 540, w: 195, h: 98,
+        qtyFn: n => `${32 * n} 锭`, qtyNoteFn: n => `${64 * n} 蓝钚 + ${(32000 * n).toLocaleString()} mB 青氰`,
+        machine: 'P2 再处理器 (3×7×3)',
+        recipe: ['2× 蓝钚锭（顶面废料口） + 1,000 mB 青氰流体（北面）', '→ 1× 谬素锭 (Ludicrite Ingot)'],
+        tips: '专用 P2 再处理器，无需清空流体切换配方。'
+      },
+      {
+        id: 'ridiculite', title: '谑质锭 (Ridiculite)', subtitle: '再处理器 P3 三阶产物', color: '#6366f1',
+        x: 250, y: 540, w: 195, h: 98,
+        qtyFn: n => `${16 * n} 锭`, qtyNoteFn: n => `${32 * n} 谬素 + ${(16000 * n).toLocaleString()} mB 玫磁`,
+        machine: 'P3 再处理器 (3×7×3)',
+        recipe: ['2× 谬素锭（顶面废料口） + 1,000 mB 玫磁流体（北面）', '→ 1× 谑质锭 (Ridiculite Ingot)'],
+        tips: '每块狂质块需 16 个谑质锭，全部经 Y=7 天桥送至 P4 顶口。'
+      },
+      {
+        id: 'inanite_ingot', title: '虚素锭 (Inanite)', subtitle: '再处理器 P4 四阶产物', color: '#6366f1',
+        x: 250, y: 656, w: 195, h: 86,
+        qtyFn: n => `${8 * n} 锭`, qtyNoteFn: n => `${16 * n} 谑质 + ${(8000 * n).toLocaleString()} mB 赤锶`,
+        machine: 'P4 再处理器 (3×7×3)',
+        recipe: ['2× 谑质锭（顶面废料口） + 1,000 mB 赤锶流体（南面）', '→ 1× 虚素锭 (Inanite Ingot)'],
+        tips: '凑齐 8 个虚素锭即可与 1 个下界合金块合出虚素块。'
+      },
+      {
+        id: 'insanite_ingot', title: '狂质锭 (Insanite)', subtitle: '再处理器 P5 终阶产物', color: '#6366f1',
+        x: 525, y: 656, w: 215, h: 86,
+        qtyFn: n => `${8 * n} 锭`, qtyNoteFn: n => `${128 * n} 蓝锥矿 + ${(16000 * n).toLocaleString()} mB 赤锶`,
+        machine: 'P5 再处理器 (3×7×3)',
+        recipe: ['16× 蓝锥矿（顶面废料口） + 2,000 mB 赤锶流体（南面）', '→ 1× 狂质锭 (Insanite Ingot)'],
+        tips: '单个狂质锭消耗 2 桶赤锶 + 16 蓝锥矿，是赤锶消耗大户。'
+      },
+      {
+        id: 'inanite_block', title: '虚素块 (Inanite Block)', subtitle: '狂质块前置核心块', color: '#f43f5e',
+        x: 205, y: 786, w: 240, h: 112,
+        qtyFn: n => `${n} 块`, qtyNoteFn: n => `${8 * n} 虚素锭 + ${n} 下界合金块`,
+        machine: '终端站工作台 / 分子装配室',
+        recipe: ['外圈 8× 虚素锭 + 中心 1× 下界合金块 (Netherite Block)', '→ 1× 虚素块 (bigreactors:inanite_block)'],
+        tips: '中心必须是下界合金块，不是 9 个虚素锭合块！'
+      },
+      {
+        id: 'insanite_block', title: '狂质块 (Insanite Block)', subtitle: '终极目标 · ATM 之星组件', color: '#f43f5e',
+        x: 500, y: 786, w: 240, h: 112,
+        qtyFn: n => `${n} 块`, qtyNoteFn: n => `${8 * n} 狂质锭 + ${n} 虚素块`,
+        machine: '终端站工作台 / 分子装配室',
+        recipe: ['外圈 8× 狂质锭 + 中心 1× 虚素块', '→ 1× 狂质块 (bigreactors:insanite_block)', '用途：合成【贤者燃料】→【ATM 之星】'],
+        tips: 'ATM9 终局里程碑！在双 13×13 产线右下角终端站即可一站式领成品。'
+      }
+    ];
+
+    const EDGES = [
+      { from: 'uranium', to: 'cyanite', path: 'M 220 76 L 280 76', label: 'R1烧铀', lx: 250, ly: 66 },
+      { from: 'uranium', to: 'verderium_rossinite', path: 'M 120 126 L 120 150 L 665 150 L 665 334', label: '2 铀', lx: 565, ly: 144 },
+      { from: 'cyanite', to: 'blutonium', path: 'M 387 126 L 387 184', label: '2青氰+1桶水', lx: 438, ly: 158 },
+      { from: 'cyanite', to: 'cyanite_fluid', path: 'M 280 100 L 240 100 L 240 296 L 117 296 L 117 334', label: 'F1单固液化', lx: 175, ly: 290 },
+      { from: 'blutonium', to: 'magentite', path: 'M 357 282 L 357 334', label: 'R2烧蓝钚', lx: 405, ly: 312 },
+      { from: 'blutonium', to: 'verderium_rossinite', path: 'M 495 233 L 575 233 L 575 334', label: '+1蓝钚混绿钒', lx: 560, ly: 225 },
+      { from: 'blutonium', to: 'ludicrite', path: 'M 280 233 L 228 233 L 228 565 L 215 565', label: '2蓝钚', lx: 255, ly: 516 },
+      { from: 'cyanite_fluid', to: 'ludicrite', path: 'M 117 432 L 117 540', label: '+1桶青氰液', lx: 162, ly: 495 },
+      { from: 'ludicrite', to: 'ridiculite', path: 'M 215 589 L 250 589', label: '2谬素', lx: 232, ly: 579 },
+      { from: 'magentite', to: 'ridiculite', path: 'M 357 486 L 357 540', label: '+1桶玫磁液', lx: 406, ly: 516 },
+      { from: 'ridiculite', to: 'inanite_ingot', path: 'M 347 638 L 347 656', label: '2谑质', lx: 375, ly: 650 },
+      { from: 'verderium_rossinite', to: 'inanite_ingot', path: 'M 560 486 L 560 589 L 478 589 L 478 699 L 445 699', label: '+1桶赤锶', lx: 518, ly: 580 },
+      { from: 'verderium_rossinite', to: 'insanite_ingot', path: 'M 632 486 L 632 656', label: '+2桶赤锶', lx: 668, ly: 580 },
+      { from: 'benitoite', to: 'insanite_ingot', path: 'M 740 76 L 766 76 L 766 699 L 740 699', label: '16蓝锥矿', lx: 722, ly: 644 },
+      { from: 'inanite_ingot', to: 'inanite_block', path: 'M 325 742 L 325 786', label: '8虚素+下界块', lx: 388, ly: 768 },
+      { from: 'inanite_block', to: 'insanite_block', path: 'M 445 842 L 500 842', label: '+1虚素块', lx: 472, ly: 832 },
+      { from: 'insanite_ingot', to: 'insanite_block', path: 'M 620 742 L 620 786', label: '8狂质锭', lx: 654, ly: 768 }
+    ];
+
+    let targetN = 1;
+    let selectedFlowId = 'insanite_block';
+
+    function renderFlow() {
+      document.getElementById('sum-uranium').textContent = (240 * targetN).toLocaleString();
+      document.getElementById('sum-cyanite').textContent = (216 * targetN).toLocaleString();
+      document.getElementById('sum-blutonium').textContent = (92 * targetN).toLocaleString();
+      document.getElementById('sum-benitoite').textContent = (128 * targetN).toLocaleString();
+      document.getElementById('sum-netherite').textContent = (1 * targetN).toLocaleString();
+      document.getElementById('sum-rossinite').textContent = (24000 * targetN).toLocaleString() + ' mB';
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = Number(btn.dataset.preset) === targetN;
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        btn.style.color = active ? 'var(--primary)' : 'var(--foreground)';
+        btn.style.fontWeight = active ? '700' : '400';
+      });
+
+      const elLayer = document.getElementById('edgesLayer');
+      elLayer.innerHTML = '';
+      EDGES.forEach(e => {
+        const hi = e.from === selectedFlowId || e.to === selectedFlowId;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', e.path);
+        p.setAttribute('class', 'connector-line' + (hi ? ' highlight' : ''));
+        p.setAttribute('marker-end', hi ? 'url(#arrow-hi)' : 'url(#arrow)');
+        elLayer.appendChild(p);
+        if (e.label) {
+          const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          t.setAttribute('x', e.lx); t.setAttribute('y', e.ly);
+          t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('class', 'connector-label' + (hi ? ' highlight' : ''));
+          t.textContent = e.label;
+          elLayer.appendChild(t);
+        }
+      });
+
+      const nLayer = document.getElementById('nodesLayer');
+      nLayer.innerHTML = '';
+      NODES.forEach(node => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = node.x + 'px'; btn.style.top = node.y + 'px';
+        btn.style.width = node.w + 'px'; btn.style.height = node.h + 'px';
+        btn.style.borderLeftWidth = '4px'; btn.style.borderLeftColor = node.color;
+        btn.className = `node-card absolute text-left rounded-xl p-3 border flex flex-col justify-between bg-[var(--background)] border-[var(--border)] cursor-pointer ${selectedFlowId === node.id ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold truncate">${node.title}</span>
+              <span class="text-xs font-mono font-bold shrink-0 px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]" style="color:${node.color}">${node.qtyFn(targetN)}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${node.subtitle}</div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--border)] leading-snug">${node.qtyNoteFn(targetN)}</div>
+        `;
+        btn.onclick = () => { selectedFlowId = node.id; renderFlow(); };
+        nLayer.appendChild(btn);
+      });
+
+      const cur = NODES.find(n => n.id === selectedFlowId) || NODES[NODES.length - 1];
+      document.getElementById('detailPanel').innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--background)] border border-[var(--border)]" style="color:${cur.color}">${cur.machine}</span>
+            <h3 class="text-base font-bold">${cur.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${cur.subtitle}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs text-[var(--muted-foreground)]">当前目标需</div>
+            <div class="text-base font-mono font-bold" style="color:${cur.color}">${cur.qtyFn(targetN)}</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-semibold">精确配方与流向</div>
+          <ul class="space-y-1.5 text-xs">
+            ${cur.recipe.map(r => `<li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] leading-relaxed">${r}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+          <div class="font-semibold text-[var(--primary)]">实操提示</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${cur.tips}</div>
+        </div>
+      `;
+    }
+
+    const inputEl = document.getElementById('targetCount');
+    function setTarget(v) {
+      targetN = Math.max(1, Math.min(64, parseInt(v, 10) || 1));
+      inputEl.value = targetN;
+      renderFlow();
+    }
+    inputEl.addEventListener('input', e => setTarget(e.target.value));
+    document.getElementById('btnMinus').onclick = () => setTarget(targetN - 1);
+    document.getElementById('btnPlus').onclick = () => setTarget(targetN + 1);
+    document.querySelectorAll('.preset-btn').forEach(b => b.onclick = () => setTarget(b.dataset.preset));
+
+    // Init everything
+    selectMachine("R3");
+    renderFlow();
+    initEmbedded3D();
+  </script>
+</body>
+</html>
